@@ -161,6 +161,21 @@ th.n{text-align:right}
 .slide-frame img{width:100%;height:100%;object-fit:contain;display:block}
 .slide-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .slide-nav .count{font-family:var(--mono);font-size:14px;margin-right:auto}
+.slide-stage{display:grid;gap:14px}
+.slide-main{display:grid;gap:12px;align-content:start;min-width:0}
+.slide-main .slide-frame{aspect-ratio:4/3}
+.slide-note{border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--r);background:var(--surface);padding:14px 16px 16px;min-width:0}
+.sn-head{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:8px}
+.sn-head .label{color:var(--accent);font-size:13px}
+.sn-play{font-size:14px}.sn-play svg{width:14px;height:14px}.sn-play .mono{color:var(--muted);font-size:13px}
+.sn-body p{margin:0 0 10px;font-size:15.5px;line-height:1.85}
+.sn-body .sn-keys{margin:12px 0 0;padding:10px 12px 10px 28px;background:var(--soft);border-radius:8px;font-size:14.5px;line-height:1.7}
+.sn-body .sn-keys li+li{margin-top:4px}
+.sn-body .sn-keys-t{display:block;margin:12px 0 0;font-size:12px;letter-spacing:.06em;color:var(--muted);font-family:var(--mono)}
+@media (min-width:900px){
+  .slide-stage{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+  .slide-note{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);max-height:calc(100vh - 84px);overflow-y:auto}
+}
 .strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
 .strip button{flex:0 0 auto;width:112px;border:2px solid transparent;border-radius:6px;padding:0;background:var(--surface);overflow:hidden;opacity:.7;transition:opacity .2s,border-color .2s}
 .strip button img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
@@ -393,11 +408,19 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;font-size:13px;c
 <section class="stage" data-stage="slides" aria-labelledby="h-slides" hidden>
   <div class="stage-head"><span class="label">步驟 2</span><h2 id="h-slides">課程投影片</h2><p id="slidesNote"></p></div>
   <div class="viewer">
+    <div class="slide-stage">
+    <div class="slide-main">
     <div class="slide-frame"><img id="slideImg" alt="" src="slides/s-01.jpg"></div>
     <div class="slide-nav">
       <span class="count" id="slideCount"></span>
       <button class="btn" id="slidePrev" aria-label="上一張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>上一張</button>
       <button class="btn" id="slideNext" aria-label="下一張">下一張<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    </div>
+    <aside class="slide-note" aria-live="polite" aria-labelledby="noteLabel">
+      <div class="sn-head"><span class="label" id="noteLabel">第 1 頁說明</span><a class="btn sn-play" id="notePlay" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>從這一頁開始聽講解 <span class="mono" id="noteTime">0:00</span></a></div>
+      <div class="sn-body" id="noteText"></div>
+    </aside>
     </div>
     <div class="strip" id="slideStrip" aria-label="投影片縮圖"></div>
     <div class="dl-row" id="slideDl"></div>
@@ -908,10 +931,143 @@ function renderConcepts(){
   CH.widgets.forEach((w,i)=>{if(w&&W[w]){try{W[w]($('#w'+i),CH);}catch(err){$('#w'+i).innerHTML='<p class="note">這個互動工具載入失敗。</p>';console.error(err);}}});
 }
 
+/* ---------- slide notes (from the full lecture video narration) ---------- */
+const VID='PclEyWtV4fs';
+/* NOTES[page] = [video start seconds, [paragraphs], [key points]] */
+const NOTES={
+1:[0,[
+'第五章的主題是「平均數檢定：多組樣本」。第四章學的是單樣本與雙樣本的平均數檢定，一次最多比較兩組；這一章要處理的是三組或三組以上的比較。',
+'本章主軸是變異數分析（ANOVA）：先用一個整體檢定判斷「各組平均數是否都一樣」，有差異時再用事後檢定找出是哪幾組不同；資料不符合常態時，則改用無母數的 Kruskal-Wallis 檢定。'
+],['兩組比較 → 第四章 t 檢定；三組以上 → 本章變異數分析。']],
+2:[15,[
+'本章的關鍵字可以照分析流程排成一條線，記住這個順序，後面每一頁都會更好懂。',
+'第一步：為什麼不能兩兩做 t 檢定？因為「整體型一錯誤機率」會膨脹。第二步：改用「變異數分析」，把資料的變異拆成「組間變異」與「組內變異」，算出組間／組內離均差平方和（SSB、SSW）與組間／組內均方（MSB、MSW），整理成「變異數分析表」。',
+'第三步：整體檢定顯著後，進行「多重比較、事後檢定」，本章介紹「Bonferroni 多重比較檢定」。另外，資料不符合常態時的替代方法是「Kruskal-Wallis 檢定」。'
+],['型一錯誤膨脹 → ANOVA → 事後檢定。','非常態資料 → Kruskal-Wallis 檢定。']],
+3:[53,[
+'前面的章節已經討論過如何檢定兩個母體的平均數或中位數是否有差異，那時資料只有兩組樣本，例如「死亡組」與「存活組」。',
+'但實際研究中，常常需要同時比較三個以上母體的平均數，例如「死亡組、嚴重組、正常組」。本章要介紹的，就是三組以上母體平均數比較的統計檢定方法。'
+],['二組 → 雙樣本檢定；三組以上 → 本章方法。']],
+4:[81,[
+'先看一個多組比較的實例：配方奶添加 DHA 是否能提升嬰兒的視力敏銳度和認知能力。研究者招募超過 100 位剛出生的嬰兒，分成四組，配方奶中 DHA 脂肪酸的濃度分別是 0%（對照組）、0.32%、0.64%、0.96%。',
+'嬰兒服用配方奶 12 個月，出生滿 18 個月時接受眼力和智力測驗。這裡「分組變數」是 DHA 濃度（四組），「結果變數」是測驗分數（數值資料）。',
+'研究想回答兩個問題：(1) 四組嬰兒的視力與認知能力是否有差異？(2) 如果有差異，要添加多少濃度才能提升？第 (1) 題對應本章的變異數分析（整體檢定），第 (2) 題對應後面的事後多重比較。'
+],['問題 1：四組有沒有差異 → 變異數分析。','問題 2：哪幾組不同 → 事後檢定。']],
+5:[141,[
+'最直覺的做法是用第四章的雙樣本檢定，把四組兩兩比較。四組任取兩組的組合數是 C(4,2)＝4×3÷2＝6，所以要做 6 次檢定。',
+'問題在於「整體型一錯誤機率」（family-wise type I error rate）會膨脹。假設 6 次檢定彼此獨立、每次顯著水準 α＝0.05，在虛無假設成立時，每次不犯錯的機率是 0.95，6 次都不犯錯的機率是 0.95⁶ ≈ 0.735。',
+'因此至少犯一次型一錯誤的機率是 1－0.735＝0.265。也就是說，明明四組沒有差異，卻有約 26.5% 的機會至少「誤判」一次有差異，遠大於我們設定的 5%。比較的組數越多，膨脹越嚴重。'
+],['整體型一錯誤＝1－(1－α)^檢定次數。','4 組兩兩比較：6 次檢定，錯誤率約 0.265。']],
+6:[188,[
+'要比較三組或三組以上獨立母群體的平均數，又要把整體型一錯誤機率控制在顯著水準 α 以內，最恰當的方法是變異數分析（Analysis of Variance，ANOVA）。它只做「一次」整體檢定，所以錯誤率就是 α。',
+'假設研究要驗證 k 組母群體平均數是否有差異，虛無假設是「各組母群體平均數完全相同」：H0：μ1＝μ2＝…＝μk。對立假設是 Ha：至少有一組不相等（at least one ≠）。',
+'注意對立假設的意思：不是「每一組都不同」，只要有任何一組和其他組不同，就算 H0 不成立。所以 ANOVA 顯著只告訴我們「有差異存在」，不會告訴我們是哪幾組。'
+],['H0：μ1＝μ2＝…＝μk。','Ha：至少有一組平均數不同。']],
+7:[221,[
+'變異數分析的核心概念：把資料的總變異（total variation）拆成兩部分：組內變異（within-group variation）與組間變異（between-group variation）。',
+'看圖：兩條鐘形曲線代表兩組資料。綠色線段是兩組中心（平均數）之間的距離，就是組間變異；紅色線段是每一組內部資料散開的程度，就是組內變異；藍色長線段涵蓋全部資料，是總變異。',
+'直覺上，如果組間的距離（綠）相對於組內的散布（紅）很大，表示各組平均數真的不同；如果兩組中心很接近、組內又很分散，差異就可能只是隨機誤差。後面的 F 統計量就是把這個比較量化。'
+],['總變異＝組間變異＋組內變異。','組間大、組內小 → 平均數差異明顯。']],
+8:[244,[
+'進行變異數分析前，需要兩個前提假設：(1) k 組母群體均為常態分布，且各組變異數相同；(2) k 組中的觀察值彼此獨立、不互相影響。',
+'檢定統計量是 F＝[SSB/(k－1)] ÷ [SSW/(n－k)]＝MSB ÷ MSW。分子是組間均方，分母是組內均方。總樣本數 n＝n1＋…＋nk，x̄（上面有一橫）是不分組的總平均數。',
+'組間離均差平方和（between group sum of squares）：SSB＝n1(x̄1－x̄)²＋n2(x̄2－x̄)²＋…＋nk(x̄k－x̄)²。每一組的平均數和總平均數差多少，平方後再乘上該組人數。各組平均數越分散，SSB 越大。'
+],['前提：常態、變異數相同、彼此獨立。','SSB：各組平均數離總平均數多遠。']],
+9:[289,[
+'組內離均差平方和（within group sum of squares）：SSW＝(n1－1)S1²＋(n2－1)S2²＋…＋(nk－1)Sk²，也就是以各組的 (ni－1) 為權數，把各組樣本變異數 Si² 加權加總。它反映每一組內部的資料散布。（投影片寫「加權(總和-1)」，意思是以 (ni－1) 為權數的加權總和。）',
+'組間變異與組內變異合起來就是總變異量（total sum of squares）：SST＝SSB＋SSW。',
+'SSB 和 SSW 各自除以自由度，就得到均方：組間自由度是 k－1，MSB＝SSB/(k－1) 是組間均方；組內自由度是 n－k，MSW＝SSW/(n－k) 是組內均方。均方可以看成「平均每個自由度的變異」，兩者才能公平比較。'
+],['SSW：各組變異數的加權總和。','SST＝SSB＋SSW；MS＝SS ÷ 自由度。']],
+10:[334,[
+'在前提假設成立、且虛無假設 H0 成立時，F＝MSB/MSW 服從分子自由度 k－1、分母自由度 n－k 的 F 分配，記為 F ~ F(k－1, n－k)。',
+'p 值＝P(F(k－1, n－k) ＞ F)，也就是 F 分配右尾、比算出來的 F 值更大的機率。H0 成立時，MSB 和 MSW 都在估計同一個母體變異數，F 應該接近 1；F 越大，表示組間差異相對於組內誤差越大。',
+'p 值越小，表示平均數不相等的可能性越高。當 p 值小於顯著水準 α，我們說「資料顯示各組之平均數在統計上有顯著的差異」。'
+],['F ~ F(k－1, n－k)，只看右尾。','F 接近 1：沒差異；F 很大、p＜α：有顯著差異。']],
+11:[367,[
+'變異數分析表把前面的計算整理成固定格式。欄位依序是：變異來源、平方和、自由度、均方、F 統計量、p 值。列分成組間變異（SSB、k－1、MSB＝SSB/(k－1)）、組內變異（SSW、n－k、MSW＝SSW/(n－k)）、總變異（SST、n－1）。',
+'讀表的檢查重點：平方和與自由度都可以相加，SSB＋SSW＝SST，(k－1)＋(n－k)＝n－1；但均方不能相加，總變異那一列通常不列均方。F＝MSB/MSW，p 值取 F 分配的右尾機率。',
+'接下來的範例：補充抗壞血酸（維生素 C）的癌症治療研究。樣本是患有胃、支氣管、結腸、卵巢及乳房癌的晚期患者，研究想知道「罹癌器官不同」是否會影響存活時間。分組變數是器官（5 組），依變數是存活時間。'
+],['SS 與自由度可相加，均方不行。','範例：5 種器官的癌症患者存活時間。']],
+12:[414,[
+'這是存活時間（Survival）依器官（Organ）分組的敘述統計。乳癌（Breast）11 人，平均 1395.9 天；支氣管癌（Bronchus）17 人，平均 211.6 天；結腸癌（Colon）17 人，平均 457.4 天；卵巢癌（Ovary）6 人，平均 884.3 天；胃癌（Stomach）13 人，平均 286 天。',
+'不分組（Total）共 64 人（11＋17＋17＋6＋13＝64），總平均 558.625 天、中位數 265.5、最小 20、最大 3808、標準差 776.4787。從平均數看，乳癌組明顯最長，支氣管癌最短。',
+'也要注意另外兩件事：(1) 每一組的平均數都大於中位數（例如乳癌 1395.9 對 1166、卵巢癌 884.3 對 406），表示資料右偏，有少數存活很久的人；(2) 各組標準差差很多（209.9 到 1239.0），這和 ANOVA「各組變異數相同」的前提有出入，所以後面也會用無母數方法再檢定一次。'
+],['k＝5 組，n＝64 人。','平均數＞中位數：右偏；標準差差異大：要留意前提假設。']],
+13:[456,[
+'這是癌症存活時間的變異數分析表。處理（treatment，即組間）：平方和 11535761、自由度 4（5－1）、均方 11535761÷4 ≈ 2883940。誤差（error，即組內）：平方和 26448144、自由度 59（64－5）、均方 26448144÷59 ≈ 448273.6。總和：平方和 37983905、自由度 63（64－1）。',
+'可以自己驗算：11535761＋26448144＝37983905，4＋59＝63。F＝2883940÷448273.6 ≈ 6.4334，p 值＝0.00022945。（用第 12 頁的各組人數、平均數、標準差代入第 8、9 頁的公式，也會算出幾乎相同的 SSB 與 SSW。）',
+'結論：p 值遠小於 0.05，拒絕 H0，有充分證據顯示五組的平均存活天數有顯著差異。但這只說明「至少有一組不同」，還不知道是哪幾組，需要第 15 頁以後的事後檢定。'
+],['處理＝組間，誤差＝組內。','F＝6.4334，p＝0.00023＜0.05 → 拒絕 H0。']],
+14:[508,[
+'用 SPSS 做單因數變異數分析的步驟：「分析 → 比較平均數 → 單因數變異數分析」。',
+'參數設定：選擇要分析的變數，依變數放 Survival（存活時間），因子放 Organ（器官）。接著在「選項」勾選「敘述統計量」，最後按「確定」。',
+'輸出中會有敘述統計表（對照第 12 頁）和 ANOVA 表（對照第 13 頁）。SPSS 的 ANOVA 表把組間叫「組間」、組內叫「組內」，顯著性欄就是 p 值。'
+],['路徑：分析 → 比較平均數 → 單因數變異數分析。','依變數＝數值結果；因子＝分組變數。']],
+15:[531,[
+'如果無法拒絕 H0，只能說「沒證據」證實 k 組母群體平均數有差異，不能說「證明各組相同」。如果拒絕 H0，就要進一步探究 k 組平均數差異的情形，這稱為事後檢定（post-hoc test）。',
+'圖 5-1 是五組存活時間的盒鬚圖。盒子中間的粗線是中位數：乳癌（紅色）的盒子位置明顯最高，中位數約在 1000 以上；支氣管癌、結腸癌、胃癌的盒子都擠在下方；卵巢癌（藍色）的盒子很長，往上延伸到約 1200。圖上的圓圈是界外值，例如乳癌有兩個超過 3000 的點。',
+'從圖可以看出，並不是每一組都彼此不同：支氣管癌、結腸癌、胃癌三組看起來很接近，主要是乳癌比較突出。所以要用事後多重比較，正式檢定到底是哪幾組不同。（盒鬚圖呈現的是中位數與四分位數，不是平均數。）'
+],['不拒絕 H0 ≠ 證明相同。','拒絕 H0 → 做事後檢定找出哪幾組不同。']],
+16:[564,[
+'當變異數分析的 F 檢定達顯著水準，我們拒絕「各組平均數相等」的 H0，表示至少有兩組平均數之間有顯著差異。但 ANOVA 本身不會告訴我們是哪兩組。',
+'因此需要檢驗兩兩平均數之間是否存在顯著差異，這就是多重比較（multiple comparisons）的檢定。',
+'多重比較方法的共同設計重點：既然要做很多次比較，就必須讓整體的型一錯誤機率不大於 α，避免第 5 頁那種錯誤率膨脹的問題。'
+],['事後檢定＝顯著後的兩兩比較。','關鍵：整體型一錯誤不大於 α。']],
+17:[606,[
+'Bonferroni 法是最常見的多重比較方法。做法和第四章的獨立樣本 t 檢定類似：每兩組做一次平均數是否相等的檢定。',
+'k 組資料兩兩比較，要做 C(k,2)＝k(k－1)/2 次檢定。為了讓整體型一錯誤機率維持在 α 以內，每一次個別檢定的顯著水準要調整成 α*＝α ÷ C(k,2)。',
+'以癌症例子：k＝5，C(5,2)＝5×4÷2＝10 次，每次檢定的顯著水準是 0.05÷10＝0.005。軟體通常反過來做：把每次的 p 值乘上比較次數，得到「修正 p 值」（超過 1 就記為 1），再直接和 0.05 比較，兩種做法結論相同。'
+],['比較次數＝k(k－1)/2。','α*＝α ÷ 比較次數；或修正 p＝p × 比較次數。']],
+18:[641,[
+'任兩組的比較：虛無假設是第 i 組與第 j 組平均存活天數無差異（H0：μi＝μj），對立假設是兩組平均存活天數有差異（Ha：μi≠μj）。',
+'檢定統計量 t＝(X̄i－X̄j) ÷ √[MSW×(1/ni＋1/nj)]，服從自由度 n－k 的 t 分配。形式和雙樣本 t 檢定很像，唯一差別是母體變異數用「全部 k 組資料」估計的 MSW，而不是只用這兩組。',
+'為什麼用 MSW？因為 ANOVA 假設各組變異數相同，用全部資料估計會更穩定，自由度也從 ni＋nj－2 提高到 n－k。以癌症例子，自由度是 64－5＝59。'
+],['分母用 MSW，自由度 n－k。','H0：μi＝μj；Ha：μi≠μj。']],
+19:[679,[
+'Bonferroni 多重比較結果，5 組共 10 組配對。每列依序是：兩組平均數的差（Difference，前者減後者）、差的 95% 信賴區間（下界、上界）、修正 p 值（Adj. p-value）。',
+'達顯著（修正 p＜0.05）的有三對：乳癌－支氣管癌，差 1184.3 天，p＝0.0003；乳癌－結腸癌，差 938.5 天，p＝0.0061；乳癌－胃癌，差 1109.9 天，p＝0.0015。這三對的信賴區間都不包含 0，而且差是正的，表示乳癌組存活較久。',
+'其餘配對都不顯著，例如乳癌－卵巢癌差 511.6 天，但信賴區間 －479.4 到 1502.6 跨過 0，修正 p＝1。結論：乳癌患者平均存活天數顯著高於胃癌、支氣管癌及結腸癌患者。（投影片下方的結論文字與表格最後兩列 Colon－Stomach、Ovary－Stomach 重疊；這兩列的修正 p 值是 1 和 0.7528，都不顯著。）'
+],['看修正 p 值是否＜0.05，或信賴區間是否包含 0。','顯著的三對都和乳癌有關。']],
+20:[713,[
+'當資料分布不是常態，或各組變異數不全相同時，ANOVA 的前提不成立，就會考慮無母數檢定。無母數方法不需要對資料的分布做任何假設。',
+'對應關係：獨立雙樣本的中位數檢定用威爾考森等級和檢定（Wilcoxon rank-sum test），多組樣本則用 Kruskal-Wallis 檢定（K-W test），檢定多組母群體中位數是否完全相等。',
+'假設：H0：各組母群體中位數完全相同；Ha：k 組間的母群體中位數不完全相同。和 ANOVA 一樣，Ha 只代表「至少有一組不同」。'
+],['ANOVA 前提不成立 → Kruskal-Wallis 檢定。','K-W 比的是中位數（序位），不是平均數。']],
+21:[756,[
+'K-W 檢定的計算：先把所有組的樣本混在一起，由小到大排序並標上序位（rank），再把序位放回原來的組別，計算各組的序位總和與序位平均 R̄i。',
+'檢定統計量 H＝12×Σni(R̄i－R̄)² ÷ [n(n＋1)]，其中 R̄ 是全部資料的平均序位。H 近似服從自由度 k－1 的卡方分配，p 值＝P(χ²(k－1) ＞ H)。概念和 SSB 很像：各組平均序位離整體平均序位越遠，H 越大。',
+'使用限制：各組樣本數至少要 5 以上，卡方近似才可靠。癌症例子中人數最少的卵巢癌組是 6 人，符合條件。因為只用序位，極端值（例如乳癌組的 3808 天）的影響會變小。'
+],['H ~ χ²(k－1)，看右尾。','各組樣本數至少 5。']],
+22:[789,[
+'這是癌症存活時間的 K-W 檢定結果。H0：各母體的中位數相同（m1＝…＝m5）。K-W 卡方檢定統計量＝14.9539，自由度＝4（5－1），臨界值 χ²(4, 0.95)＝9.4877，p 值＝0.0047979（旁邊的 ** 習慣上表示 p＜0.01）。',
+'兩種判斷方式結論一致：統計量 14.9539 大於臨界值 9.4877，或 p 值 0.0048 小於 0.05，都拒絕 H0。',
+'結論：五組存活天數有顯著差異，和第 13 頁 ANOVA 的結論相同。（投影片結論寫「平均存活天數」，但 K-W 檢定的是中位數，嚴格來說應為「存活天數的中位數有顯著差異」。）'
+],['14.9539＞9.4877，p＝0.0048＜0.05 → 拒絕 H0。','ANOVA 與 K-W 結論一致。']],
+23:[826,[
+'用 SPSS 做 Kruskal-Wallis 檢定的步驟：「分析方法 → 無母數方法 → 獨立樣本」。',
+'在「目標」頁籤選「自訂分析」；在「欄位」頁籤把檢定欄位設為 Survival，群組設為 Organ；在「設定」頁籤選「自訂檢定」，勾選 Kruskal-Wallis 檢定，最後按「執行」。',
+'注意：群組變數 Organ 在 SPSS 中要設為類別型的測量尺度（名義或次序），才能放進群組欄位。輸出會給出 K-W 檢定統計量、自由度與顯著性（p 值），可以對照上一頁（第 22 頁）的結果來讀。'
+],['檢定欄位＝數值結果；群組＝分組變數。']],
+24:[850,[
+'作業：某教練想了解 A、B、C、D 四種營養補充品在體重增加上是否有差異，以完全隨機方式抽出 26 位選手分別試用，記錄一週後的體重增加（單位：公斤）。（投影片寫「三種營養補充品」，應為「四種」。）',
+'資料：A 組 6 人（1.21、1.19、1.17、1.23、1.29、1.14），B 組 8 人（1.34、1.41、1.38、1.29、1.36、1.42、1.37、1.32），C 組 5 人（1.45、1.45、1.51、1.39、1.44），D 組 7 人（1.31、1.32、1.28、1.35、1.41、1.27、1.37）。6＋8＋5＋7＝26 人。',
+'在 SPSS 輸入時，要整理成兩欄：一欄是「補充品」（A／B／C／D），一欄是「體重增加」，每位選手一列，共 26 列。這和癌症例子的 Organ 與 Survival 是同樣的結構。'
+],['k＝4 組，n＝26 人。','資料要整理成「組別」與「數值」兩欄。']],
+25:[882,[
+'作業的四個題目：(1) 列出比較四種補充品對增重影響的虛無假設與對立假設；(2) 製作變異數分析表（ANOVA table），以 α＝0.05 檢定四種補充品是否影響增重。',
+'(3) 以無母數方法（Kruskal-Wallis test）、α＝0.05 再檢定一次；(4) 如果 (2) 或 (3) 有顯著差異，用 Bonferroni 多重比較方法一對一檢定四種補充品的影響是否相同。',
+'提示：k＝4、n＝26，所以 ANOVA 的組間自由度 4－1＝3、組內自由度 26－4＝22；Bonferroni 要比較 C(4,2)＝6 對，每對的顯著水準是 0.05÷6 ≈ 0.0083。K-W 的條件「各組至少 5 人」，人數最少的 C 組是 5 人，剛好符合。'
+],['流程：假設 → ANOVA → K-W → Bonferroni。','自由度 3 與 22；比較 6 對。']],
+26:[939,[
+'第五章完成。這一章學了：兩兩 t 檢定會使整體型一錯誤膨脹，所以多組比較用變異數分析；ANOVA 把總變異拆成組間與組內，用 F＝MSB/MSW 檢定；顯著後用 Bonferroni 事後檢定找出哪幾組不同；資料不符合常態時改用 Kruskal-Wallis 檢定。',
+'請完成作業。下一章會進入兩個類別變數之檢定。'
+],['整體檢定（ANOVA／K-W）→ 事後檢定（Bonferroni）。']]
+};
+
 /* ---------- slides ---------- */
 const NSL=CH.slidesN;let slide=1;
 function renderSlides(){
-  $('#slidesNote').textContent=CH.slidesNote+' 用左右鍵或下方縮圖翻頁；翻到最後一張即完成本步驟。';
+  $('#slidesNote').textContent=CH.slidesNote+' 每張投影片旁邊有這一頁的文字說明（手機上在投影片下方），也可以從這一頁開始聽老師的完整講解（YouTube）。用左右鍵或下方縮圖翻頁；翻到最後一張即完成本步驟。';
   $('#slideStrip').innerHTML=Array.from({length:NSL},(_,i)=>`<button data-s="${i+1}" aria-label="第 ${i+1} 張"><img src="slides/s-${pad2(i+1)}.jpg" alt="" loading="lazy"></button>`).join('');
   $('#slideDl').innerHTML=`<button class="btn" data-dl="${CH.pptxPath||'slides/deck.pptx.b64.txt'}" data-name="${esc(CH.deckName)}.pptx">${DLI}下載 PPTX 原檔</button><button class="btn" data-dl="slides/deck.pdf" data-name="${esc(CH.deckName)}.pdf">${DLI}下載 PDF</button>`;
   $('#slideStrip').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)goSlide(+b.dataset.s);});
@@ -921,6 +1077,10 @@ function renderSlides(){
 }
 function goSlide(n,silent){
   slide=Math.max(1,Math.min(NSL,n));$('#slideImg').src='slides/s-'+pad2(slide)+'.jpg';$('#slideImg').alt='第 '+CH.id+' 章投影片第 '+slide+' 張';
+  {const nt=NOTES[slide];$('#noteLabel').textContent='第 '+slide+' 頁說明';
+  $('#noteText').innerHTML=nt?nt[1].map(x=>'<p>'+esc(x)+'</p>').join('')+(nt[2]&&nt[2].length?'<span class="sn-keys-t">重點</span><ul class="sn-keys">'+nt[2].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''):'';
+  if(nt){const t=nt[0];$('#notePlay').href='https://youtu.be/'+VID+(t?'?t='+t:'');$('#noteTime').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');}
+  $('.slide-note').scrollTop=0;}
   $('#slideCount').textContent=slide+' / '+NSL;$('#slidePrev').disabled=slide===1;$('#slideNext').disabled=slide===NSL;
   $$('#slideStrip button').forEach(b=>b.setAttribute('aria-current',+b.dataset.s===slide?'true':'false'));
   const cur=$(`#slideStrip [data-s="${slide}"]`);if(cur&&!silent)cur.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
