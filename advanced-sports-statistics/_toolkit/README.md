@@ -19,6 +19,7 @@
 | `teacher.html` | 教師頁：學生進度表、排序搜尋、作業答案明細、CSV 匯出 |
 | `intro.*` | 首頁 Galton board 動畫 |
 | `lecvid.*` | 投影片頁上方的「完整講解影片」；影片 ID 寫在網站根目錄 `lecture-videos.js`，留空的章節不顯示 |
+| `slidenotes.*` | 投影片右側（手機在下方）的「本張重點」；資料在各章 `slides/notes.js`，跟著翻頁更新 |
 | `render_decks.py` | 講義轉投影片圖前的修正副本（公式、Wingdings、字型行高、SmartArt），完整流程寫在檔頭 |
 | `example-*.json` | content.json、source.json、資料 manifest 的實例 |
 
