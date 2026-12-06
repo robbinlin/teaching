@@ -5,10 +5,10 @@
 window.LECTURE_VIDEOS = {
   1: {id: '', minutes: 19},
   2: {id: '', minutes: 20},
-  3: {id: '', minutes: 18},
+  3: {id: 'C6uWcXN4x2o', minutes: 18},
   4: {id: 'grzCuT3oLWc', minutes: 13},
   5: {id: 'PclEyWtV4fs', minutes: 16},
   6: {id: 'Xtc_e4CEDWc', minutes: 11},
   7: {id: '9vXxbotflmk', minutes: 18},
-  8: {id: '', minutes: 14}
+  8: {id: 'poDTkmL9CsE', minutes: 14}
 };
