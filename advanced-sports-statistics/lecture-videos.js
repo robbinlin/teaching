@@ -3,7 +3,7 @@
    對應 Dropbox「統計學課程講義/高等體育統計_八章講義_統一風格」的中文版影片；
    注意 Dropbox 的 06 是相關和迴歸（網站第 7 章），07 是兩個類別變數（網站第 6 章）。 */
 window.LECTURE_VIDEOS = {
-  1: {id: '', minutes: 19},
+  1: {id: 'J_0D81xKEQw', minutes: 19},
   2: {id: '7iLsaFoBGfg', minutes: 20},
   3: {id: 'C6uWcXN4x2o', minutes: 18},
   4: {id: 'grzCuT3oLWc', minutes: 13},
