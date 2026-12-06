@@ -4,7 +4,7 @@
    注意 Dropbox 的 06 是相關和迴歸（網站第 7 章），07 是兩個類別變數（網站第 6 章）。 */
 window.LECTURE_VIDEOS = {
   1: {id: '', minutes: 19},
-  2: {id: '', minutes: 20},
+  2: {id: '7iLsaFoBGfg', minutes: 20},
   3: {id: 'C6uWcXN4x2o', minutes: 18},
   4: {id: 'grzCuT3oLWc', minutes: 13},
   5: {id: 'PclEyWtV4fs', minutes: 16},
