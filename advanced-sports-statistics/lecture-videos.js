@@ -8,7 +8,7 @@ window.LECTURE_VIDEOS = {
   3: {id: '', minutes: 18},
   4: {id: '', minutes: 13},
   5: {id: '', minutes: 16},
-  6: {id: '', minutes: 11},
+  6: {id: 'Xtc_e4CEDWc', minutes: 11},
   7: {id: '9vXxbotflmk', minutes: 18},
   8: {id: '', minutes: 14}
 };
