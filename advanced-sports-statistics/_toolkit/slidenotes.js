@@ -7,12 +7,13 @@
   if(!Object.keys(N).length){box.hidden=true;box.parentNode.classList.add('no-notes');return;}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   var last=null;
-  function render(){
-    var m=/s-(\d+)\.jpg/.exec(img.getAttribute('src')||''),n=m?String(parseInt(m[1],10)):null;
+  function render(force){
+    var m=/s-(\d+)\.jpg/.exec(img.getAttribute('src')||''),n=force!=null?String(force):(m?String(parseInt(m[1],10)):null);
     if(n===last)return;last=n;var d=N[n];
     box.innerHTML=d?('<span class="label">第 '+n+' 張重點</span><h3>'+esc(d.t)+'</h3><ul>'+
       d.p.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'):'<p class="sn-empty">這一張沒有重點說明。</p>';
   }
-  new MutationObserver(render).observe(img,{attributes:true,attributeFilter:['src']});
+  new MutationObserver(function(){render();}).observe(img,{attributes:true,attributeFilter:['src']});
+  window.SlideNotes={show:function(n){render(n);}};   // 講解影片播放時由 lecvid.js 呼叫
   render();
 })();

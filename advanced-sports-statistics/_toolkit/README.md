@@ -18,8 +18,9 @@
 | `auth.js/.css` | Firebase Google 登入、本機＋雲端進度合併、首頁個人進度、教師入口 |
 | `teacher.html` | 教師頁：學生進度表、排序搜尋、作業答案明細、CSV 匯出 |
 | `intro.*` | 首頁 Galton board 動畫 |
-| `lecvid.*` | 投影片頁上方的「完整講解影片」；影片 ID 寫在網站根目錄 `lecture-videos.js`，留空的章節不顯示 |
-| `slidenotes.*` | 投影片右側（手機在下方）的「本張重點」；資料在各章 `slides/notes.js`，跟著翻頁更新 |
+| `lecvid.*` | 投影片頁上方：講解影片（左）＋本張重點（右），與下方投影片同步。影片 ID 在根目錄 `lecture-videos.js`，換頁秒數在各章 `slides/times.js`；留空的章節不顯示 |
+| `align_video.py` | 比對影片畫面與投影片圖，求各張在講解影片中的開始秒數（產生 `slides/times.js` 的資料） |
+| `slidenotes.*` | 「本張重點」；資料在各章 `slides/notes.js`。有講解影片時移到影片右側，沒有影片時留在投影片右側（手機在下方） |
 | `render_decks.py` | 講義轉投影片圖前的修正副本（公式、Wingdings、字型行高、SmartArt），完整流程寫在檔頭 |
 | `example-*.json` | content.json、source.json、資料 manifest 的實例 |
 
