@@ -32,7 +32,7 @@ const ARCH=(function(){
   const cl=new THREE.Mesh(new THREE.BoxGeometry(1.0,0.012,0.005),new THREE.MeshBasicMaterial({color:0xffc86a,toneMapped:false}));cl.rotation.z=Math.atan(0.6);con.add(cl);
   const roseGlow=glow(0x6070ff,3.6,0.22);roseGlow.position.set(0,4.42,-5.0);scene.add(roseGlow);
   // rolling ladder at the right end of the shelf
-  (function(){const g=new THREE.Group();const wood=0x5a3a22;[-0.22,0.22].forEach(x=>{const r=new THREE.Mesh(new THREE.BoxGeometry(0.05,3.5,0.05),new THREE.MeshStandardMaterial({color:wood,roughness:.8}));r.position.set(x,1.75,0);g.add(r);});
+  let ladderPrim=null;(function(){const g=new THREE.Group();ladderPrim=g;const wood=0x5a3a22;[-0.22,0.22].forEach(x=>{const r=new THREE.Mesh(new THREE.BoxGeometry(0.05,3.5,0.05),new THREE.MeshStandardMaterial({color:wood,roughness:.8}));r.position.set(x,1.75,0);g.add(r);});
     for(let i=0;i<9;i++){const s=new THREE.Mesh(new THREE.CylinderGeometry(0.018,0.018,0.44,6),gold);s.rotation.z=Math.PI/2;s.position.set(0,0.3+i*0.38,0);g.add(s);}
     g.position.set(4.35,0,-4.1);g.rotation.x=-0.17;scene.add(g);})();
   // floating books with flapping pages
@@ -60,6 +60,9 @@ const ARCH=(function(){
         const l=new THREE.PointLight(0xffe0b0,0.5,3.5,1.6);l.position.set(2.6,1.6,3.0);scene.add(l);});
       put('desk',m=>{m.scale.set(1.95,1.125,1.6);m.position.set(0,0,0);window.__desk.add(m);if(window.__deskPrim)window.__deskPrim.visible=false;});
       put('hero',m=>{m.scale.setScalar(1.22);hero.body.children.forEach(c=>c.visible=false);hero.body.add(m);heroM=m;});
+      put('armchair',m=>{m.scale.setScalar(1.35);m.position.set(-4.8,0,1.4);m.rotation.y=0.6;scene.add(m);if(window.__chairPrim)window.__chairPrim.visible=false;});
+      put('plant',m=>{m.scale.setScalar(1.5);m.position.set(-6.6,0,-4.0);scene.add(m);if(window.__potPrim)window.__potPrim.visible=false;});
+      put('ladder',m=>{const g=new THREE.Group();m.scale.set(1.3,3.5,1.3);g.add(m);g.position.set(4.35,0,-4.1);g.rotation.x=-0.17;scene.add(g);if(ladderPrim)ladderPrim.visible=false;});
       put('armillary',m=>{m.scale.setScalar(1.7);armil=m;m.position.set(-6.4,0,2.8);m.rotation.y=0.5;scene.add(m);if(window.__globeStand)window.__globeStand.visible=false;});};
     const tryLoad=i=>{if(i>=urls.length)return;const s=document.createElement('script');s.src=urls[i];s.onload=go;s.onerror=()=>tryLoad(i+1);document.head.appendChild(s);};tryLoad(0);})();
   return {tick(dt,t){if(flame){const f=0.85+0.15*Math.sin(t*9)+0.08*Math.sin(t*23.7);flame.material.opacity=0.8*f;flame.scale.setScalar(0.5*(0.9+0.12*f));flameL.intensity=0.9*f;}if(heroM){heroM.rotation.z=hero.legs[0].rotation.x*0.16;heroM.rotation.x=Math.abs(hero.legs[0].rotation.x)*0.08;}if(owl){owl.position.y=0.02+Math.sin(t*1.6)*0.02;owl.rotation.y=-0.45+Math.sin(t*0.5)*0.12;owl.rotation.z=Math.sin(t*1.1)*0.025;}flyers.forEach(f=>{const a=f.a+t*f.sp;f.g.position.set(Math.cos(a)*4.8,f.base.y+Math.sin(t*0.9+f.ph)*0.18,-1.6+Math.sin(a)*2.0);f.g.rotation.set(0.25+Math.sin(t*0.7+f.ph)*0.12,-a+Math.PI/2,Math.sin(t+f.ph)*0.1);const o=0.55+Math.sin(t*2.2+f.ph)*0.25;f.L.rotation.z=o;f.R.rotation.z=-o;f.fp.rotation.z=-(0.2+((t*0.9+f.ph)%1)*2.6);});
