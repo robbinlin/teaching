@@ -1,12 +1,13 @@
 """把 Tripo 匯出的高面數 GLB 壓成網頁可用的小檔：pymeshlab 保留貼圖的邊收縮減面＋貼圖縮小。
 用法（需用裝了 pymeshlab 的環境）:
-  C:/Users/user/.venvs/meshtools/Scripts/python.exe glb_slim2.py in.glb out.glb [目標面數=12000] [貼圖=1024]"""
+  C:/Users/user/.venvs/meshtools/Scripts/python.exe glb_slim2.py in.glb out.glb [目標面數=12000] [貼圖=1024] [最低y]"""
 import json, struct, sys, io
 import numpy as np, pymeshlab
 from PIL import Image
 src, dst = sys.argv[1], sys.argv[2]
 TARGET = int(sys.argv[3]) if len(sys.argv) > 3 else 12000
 TEX = int(sys.argv[4]) if len(sys.argv) > 4 else 1024
+YMIN = float(sys.argv[5]) if len(sys.argv) > 5 else None  # 只保留重心高於此 y 的面（裁掉下半部）
 b = open(src, 'rb').read()
 n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n]); bin0 = b[20 + n + 8:]
 def view(i): v = j['bufferViews'][i]; o = v.get('byteOffset', 0); return bin0[o:o + v['byteLength']]
@@ -19,6 +20,8 @@ upos, inv = np.unique(np.round(pos, 6), axis=0, return_inverse=True); inv = inv.
 faces = inv[idx].reshape(-1, 3); wuv = uv[idx]
 ok = (faces[:, 0] != faces[:, 1]) & (faces[:, 1] != faces[:, 2]) & (faces[:, 0] != faces[:, 2])
 faces = faces[ok]; wuv = wuv.reshape(-1, 3, 2)[ok].reshape(-1, 2)
+if YMIN is not None:
+    keep = upos[faces][:, :, 1].mean(1) >= YMIN; faces = faces[keep]; wuv = wuv.reshape(-1, 3, 2)[keep].reshape(-1, 2)
 # pymeshlab needs a texture bound to the mesh, so go through a temporary OBJ+MTL
 import tempfile, os
 td = tempfile.mkdtemp(); obj = os.path.join(td, 'm.obj')

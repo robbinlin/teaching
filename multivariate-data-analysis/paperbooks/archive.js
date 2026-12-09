@@ -4,8 +4,9 @@ const ARCH=(function(){
   const glow=(c,s,o)=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:c,transparent:true,opacity:o===undefined?1:o,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));m.scale.setScalar(s);m.raycast=()=>{};return m;};
   const gold=new THREE.MeshStandardMaterial({color:0xc9a14a,metalness:.75,roughness:.35});
   // gold trim on the shelf
-  [0.04,1.0,1.96,2.92].forEach(y=>{const s=new THREE.Mesh(new THREE.BoxGeometry(SW+0.32,0.025,0.02),gold);s.position.set(0,y+0.045,SHELF_Z+0.315);scene.add(s);});
-  const crown=new THREE.Mesh(new THREE.BoxGeometry(SW+0.64,0.04,0.03),gold);crown.position.set(0,3.2,SHELF_Z+0.37);scene.add(crown);
+  const shelfTrim=[];
+  [0.04,1.0,1.96,2.92].forEach(y=>{const s=new THREE.Mesh(new THREE.BoxGeometry(SW+0.32,0.025,0.02),gold);s.position.set(0,y+0.045,SHELF_Z+0.315);scene.add(s);shelfTrim.push(s);});
+  const crown=new THREE.Mesh(new THREE.BoxGeometry(SW+0.64,0.04,0.03),gold);crown.position.set(0,3.2,SHELF_Z+0.37);scene.add(crown);shelfTrim.push(crown);
   // gothic arched windows (night sky)
   const archTex=canvasTex(256,576,(g,w,h)=>{g.save();g.beginPath();g.moveTo(8,h-4);g.lineTo(8,w/2);g.quadraticCurveTo(8,6,w/2,4);g.quadraticCurveTo(w-8,6,w-8,w/2);g.lineTo(w-8,h-4);g.closePath();g.clip();
     const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#0b1640');gr.addColorStop(0.6,'#1d2f6a');gr.addColorStop(1,'#3a4f8a');g.fillStyle=gr;g.fillRect(0,0,w,h);
@@ -67,6 +68,13 @@ const ARCH=(function(){
       put('lectern',m=>{m.scale.setScalar(1.35);m.position.set(-3.3,0,-0.5);m.rotation.y=0.5;scene.add(m);OBST.push({x:-3.3,z:-0.5,r:0.5});});
       put('bookpile',m=>{m.scale.setScalar(1.45);m.position.set(5.1,0,-4.2);m.rotation.y=-0.4;scene.add(m);OBST.push({x:5.1,z:-4.2,r:0.6});});
       put('clock',m=>{m.scale.setScalar(2.6);m.position.set(-4.95,0,-4.75);scene.add(m);OBST.push({x:-4.95,z:-4.75,r:0.5});});
+      put('bookcase',m=>{m.scale.set(8.48,7.085,3.6);m.position.set(0.07,-3.065,-4.62);m.traverse(o=>{if(o.isMesh)o.receiveShadow=true;});scene.add(m);if(window.__shelfPrim)window.__shelfPrim.visible=false;shelfTrim.forEach(o=>o.visible=false);});
+      put('bookrow',m=>{const tints=[0xd8ccc0,0xb0a89c,0xbcc6e0,0xe0c8a0,0xa8c4b0,0xd0b0c0,0x9aa0b4];let k=0,sd=5;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
+        const bb=new THREE.Box3().setFromObject(m),L0=bb.max.x-bb.min.x,cx=(bb.max.x+bb.min.x)/2,H0=bb.max.y-bb.min.y,D0=bb.max.z-bb.min.z;
+        ROWS.forEach((y,row)=>{const ob=[[-1.45,-1.09],[1.09,1.45]];for(let j=0;j<12;j++)if(Math.floor(j/4)===row)ob.push([BOOKX(j)-0.15,BOOKX(j)+0.15]);ob.sort((a,b)=>a[0]-b[0]);let x=-3.84;ob.concat([[3.84,9]]).forEach(([a,b])=>{let L=a-x;const x0=x;x=Math.max(x,b);if(L<0.22)return;
+          const n=Math.max(1,Math.round(L/0.72)),w=(L-0.03)/n;for(let i=0;i<n;i++){const c=m.clone();c.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.color.setHex(tints[k%tints.length]);}});k++;
+            const flip=rnd()<0.5,hs=(0.56+rnd()*0.14)/H0;const sx=(flip?-1:1)*w/L0;c.scale.set(sx,hs,0.36/D0);c.position.set(x0+0.015+w*(i+0.5)-cx*sx,y+BOARD/2-bb.min.y*hs,SHELF_Z+0.02-((bb.max.z+bb.min.z)/2)*(0.36/D0));scene.add(c);}});});
+        if(window.__fillers)window.__fillers.visible=false;});
       put('armillary',m=>{m.scale.setScalar(1.7);armil=m;m.position.set(-6.4,0,2.8);m.rotation.y=0.5;scene.add(m);if(window.__globeStand)window.__globeStand.visible=false;});};
     const tryLoad=i=>{if(i>=urls.length)return;const s=document.createElement('script');s.src=urls[i];s.onload=go;s.onerror=()=>tryLoad(i+1);document.head.appendChild(s);};tryLoad(0);})();
   return {tick(dt,t){if(flame){const f=0.85+0.15*Math.sin(t*9)+0.08*Math.sin(t*23.7);flame.material.opacity=0.8*f;flame.scale.setScalar(0.5*(0.9+0.12*f));flameL.intensity=0.9*f;}if(heroM){heroM.rotation.z=hero.legs[0].rotation.x*0.16;heroM.rotation.x=Math.abs(hero.legs[0].rotation.x)*0.08;}if(owl){owl.position.y=0.02+Math.sin(t*1.6)*0.02;owl.rotation.y=-0.45+Math.sin(t*0.5)*0.12;owl.rotation.z=Math.sin(t*1.1)*0.025;}flyers.forEach(f=>{const a=f.a+t*f.sp;f.g.position.set(Math.cos(a)*4.8,f.base.y+Math.sin(t*0.9+f.ph)*0.18,-1.6+Math.sin(a)*2.0);f.g.rotation.set(0.25+Math.sin(t*0.7+f.ph)*0.12,-a+Math.PI/2,Math.sin(t+f.ph)*0.1);const o=0.55+Math.sin(t*2.2+f.ph)*0.25;f.L.rotation.z=o;f.R.rotation.z=-o;f.fp.rotation.z=-(0.2+((t*0.9+f.ph)%1)*2.6);});
