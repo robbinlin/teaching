@@ -215,8 +215,8 @@ const dust=(function(){const N=260,p=new Float32Array(N*3);for(let i=0;i<N;i++){
 /* ---------- camera ---------- */
 const cam={pos:new THREE.Vector3(0,7.5,12.5),look:new THREE.Vector3(0,1.6,-3),mode:'follow',focus:null};camera.position.copy(cam.pos);camera.lookAt(cam.look);
 function camGoal(){const p=hero.g.position;const narrow=camera.aspect<0.9;if(cam.mode==='book'&&cam.focus){const f=cam.focus;return {pos:new THREE.Vector3(f.x*0.8+(narrow?0:0.5),2.9,f.z+(narrow?6.8:5.4)),look:new THREE.Vector3(f.x*0.85+(narrow?0:0.5),1.35,f.z-1.2)};}
-  const tanH=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.aspect;const need=(SW/2+0.55)/tanH;
-  if(!narrow&&need<12.5){const D=Math.max(6.4,need);const z=Math.max(SHELF_Z+D,p.z+4.2);const px=THREE.MathUtils.clamp(p.x*0.12,-1,1);return {pos:new THREE.Vector3(px,2.5+D*0.13,z),look:new THREE.Vector3(px*0.8,1.3,SHELF_Z+0.4)};}
+  const tanH=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.aspect;const need=(SW/2+1.6)/tanH;
+  if(!narrow&&need<14){const D=Math.max(6.4,need);const z=Math.max(SHELF_Z+D,p.z+4.2);const px=THREE.MathUtils.clamp(p.x*0.12,-1,1);return {pos:new THREE.Vector3(px,2.5+D*0.13,z),look:new THREE.Vector3(px*0.8,1.3,SHELF_Z+0.4)};}
   const zoff=narrow?8.6:7.2;const px=THREE.MathUtils.clamp(p.x*0.62,-3.6,3.6);return {pos:new THREE.Vector3(px,3.5+(p.z<-2?0.3:0),Math.min(p.z+zoff,11)),look:new THREE.Vector3(p.x*0.78,1.25,p.z-2.0)};}
 
 /* ---------- UI ---------- */
@@ -249,7 +249,7 @@ function putBack(){if(!selected||busy)return;busy=true;card.classList.remove('on
 function openBook(){if(!selected||busy)return;busy=true;const bk=selected;AUDIO.open();card.classList.remove('on');const g=bk.grp;const dir=new THREE.Vector3();camera.getWorldDirection(dir);
   gsap.to(g.position,{x:camera.position.x+dir.x*1.0,y:camera.position.y+dir.y*1.0,z:camera.position.z+dir.z*1.0,duration:0.9,ease:'power2.in'});
   $('fadeT').textContent='《'+bk.b.title+'》';setTimeout(()=>$('fade').classList.add('on'),450);setTimeout(()=>{location.href=bk.b.file;},1250);}
-window.__lib={scene,renderer,books:BOOKS.map(b=>b.b.title),choose:i=>chooseBook(BOOKS[i]),open:openBook,back:putBack,walk:(x,z)=>walkTo({x,z}),state:()=>({selected:selected?selected.i:null,busy,near:nearB?nearB.i:null,hero:hero.g.position.toArray().map(v=>+v.toFixed(2)),mode:cam.mode})};
+window.__lib={scene,renderer,camera,books:BOOKS.map(b=>b.b.title),choose:i=>chooseBook(BOOKS[i]),open:openBook,back:putBack,walk:(x,z)=>walkTo({x,z}),state:()=>({selected:selected?selected.i:null,busy,near:nearB?nearB.i:null,hero:hero.g.position.toArray().map(v=>+v.toFixed(2)),mode:cam.mode})};
 
 let down=null;
 renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];AUDIO.init();});

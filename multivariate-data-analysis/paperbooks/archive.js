@@ -64,8 +64,8 @@ const ARCH=(function(){
       put('plant',m=>{m.scale.setScalar(1.5);m.position.set(-6.6,0,-4.0);scene.add(m);if(window.__potPrim)window.__potPrim.visible=false;});
       put('ladder',m=>{const g=new THREE.Group();m.scale.set(1.3,3.5,1.3);g.add(m);g.position.set(4.35,0,-4.1);g.rotation.x=-0.17;scene.add(g);if(ladderPrim)ladderPrim.visible=false;});
       put('telescope',m=>{m.scale.setScalar(2.3);m.position.set(6.0,0,3.2);m.rotation.y=-0.3;scene.add(m);OBST.push({x:6.1,z:3.3,r:0.95});});
-      put('lectern',m=>{m.scale.setScalar(1.35);m.position.set(-6.3,0,-1.4);m.rotation.y=0.9;scene.add(m);OBST.push({x:-6.3,z:-1.4,r:0.55});});
-      put('bookpile',m=>{m.scale.setScalar(1.45);m.position.set(6.2,0,-4.3);m.rotation.y=-0.4;scene.add(m);OBST.push({x:6.2,z:-4.3,r:0.6});});
+      put('lectern',m=>{m.scale.setScalar(1.35);m.position.set(-3.3,0,-0.5);m.rotation.y=0.5;scene.add(m);OBST.push({x:-3.3,z:-0.5,r:0.5});});
+      put('bookpile',m=>{m.scale.setScalar(1.45);m.position.set(5.1,0,-4.2);m.rotation.y=-0.4;scene.add(m);OBST.push({x:5.1,z:-4.2,r:0.6});});
       put('clock',m=>{m.scale.setScalar(2.6);m.position.set(-4.95,0,-4.75);scene.add(m);OBST.push({x:-4.95,z:-4.75,r:0.5});});
       put('armillary',m=>{m.scale.setScalar(1.7);armil=m;m.position.set(-6.4,0,2.8);m.rotation.y=0.5;scene.add(m);if(window.__globeStand)window.__globeStand.visible=false;});};
     const tryLoad=i=>{if(i>=urls.length)return;const s=document.createElement('script');s.src=urls[i];s.onload=go;s.onerror=()=>tryLoad(i+1);document.head.appendChild(s);};tryLoad(0);})();
