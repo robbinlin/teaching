@@ -1,6 +1,6 @@
 // 書庫端到端測試：node libtest.js out/index.html [模型數=8]
 const path=require('path');const {chromium}=require(path.join(process.env.USERPROFILE,'node_modules','playwright'));
-(async()=>{const N=+(process.argv[3]||8);const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1100,height:700}});
+(async()=>{const N=+(process.argv[3]||9);const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1100,height:700}});
 const errs=[];p.on('pageerror',e=>errs.push('pageerror '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text().slice(0,160));});
 await p.goto('file:///'+path.resolve(process.argv[2]).split(path.sep).join('/'),{waitUntil:'commit'});
 await p.waitForFunction(()=>window.__booted===true,null,{timeout:150000});
