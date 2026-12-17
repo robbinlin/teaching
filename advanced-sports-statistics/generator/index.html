@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>練習資料產生器｜高等體育統計</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}
+
+/* Layout: one chapter, five stages as tabs under a sticky bar; each stage is one focused page with prev/next. Paper ground, deep-teal ink, two analytic marks (teal = mean, amber = median). */
+:root{
+  --bg:#F5F4EE; --surface:#FFFFFF; --ink:#152826; --muted:#566865; --line:#D8DCD4;
+  --accent:#0B7A80; --accent-ink:#FFFFFF; --amber:#B4530A; --soft:#E7EEEB;
+  --ok:#1E7B45; --bad:#B42318; --band:#163533; --band-ink:#E8F1EE; --band-muted:#9FBDB7;
+  --display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1716; --surface:#152220; --ink:#E4ECE9; --muted:#9AAEA9; --line:#2B3B38;
+  --accent:#45C1C6; --accent-ink:#04201F; --amber:#F0A24A; --soft:#1B2C2A;
+  --ok:#5BC98A; --bad:#F2877D; --band:#0A2321; --band-ink:#DDEBE7; --band-muted:#86A8A2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1716; --surface:#152220; --ink:#E4ECE9; --muted:#9AAEA9; --line:#2B3B38;
+  --accent:#45C1C6; --accent-ink:#04201F; --amber:#F0A24A; --soft:#1B2C2A;
+  --ok:#5BC98A; --bad:#F2877D; --band:#0A2321; --band-ink:#DDEBE7; --band-muted:#86A8A2; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+.hero>*,.top>*,.concept>*,.guide-layout>*{min-width:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--band)}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+h1,h2,h3,h4{text-wrap:balance;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* top band */
+.band{background:var(--band);color:var(--band-ink)}
+.top{display:flex;align-items:center;gap:16px;padding-block:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand-mark{font-family:var(--mono);font-size:12px;border:1px solid var(--band-muted);padding:4px 6px;letter-spacing:.06em}
+.brand strong{display:block;font-size:15px;line-height:1.2}
+.brand small{display:block;font-size:12px;color:var(--band-muted)}
+.meter{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--band-muted)}
+.meter-track{width:140px;height:6px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden}
+.meter-fill{height:100%;background:var(--band-ink);width:0;transition:width .3s ease}
+.meter b{color:var(--band-ink);font-family:var(--mono);font-weight:500}
+.hero{padding-block:28px 34px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero .label{color:var(--band-muted)}
+.hero h1{font-family:var(--display);font-size:clamp(28px,4.4vw,44px);line-height:1.2;margin:8px 0 10px;font-weight:700}
+.hero p{margin:0;color:var(--band-muted);max-width:56ch}
+.hero ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.hero li{display:flex;gap:10px;align-items:baseline;border-top:1px solid rgba(255,255,255,.12);padding-top:8px}
+.hero li span{font-family:var(--mono);font-size:12px;color:var(--band-muted)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:13px;color:var(--band-muted)}
+.facts b{color:var(--band-ink);font-family:var(--mono);font-weight:500}
+
+/* stage bar */
+.stagebar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.stages{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+.stages::-webkit-scrollbar{display:none}
+.stage-tab{flex:0 0 auto;display:flex;align-items:center;gap:8px;border:1px solid transparent;background:none;padding:8px 12px;border-radius:8px;font-size:15px;color:var(--muted);transition:background .2s,color .2s}
+.stage-tab:hover{background:var(--soft);color:var(--ink)}
+.stage-tab[aria-current="page"]{background:var(--surface);border-color:var(--line);color:var(--ink);font-weight:700}
+.stage-tab .n{font-family:var(--mono);font-size:12px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line)}
+.stage-tab.done .n{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+
+main{padding-block:28px 64px}
+.stage{display:grid;gap:28px}
+.stage[hidden]{display:none}
+.stage-head h2{font-family:var(--display);font-size:clamp(24px,3.2vw,32px);line-height:1.25;margin-top:4px}
+.stage-head p{margin:8px 0 0;color:var(--muted);max-width:65ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.panel h3{font-size:18px;margin-bottom:6px}
+.prose{max-width:68ch}
+.prose p{margin:0 0 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:8px;padding:10px 16px;font-weight:500;border:1px solid var(--line);background:var(--surface);transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{transform:translateY(-1px)}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+.btn svg{width:16px;height:16px;flex:0 0 auto}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:7px 12px;font-size:14px;color:var(--muted);transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.controls label{font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+input[type=range]{accent-color:var(--accent)}
+
+/* videos */
+.videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.video{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.video .thumb{position:relative;display:block;aspect-ratio:16/9;max-width:100%;background:var(--soft)}
+.video .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.video .play{position:absolute;inset:auto 12px 12px auto;width:44px;height:44px;border-radius:50%;background:rgba(10,20,20,.78);display:grid;place-items:center;transition:transform .2s}
+.video .thumb:hover .play{transform:translateY(-2px)}
+.video .play svg{width:18px;height:18px;fill:#fff;margin-left:3px}
+.video .seen{position:absolute;left:10px;top:10px;font-size:12px;background:var(--ok);color:var(--bg);padding:2px 8px;border-radius:20px}
+.video .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.video h3{font-size:16px;line-height:1.4}
+.video p{margin:0;font-size:14px;color:var(--muted)}
+.chips{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px}
+.chips a{display:grid;grid-template-columns:44px 1fr;gap:8px;text-decoration:none;color:var(--ink);font-size:13px;padding:4px 6px;border-radius:6px;transition:background .2s}
+.chips a:hover{background:var(--soft)}
+.chips .t{font-family:var(--mono);color:var(--accent)}
+.note{font-size:13px;color:var(--muted)}
+
+/* concepts */
+.concept{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:start}
+.concept-text .num{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.06em}
+.concept-text h3{font-family:var(--display);font-size:22px;margin:4px 0 8px}
+.concept-text p{margin:0 0 10px;color:var(--ink)}
+.concept-text .tip{font-size:14px;color:var(--muted);border-left:2px solid var(--line);padding-left:12px}
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px;min-width:0}
+.widget-title{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.widget-title strong{font-size:15px}
+.chart{width:100%;overflow-x:auto}
+.chart svg{display:block;width:100%;height:auto;min-width:300px}
+.chart text{fill:var(--muted);font-family:var(--mono);font-size:11px}
+.chart .axis{stroke:var(--line)}
+.chart .grid{stroke:var(--line);stroke-dasharray:2 4}
+.chart .bar{fill:var(--accent);opacity:.28}
+.chart .bar:hover{opacity:.45}
+.chart .mean{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4}
+.chart .median{stroke:var(--amber);stroke-width:2}
+.chart .meanlab{fill:var(--accent);font-weight:500}
+.chart .medlab{fill:var(--amber);font-weight:500}
+.chart .box{fill:var(--soft);stroke:var(--ink);stroke-width:1.2}
+.chart .whisk{stroke:var(--ink);stroke-width:1.2}
+.chart .out{fill:var(--surface);stroke:var(--ink);stroke-width:1.2;cursor:pointer}
+.chart .out.ext{fill:var(--ink)}
+.chart .out:hover,.chart .out.sel{stroke:var(--amber);stroke-width:2.5}
+.chart .grp{fill:var(--ink);font-size:12px}
+.chart .dot{fill:var(--ink);cursor:grab;transition:fill .15s}
+.chart .dot:hover,.chart .dot.active{fill:var(--amber)}
+.chart .iqr{fill:var(--amber);opacity:.12}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}
+.stat{border-top:1px solid var(--line);padding-top:6px}
+.stat span{display:block;font-size:12px;color:var(--muted)}
+.stat b{font-family:var(--mono);font-weight:500;font-size:16px;font-variant-numeric:tabular-nums}
+.stat.mean b{color:var(--accent)} .stat.med b{color:var(--amber)}
+.readout{font-size:14px;background:var(--soft);border-radius:8px;padding:10px 12px;margin:0}
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:500;color:var(--muted);font-size:13px}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+th.n{text-align:right}
+.example{background:var(--band);color:var(--band-ink);border-radius:var(--r);padding:20px 22px;display:grid;gap:6px}
+.example .label{color:var(--band-muted)}
+.example p{margin:0;max-width:70ch}
+
+/* slides */
+.viewer{display:grid;gap:12px}
+.slide-frame{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;max-width:100%}
+.slide-frame img{width:100%;height:100%;object-fit:contain;display:block}
+.slide-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.slide-nav .count{font-family:var(--mono);font-size:14px;margin-right:auto}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.strip button{flex:0 0 auto;width:112px;border:2px solid transparent;border-radius:6px;padding:0;background:var(--surface);overflow:hidden;opacity:.7;transition:opacity .2s,border-color .2s}
+.strip button img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.strip button[aria-current="true"]{border-color:var(--accent);opacity:1}
+.strip button:hover{opacity:1}
+.dl-row{display:flex;flex-wrap:wrap;gap:10px}
+
+/* spss */
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.file{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--surface)}
+.file .ext{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:4px;padding:2px 5px;color:var(--muted);flex:0 0 auto;margin-top:2px}
+.file div{min-width:0;flex:1}
+.file strong{display:block;font-size:14px;font-weight:500;line-height:1.45}
+.file small{display:block;font-size:12px;color:var(--muted);word-break:break-all}
+.file button{margin-top:6px;border:0;background:none;color:var(--accent);padding:0;font-size:13px;font-weight:500}
+.file .inzip{margin-top:6px;font-size:12px;color:var(--muted)}
+.guide-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px);display:grid;gap:2px;font-size:14px}
+.toc a{display:flex;gap:8px;text-decoration:none;color:var(--muted);padding:6px 8px;border-radius:6px;transition:background .2s,color .2s}
+.toc a:hover{background:var(--soft);color:var(--ink)}
+.toc a.done{color:var(--ok)}
+.toc a .ck{width:14px;flex:0 0 auto}
+.sec{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);margin-bottom:12px;scroll-margin-top:80px}
+.sec>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:12px;align-items:center;font-weight:700;font-size:17px}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary .chev{margin-left:auto;transition:transform .2s;width:18px;height:18px;flex:0 0 auto}
+.sec[open]>summary .chev{transform:rotate(180deg)}
+.sec>summary .badge{font-size:12px;font-weight:500;color:var(--ok);font-family:var(--mono)}
+.sec-body{padding:0 18px 18px;border-top:1px solid var(--line)}
+.sec-body h3{font-size:17px;margin:22px 0 8px}
+.sec-body h4{font-size:15px;margin:18px 0 6px;color:var(--accent)}
+.sec-body p,.sec-body li{max-width:72ch}
+.sec-body p{margin:0 0 10px}
+.sec-body ol,.sec-body ul{margin:0 0 10px;padding-left:22px}
+.sec-body code{font-family:var(--mono);font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:4px}
+.code{position:relative;background:var(--band);color:var(--band-ink);border-radius:8px;padding:14px 16px;margin:6px 0 12px;overflow-x:auto}
+.code pre{margin:0;font-family:var(--mono);font-size:13px;line-height:1.6}
+.code button{position:absolute;right:8px;top:8px;font-size:12px;border:1px solid var(--band-muted);background:none;color:var(--band-ink);border-radius:6px;padding:2px 8px}
+figure{margin:8px 0 16px}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:var(--soft)}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.borrowed{font-size:12px;color:var(--amber);margin:0 0 6px}
+.sec-done{display:flex;justify-content:flex-end;margin-top:12px}
+.slideref{border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;background:var(--soft);padding:12px 14px;margin:6px 0 14px;display:grid;gap:8px}
+.slideref .label{color:var(--amber)}
+.slideref p{margin:0;font-size:14px}
+.slideref .pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.slideref figure{margin:0}
+.slideref img{border-radius:4px}
+.slideref figcaption{display:flex;justify-content:space-between;gap:8px}
+.slideref figcaption a{font-size:13px}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(5,12,12,.86);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lightbox img{max-width:100%;max-height:85vh;border-radius:6px;background:#fff}
+.lightbox p{color:#e8f1ee;font-size:14px;margin:10px 0 0;text-align:center}
+.lightbox button{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 12px);background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:8px;padding:8px 12px}
+
+/* quiz & homework */
+.qlist{display:grid;gap:14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:10px}
+.q legend,.q .prompt{font-weight:500;font-size:16px;padding:0;display:flex;gap:10px}
+.q .qn{font-family:var(--mono);font-size:13px;color:var(--accent);flex:0 0 auto;padding-top:2px}
+fieldset.q{margin:0;min-width:0}
+.opts{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer;transition:border-color .2s,background .2s}
+.opt:hover{border-color:var(--accent)}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent)}
+.fb{border-radius:8px;padding:10px 12px;font-size:14px;margin:0}
+.fb.ok{background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.fb.no{background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.fb b{display:block;margin-bottom:2px}
+.fb.ok b{color:var(--ok)} .fb.no b{color:var(--bad)}
+.numrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.numrow input{font:inherit;font-family:var(--mono);width:160px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{font:inherit;width:100%;min-height:120px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus,.numrow input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+.ref{border-left:3px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0;padding:12px 14px;font-size:14px}
+.ref h4{font-size:14px;margin-bottom:6px;color:var(--accent)}
+.ref p{margin:0 0 6px}
+.ref table{font-size:13px;background:var(--surface)}
+.score{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.score b{font-family:var(--mono);font-size:28px;font-weight:500}
+.status-line{font-size:13px;color:var(--muted)}
+.confirm{display:inline-flex;gap:8px;align-items:center;font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;z-index:60;max-width:calc(100% - 32px)}
+footer{border-top:1px solid var(--line);padding-block:20px 32px;font-size:13px;color:var(--muted)}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:20px}
+  .videos{grid-template-columns:1fr}
+  .concept{grid-template-columns:1fr}
+  .guide-layout{grid-template-columns:1fr}
+  .toc{position:static;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .meter-track{width:90px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== account widget ===== */
+.acct{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--band-muted)}
+.wrap.top .acct{margin-left:auto}
+.wrap.top .meter{margin-left:0}
+.intro-top .acct{margin-left:16px}
+.acct-in{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:13px;font-weight:500;padding:7px 12px;border-radius:8px;border:1px solid rgba(232,241,238,.35);background:rgba(255,255,255,.06);color:var(--band-ink);cursor:pointer;transition:background .2s,border-color .2s}
+.acct-in:hover{background:rgba(255,255,255,.12);border-color:var(--band-ink)}
+.acct-in svg{width:16px;height:16px;flex:0 0 auto;background:#fff;border-radius:50%;padding:1px}
+.acct-user{display:inline-flex;align-items:center;gap:7px;color:var(--band-ink)}
+.acct-user img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.acct-name{max-width:14ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-sync{font-family:var(--mono);font-size:12px}
+.acct-out{font:inherit;font-size:12px;background:none;border:0;color:var(--band-muted);text-decoration:underline;cursor:pointer;padding:2px}
+.acct-out:hover{color:var(--band-ink)}
+.acct-teacher{font-size:12px;color:#04201F;background:#F0A24A;border-radius:20px;padding:2px 10px;text-decoration:none!important;font-weight:600}
+.acct-wait{opacity:.5}
+.my-prog{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin:10px 0 0}
+.my-prog .mp-bar{width:120px;height:6px;border-radius:3px;background:var(--soft);overflow:hidden;display:inline-block}
+.my-prog .mp-bar span{display:block;height:100%;background:var(--accent)}
+.my-prog b{font-family:var(--mono);font-weight:500;color:var(--accent)}
+@media (max-width:900px){.intro-top .acct{margin-left:auto}.acct-name{display:none}.acct-sync{display:none}}
+
+.gen-hero{padding-top:22px;padding-bottom:26px}
+.gen-hero h1{font-family:var(--display);font-size:clamp(26px,4vw,38px);margin:8px 0 8px}
+.gen-hero p{color:var(--band-muted);max-width:62ch;margin:0;line-height:1.75}
+.gen-grid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px;align-items:start;padding:24px 0 60px}
+@media (max-width:900px){.gen-grid{grid-template-columns:minmax(0,1fr)}}
+.gen-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.gen-card h2{font-size:16px;margin:0 0 14px}
+.fld{display:grid;gap:6px;margin-bottom:14px}
+.fld label{font-size:13px;color:var(--muted)}
+.fld select,.fld input{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);width:100%;box-sizing:border-box}
+.fld .hint{font-size:12px;color:var(--muted);line-height:1.6}
+.code-row{display:flex;gap:6px}.code-row .btn{white-space:nowrap;flex:none}.code-row input{font-family:var(--mono);font-size:13px;letter-spacing:0;min-width:0}
+.gen-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.scn h3{font-size:15px;margin:0 0 6px}
+.scn p{margin:0 0 10px;line-height:1.8}
+.case{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.case .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--accent);margin-bottom:8px}
+.case .find{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.7;margin:8px 0}
+.case .cite{font-size:13px;color:var(--muted);line-height:1.7;word-break:break-word}
+.case .cite a{color:var(--accent)}
+.sim-note{font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:10px}
+.dict td,.dict th,.prev td,.prev th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;white-space:nowrap}
+.dict th,.prev th{color:var(--muted);font-weight:500;background:var(--soft)}
+.prev td.n{font-family:var(--mono)}.prev th,.prev td{text-align:left}
+.tblx{overflow:auto;border:1px solid var(--line);border-radius:8px;max-height:360px}
+.tblx table{border-collapse:collapse;width:100%}
+.spss-tip{font-size:13px;line-height:1.8}
+.spss-tip code{font-family:var(--mono);background:var(--soft);padding:1px 6px;border-radius:5px}
+.muted{color:var(--muted)}
+.stack>*+*{margin-top:16px}
+</style>
+</head><body>
+<div class="band">
+  <div class="wrap top">
+    <div class="brand"><span class="brand-mark">Advanced Statistics</span><span><strong>高等體育統計</strong><small>國立體育大學 競技與教練科學研究所・林彥光 老師</small></span></div>
+    <a class="top-link" href="../" style="color:var(--band-muted);margin-left:auto">回課程首頁</a>
+  </div>
+  <div class="wrap gen-hero">
+    <span class="label" style="color:var(--band-muted)">練習資料產生器</span>
+    <h1>換一份資料，再練一次</h1>
+    <p>選運動項目與統計方法，就能下載一份可以直接用 SPSS 開啟的 .sav 練習資料。每份資料都依一篇已發表研究報告的平均數、標準差、相關或次數產生，下方附上研究出處。資料為模擬資料，僅供練習。</p>
+  </div>
+</div>
+
+<main class="wrap">
+ <div class="gen-grid">
+  <aside class="gen-card">
+    <h2>資料設定</h2>
+    <div class="fld"><label for="gMethod">統計方法</label><select id="gMethod"></select></div>
+    <div class="fld"><label for="gSport">運動項目</label><select id="gSport"></select></div>
+    <div class="fld"><label for="gN">樣本數</label><input id="gN" type="number" min="10" max="500" step="1"><span class="hint" id="gNHint"></span></div>
+    <div class="fld"><label for="gCode">資料代碼</label>
+      <div class="code-row"><input id="gCode" spellcheck="false" autocomplete="off"><button class="btn" id="gNew" type="button" title="換一份資料">換一份</button></div>
+      <span class="hint">同一個代碼一定產生同一份資料。交作業時請一併寫上代碼，老師貼上代碼就能還原你的資料核對答案。登入後，代碼會跟著你的帳號固定。</span></div>
+    <div class="gen-actions"><button class="btn primary" id="gSav" type="button">下載 .sav</button><button class="btn" id="gCsv" type="button">下載 CSV</button></div>
+  </aside>
+
+  <div class="stack">
+    <section class="gen-card scn" id="scn"></section>
+    <section class="gen-card"><h2>變數說明</h2><div class="tblx" style="max-height:none"><table class="dict" id="dict"></table></div></section>
+    <section class="gen-card"><h2>資料預覽 <span class="muted" id="prevN" style="font-weight:400;font-size:13px"></span></h2><div class="tblx"><table class="prev" id="prev"></table></div></section>
+    <section class="gen-card spss-tip" id="tip"></section>
+  </div>
+ </div>
+</main>
+<script>window.GEN_CASES={"descriptive": {"badminton": {"description": "本研究描述波蘭國家級青少年羽球選手（15–22 歲組）的衝刺、跳躍與反應力等神經肌肉體能指標。", "case": {"title": "青少年羽球選手神經肌肉表現與多方向速度的縱貫發展", "explanation": "研究追蹤 30 名國家級青少年羽球選手 16 個月，依年齡分為 8–14 歲與 15–22 歲兩組（各 15 人）。基線時較年長組 5 公尺衝刺 1.127 ± 0.087 秒、反向跳（CMJ）36.73 ± 4.92 cm，整體表現優於較年輕組。", "findings": "較年長組（n = 15）基線：5 m 衝刺 1.127 ± 0.087 s；後退衝刺 1.387 ± 0.078 s；連續反彈跳平均高度 31.17 ± 3.74 cm；CMJ 36.73 ± 4.92 cm；左腳單腳跳 18.39 ± 3.52 cm；反應力指數 3.434 ± 0.521", "citation": "Gepfert, M., Gołaś, A., Maszczyk, A., Zając, A., & Zwierzchowska, A. (2026). Longitudinal development of neuromuscular performance and multidirectional speed in youth badminton players: Evidence for parallel adaptation trajectories. Sensors, 26(11), 3393.", "doi": "10.3390/s26113393", "url": "https://doi.org/10.3390/s26113393"}, "spec": {"n": 15, "vars": [{"name": "sprint5", "label": "5 公尺直線衝刺 (秒)", "mean": 1.127, "sd": 0.087, "decimals": 3, "min": 0.8}, {"name": "backsprint", "label": "後退衝刺 (秒)", "mean": 1.387, "sd": 0.078, "decimals": 3, "min": 1.0}, {"name": "rebound", "label": "連續反彈跳平均高度 (cm)", "mean": 31.17, "sd": 3.74, "decimals": 2, "min": 0}, {"name": "cmj", "label": "反向跳高度 CMJ (cm)", "mean": 36.73, "sd": 4.92, "decimals": 2, "min": 0}, {"name": "slj_left", "label": "左腳單腳跳高度 (cm)", "mean": 18.39, "sd": 3.52, "decimals": 2, "min": 0}, {"name": "rsi", "label": "反應力指數", "mean": 3.434, "sd": 0.521, "decimals": 3, "min": 0}]}, "assumed": ["min 下限（0 或合理生理下限）為產生資料時避免不合理值而設定，非論文報告。", "論文未報告變項間相關，產生器若需相關可設為 0；描述統計不受影響。"]}, "baseball": {"description": "描述台灣職棒球隊選秀測試會（tryout）中64名成年男性投手的身體組成、肩關節活動度與衝刺能力。", "case": {"title": "台灣職棒選秀測試會成年投手的身體與場地測驗特徵", "explanation": "研究在2019年台灣某職棒球隊的選秀測試會中，對64名成年男性投手進行身高、體重、肩關節內外旋活動度、10公尺與30公尺衝刺、蹲跳等測驗，並以逐步多元迴歸預測球速；身高、CMJ比值與衝刺比值等變項可解釋約23%的球速變異（adjusted R²=0.230）。", "findings": "n=64；年齡23.9±2.8歲，身高180.3±5.9 cm，體重81.4±10.9 kg，肩外旋ROM 107.7±7.8°，肩內旋ROM 52.5±11.3°，10 m衝刺1.82±0.08 s，30 m衝刺4.05±0.17 s；迴歸adjusted R²=0.230", "citation": "Huang, J. H., Chen, S.-H., & Chiu, C. H. (2022). Correlation of pitching velocity with anthropometric measurements for adult male baseball pitchers in tryout settings. PLoS ONE, 17(3), e0265525.", "doi": "10.1371/journal.pone.0265525", "url": "https://doi.org/10.1371/journal.pone.0265525"}, "spec": {"n": 64, "vars": [{"name": "height", "label": "身高 (cm)", "mean": 180.3, "sd": 5.9, "decimals": 1}, {"name": "weight", "label": "體重 (kg)", "mean": 81.4, "sd": 10.9, "decimals": 1}, {"name": "er_rom", "label": "肩外旋活動度 (度)", "mean": 107.7, "sd": 7.8, "decimals": 1}, {"name": "ir_rom", "label": "肩內旋活動度 (度)", "mean": 52.5, "sd": 11.3, "decimals": 1, "min": 0}, {"name": "sprint10", "label": "10公尺衝刺 (秒)", "mean": 1.82, "sd": 0.08, "decimals": 2}, {"name": "sprint30", "label": "30公尺衝刺 (秒)", "mean": 4.05, "sd": 0.17, "decimals": 2}]}, "assumed": ["min 下限（內旋ROM ≥0）為避免模擬出不合理值而設定，論文未報告。"]}, "basketball": {"description": "本研究以 2000–2018 年 NBA 選秀聯合試訓（Draft Combine）中最終被選中的控球後衛為對象，描述其身高、體重、臂展、最大垂直跳、折返敏捷與四分之三場衝刺表現。", "case": {"title": "NBA 選秀聯合試訓中各位置的關鍵身體與體能指標", "explanation": "研究分析 2000–2018 年 NBA 選秀聯合試訓共 3,610 筆球員資料，比較各位置被選中與未被選中球員的測驗結果。被選中的控球後衛（n = 184）身高 186.3 (5.4) cm、臂展 198.0 (7.3) cm、最大垂直跳 91.9 (8.7) cm、折返敏捷 11.1 (0.45) 秒、四分之三場衝刺 3.2 (0.1) 秒。", "findings": "被選中控球後衛 n = 184；身高 186.3 (5.4) cm；體重 85.4 (6.8) kg；臂展 198.0 (7.3) cm；最大垂直跳 91.9 (8.7) cm；折返敏捷 11.1 (0.45) s；四分之三場衝刺 3.2 (0.1) s", "citation": "Cui, Y., Liu, F., Bao, D., Liu, H., Zhang, S., & Gómez, M.-Á. (2019). Key anthropometric and physical determinants for different playing positions during National Basketball Association draft combine test. Frontiers in Psychology, 10, 2359.", "doi": "10.3389/fpsyg.2019.02359", "url": "https://doi.org/10.3389/fpsyg.2019.02359"}, "spec": {"n": 184, "vars": [{"name": "height", "label": "身高 (cm)", "mean": 186.3, "sd": 5.4, "decimals": 1}, {"name": "weight", "label": "體重 (kg)", "mean": 85.4, "sd": 6.8, "decimals": 1}, {"name": "wingspan", "label": "臂展 (cm)", "mean": 198.0, "sd": 7.3, "decimals": 1}, {"name": "max_jump", "label": "最大垂直跳 (cm)", "mean": 91.9, "sd": 8.7, "decimals": 1}, {"name": "lane_agi", "label": "折返敏捷測驗 (秒)", "mean": 11.1, "sd": 0.45, "decimals": 2}, {"name": "sprint34", "label": "四分之三場衝刺 (秒)", "mean": 3.2, "sd": 0.1, "decimals": 2}]}, "assumed": ["n = 184 為被選中控球後衛的人數；論文未逐項報告各測驗的實際受測人數（並非每位球員都完成所有體能測驗），此處以 184 作為產生資料的樣本數。"]}, "boxing": {"description": "本研究描述中國國家隊女子拳擊選手（備戰巴黎奧運）的基礎體能，包含最大肌力、垂直跳、30 公尺衝刺與六角跳敏捷測驗。", "case": {"title": "中國女子拳擊國家隊選手體能特徵（整合式神經肌肉訓練前測）", "explanation": "Niu 等人（2024）以 37 名中國女子拳擊國家隊選手為對象，進行 3 週整合式神經肌肉訓練。訓練前的基礎體能為臥推 1RM 57.89±7.65 kg、深蹲 1RM 77.70±7.94 kg、垂直跳 32.23±5.19 cm。", "findings": "N=37（前測）：臥推 1RM 57.89±7.65 kg；深蹲 1RM 77.70±7.94 kg；垂直跳 32.23±5.19 cm；30 m 衝刺 4.80±0.23 s；1 分鐘六角跳 64.75±7.39 次", "citation": "Niu, Z., Huang, Z., Zhao, G., & Chen, C. (2024). Impact of three weeks of integrative neuromuscular training on the athletic performance of elite female boxers. PeerJ, 12, e18311. https://doi.org/10.7717/peerj.18311", "doi": "10.7717/peerj.18311", "url": "https://doi.org/10.7717/peerj.18311"}, "spec": {"n": 37, "vars": [{"name": "bench", "label": "臥推 1RM (kg)", "mean": 57.89, "sd": 7.65, "decimals": 1, "min": 30}, {"name": "squat", "label": "深蹲 1RM (kg)", "mean": 77.7, "sd": 7.94, "decimals": 1, "min": 40}, {"name": "vjump", "label": "垂直跳 (cm)", "mean": 32.23, "sd": 5.19, "decimals": 1, "min": 15}, {"name": "sprint30", "label": "30 公尺衝刺 (秒)", "mean": 4.8, "sd": 0.23, "decimals": 2, "min": 4}, {"name": "hexjump", "label": "1 分鐘六角跳 (次)", "mean": 64.75, "sd": 7.39, "decimals": 0, "min": 30}]}, "assumed": ["min 下限為避免不合理值而設定；變項間相關論文未報告，模擬時視為獨立。"]}, "martialArts": {"description": "本研究描述挪威國家隊跆拳道（ITF）選手的身體組成與體能特徵，包含體重、體脂、最大攝氧量、反向跳與腿推蹬爆發力等指標。", "case": {"title": "挪威跆拳道（ITF）國家隊生理特徵剖析", "explanation": "Iversen 等人（2025）測量 33 名挪威 ITF 跆拳道國家隊選手（19 女、14 男）的身體組成、反向跳、最大攝氧量、腿推蹬與上肢耐力。全體平均最大攝氧量 54.9±7.2 ml/kg/min、反向跳 35.7±6.8 cm，並依性別、資歷與是否得牌比較。", "findings": "N=33；體重 66.4±12.2 kg；體脂 14.7±6.5%；VO2max 54.9±7.2 ml/kg/min；反向跳 35.7±6.8 cm；標準化腿推蹬峰值功率 17.1±3.3 W/kg；引體向上 12.2±7.3 次", "citation": "Iversen, V. V., Hafstad, A. B., Falco, C., & Kristoffersen, M. (2025). Physiological profile of the Norwegian taekwondo (ITF) national team. Frontiers in Physiology, 16, 1661237. https://doi.org/10.3389/fphys.2025.1661237", "doi": "10.3389/fphys.2025.1661237", "url": "https://doi.org/10.3389/fphys.2025.1661237"}, "spec": {"n": 33, "vars": [{"name": "weight", "label": "體重 (kg)", "mean": 66.4, "sd": 12.2, "decimals": 1, "min": 40}, {"name": "bodyfat", "label": "體脂率 (%)", "mean": 14.7, "sd": 6.5, "decimals": 1, "min": 3}, {"name": "vo2max", "label": "最大攝氧量 (ml/kg/min)", "mean": 54.9, "sd": 7.2, "decimals": 1, "min": 30}, {"name": "cmj", "label": "反向跳高度 (cm)", "mean": 35.7, "sd": 6.8, "decimals": 1, "min": 15}, {"name": "legpower", "label": "腿推蹬峰值功率 (W/kg)", "mean": 17.1, "sd": 3.3, "decimals": 1, "min": 5}, {"name": "pullups", "label": "引體向上 (次)", "mean": 12.2, "sd": 7.3, "decimals": 0, "min": 0}]}, "assumed": ["min 下限為避免模擬出不合理負值而設定，非論文報告值。", "全體（Total）欄位為男女合併資料；模擬時各變項視為常態且彼此獨立（論文未提供變項間相關）。"]}, "running": {"description": "本研究以參與 Nike「Breaking2」計畫的世界級男子長跑選手為對象，描述其年齡、身高、體重、最大攝氧峰值及乳酸閾值速度等生理特徵。", "case": {"title": "以兩小時馬拉松配速跑步的生理需求（Nike Breaking2 計畫選手）", "explanation": "研究團隊在 Nike「Breaking 2」計畫中，對 16 名世界級男子長跑選手進行實驗室跑步機漸增負荷測驗與 21.1 km/h 的場地測驗。選手 VO2peak 為 71.0 ± 5.7 mL/kg/min，乳酸閾值與乳酸轉折點分別出現在 18.9 ± 0.4 與 20.2 ± 0.6 km/h。研究推估，59 公斤的跑者要跑進兩小時，需維持約 4.0 L/min（67 mL/kg/min）的攝氧量。", "findings": "n = 16；年齡 29 ± 4 歲；身高 1.72 ± 0.04 m；體重 58.9 ± 3.3 kg；VO2peak 71.0 ± 5.7 mL/kg/min；乳酸閾值速度 18.9 ± 0.4 km/h；乳酸轉折點速度 20.2 ± 0.6 km/h", "citation": "Jones, A. M., Kirby, B. S., Clark, I. E., Rice, H. M., Fulkerson, E., Wylie, L. J., Wilkerson, D. P., Vanhatalo, A., & Wilkins, B. W. (2021). Physiological demands of running at 2-hour marathon race pace. Journal of Applied Physiology, 130(2), 369–379.", "doi": "10.1152/japplphysiol.00647.2020", "url": "https://doi.org/10.1152/japplphysiol.00647.2020"}, "spec": {"n": 16, "vars": [{"name": "age", "label": "年齡 (歲)", "mean": 29, "sd": 4, "decimals": 0, "min": 18}, {"name": "height", "label": "身高 (m)", "mean": 1.72, "sd": 0.04, "decimals": 2}, {"name": "mass", "label": "體重 (kg)", "mean": 58.9, "sd": 3.3, "decimals": 1}, {"name": "vo2peak", "label": "最大攝氧峰值 VO2peak (mL/kg/min)", "mean": 71.0, "sd": 5.7, "decimals": 1}, {"name": "lt_speed", "label": "乳酸閾值速度 (km/h)", "mean": 18.9, "sd": 0.4, "decimals": 1}, {"name": "ltp_speed", "label": "乳酸轉折點速度 (km/h)", "mean": 20.2, "sd": 0.6, "decimals": 1}]}, "assumed": ["年齡下限 min=18 為產生資料時的合理限制，論文未報告範圍。"]}, "soccer": {"description": "描述葡萄牙女子甲級聯賽22名女子足球選手季中的跳躍、變向、衝刺與有氧能力。", "case": {"title": "葡萄牙女子甲級足球選手的體能測驗描述", "explanation": "研究追蹤一支葡萄牙女子甲級球隊22名選手22週，於三個時間點進行蹲跳、反向跳、變向、10/30公尺衝刺、反覆衝刺與 Yo-Yo 測驗，並分析與比賽跑動表現的關係。此處採用第一次測驗的平均數與標準差。", "findings": "n=22（第1次測驗）：SJ 25.33±2.98 cm，CMJ 27.26±2.97 cm，COD 5.73±0.19 s，10 m 1.87±0.08 s，30 m 4.79±0.22 s，估算VO2max 41.79±2.11 mL/kg/min", "citation": "Gonçalves, L., Clemente, F. M., Barrera, J. I., Sarmento, H., González-Fernández, F. T., Palucci Vieira, L. H., Figueiredo, A. J., Clark, C. C. T., & Carral, J. M. C. (2021). Relationships between fitness status and match running performance in adult women soccer players: A cohort study. Medicina, 57(6), 617.", "doi": "10.3390/medicina57060617", "url": "https://doi.org/10.3390/medicina57060617"}, "spec": {"n": 22, "vars": [{"name": "sj", "label": "蹲跳高度 (cm)", "mean": 25.33, "sd": 2.98, "decimals": 1, "min": 0}, {"name": "cmj", "label": "反向跳高度 (cm)", "mean": 27.26, "sd": 2.97, "decimals": 1, "min": 0}, {"name": "cod", "label": "變向測驗 (秒)", "mean": 5.73, "sd": 0.19, "decimals": 2}, {"name": "sprint10", "label": "10公尺衝刺 (秒)", "mean": 1.87, "sd": 0.08, "decimals": 2}, {"name": "sprint30", "label": "30公尺衝刺 (秒)", "mean": 4.79, "sd": 0.22, "decimals": 2}, {"name": "vo2max", "label": "估算最大攝氧量 (ml/kg/min)", "mean": 41.79, "sd": 2.11, "decimals": 1}]}, "assumed": ["min 下限（跳躍高度 ≥0）為設定值，論文未報告。"]}, "swimming": {"description": "描述葡萄牙國家青少年代表隊 22 名男子短距離自由式選手的身體測量與划水運動學特徵。", "case": {"title": "青少年短距離自由式選手的身體與划水特徵", "explanation": "Morais 等人（2022）測量 38 名國家隊青少年短距離選手（男 22、女 16）的身高、臂展與 25 m 全力自由式的速度、划頻、划距。男子選手臂展 182.81±8.24 cm，第一個划水週期速度 1.63±0.07 m/s、划距 1.91±0.14 m。", "findings": "男子 n=22：體重 68.93±6.99 kg、身高 176.91±5.57 cm、臂展 182.81±8.24 cm、速度 1.63±0.07 m/s、划頻 0.86±0.06 Hz、划距 1.91±0.14 m", "citation": "Morais, J. E., Barbosa, T. M., Nevill, A. M., Cobley, S., & Marinho, D. A. (2022). Understanding the role of propulsion in the prediction of front-crawl swimming velocity and in the relationship between stroke frequency and stroke length. Frontiers in Physiology, 13, 876838. https://doi.org/10.3389/fphys.2022.876838", "doi": "10.3389/fphys.2022.876838", "url": "https://doi.org/10.3389/fphys.2022.876838"}, "spec": {"n": 22, "vars": [{"name": "mass", "label": "體重 (kg)", "mean": 68.93, "sd": 6.99, "decimals": 1, "min": 50, "max": 90}, {"name": "height", "label": "身高 (cm)", "mean": 176.91, "sd": 5.57, "decimals": 1, "min": 160, "max": 195}, {"name": "armspan", "label": "臂展 (cm)", "mean": 182.81, "sd": 8.24, "decimals": 1, "min": 160, "max": 205}, {"name": "velocity", "label": "游速 (m/s)", "mean": 1.63, "sd": 0.07, "decimals": 2, "min": 1.4, "max": 1.85}, {"name": "sf", "label": "划頻 (Hz)", "mean": 0.86, "sd": 0.06, "decimals": 2, "min": 0.68, "max": 1.04}, {"name": "sl", "label": "划距 (m)", "mean": 1.91, "sd": 0.14, "decimals": 2, "min": 1.5, "max": 2.35}]}, "assumed": ["速度、划頻、划距採 Table 1 第一個划水週期的數值（論文分三個週期分別報告）。", "min/max 為合理範圍設定。"]}, "tableTennis": {"description": "本研究描述西班牙巴斯克地區國家級類別桌球選手的握力、垂直跳、立定跳遠、衝刺與敏捷能力。", "case": {"title": "國家級類別桌球選手的體能剖面", "explanation": "研究以 71 名桌球選手（61 男 10 女，19.7 ± 11.23 歲）進行握力、手臂擺動反向跳、水平跳、5/10 公尺衝刺、改良式敏捷測驗與坐姿體前彎。除坐姿體前彎外，各測驗彼此中度至高度相關。", "findings": "n = 71：握力 33.66 ± 11.74 kg；CMJAS 32.85 ± 7.73 cm；水平跳 1.92 ± 0.31 m；5 m 衝刺 1.10 ± 0.09 s；10 m 衝刺 1.93 ± 0.16 s；改良式敏捷測驗 6.72 ± 0.92 s", "citation": "Picabea, J. M., Cámara, J., & Yanci, J. (2021). Physical fitness profiling of national category table tennis players: Implication for health and performance. International Journal of Environmental Research and Public Health, 18(17), 9362.", "doi": "10.3390/ijerph18179362", "url": "https://doi.org/10.3390/ijerph18179362"}, "spec": {"n": 71, "vars": [{"name": "handgrip", "label": "握力 (kg)", "mean": 33.66, "sd": 11.74, "decimals": 2, "min": 14.5, "max": 56.2}, {"name": "cmjas", "label": "手臂擺動反向跳 (cm)", "mean": 32.85, "sd": 7.73, "decimals": 2, "min": 17.3, "max": 48.7}, {"name": "hjump", "label": "手臂擺動水平跳 (m)", "mean": 1.92, "sd": 0.31, "decimals": 2, "min": 1.3, "max": 2.4}, {"name": "sprint5", "label": "5 公尺衝刺 (秒)", "mean": 1.1, "sd": 0.09, "decimals": 2, "min": 0.9, "max": 1.3}, {"name": "sprint10", "label": "10 公尺衝刺 (秒)", "mean": 1.93, "sd": 0.16, "decimals": 2, "min": 1.6, "max": 2.4}, {"name": "mat", "label": "改良式敏捷測驗 MAT (秒)", "mean": 6.72, "sd": 0.92, "decimals": 2, "min": 5.4, "max": 9.2}]}, "assumed": []}, "tennis": {"description": "描述賽普勒斯某網球學院 16 名青少年男子網球選手的身體組成、體能與正拍球速基本特徵。", "case": {"title": "青少年網球選手體能、身體測量與擊球球速的關係", "explanation": "Parpa 等人（2023）測量 27 名青少年網球選手（男 16、女 11）的身體組成、跑步機最大攝氧量、垂直跳與正拍、反拍、發球球速。男子選手身高 177.50±6.06 cm、最大攝氧量 59.55±11.46 mL/kg/min、正拍球速 139.00±13.69 km/h。", "findings": "男子（n=16）：身高 177.50±6.06 cm、體重 71.06±9.35 kg、體脂 15.00±3.41%、VO2max 59.55±11.46 mL/kg/min、CMJ 41.29±5.16 cm、正拍球速 139.00±13.69 km/h", "citation": "Parpa, K., Michaelides, M., Petrov, D., Kyrillou, C., & Paludo, A. C. (2023). Relationship between physical performance, anthropometric measurements and stroke velocity in youth tennis players. Sports, 11(1), 7. https://doi.org/10.3390/sports11010007", "doi": "10.3390/sports11010007", "url": "https://doi.org/10.3390/sports11010007"}, "spec": {"n": 16, "vars": [{"name": "height", "label": "身高 (cm)", "mean": 177.5, "sd": 6.06, "decimals": 1, "min": 160, "max": 195}, {"name": "weight", "label": "體重 (kg)", "mean": 71.06, "sd": 9.35, "decimals": 1, "min": 50, "max": 95}, {"name": "bodyfat", "label": "體脂率 (%)", "mean": 15.0, "sd": 3.41, "decimals": 1, "min": 6, "max": 26}, {"name": "vo2max", "label": "最大攝氧量 (mL/kg/min)", "mean": 59.55, "sd": 11.46, "decimals": 1, "min": 35, "max": 85}, {"name": "cmj", "label": "反向動作跳 (cm)", "mean": 41.29, "sd": 5.16, "decimals": 1, "min": 28, "max": 55}, {"name": "forehand", "label": "正拍球速 (km/h)", "mean": 139.0, "sd": 13.69, "decimals": 1, "min": 105, "max": 170}]}, "assumed": ["min/max 為依平均±約3SD 設定的合理範圍，論文未報告各變項全距。"]}}, "correlation": {"badminton": {"description": "本研究探討大學羽球選手肩關節外展外轉姿勢下的內旋肌力矩與正手殺球球拍速度之相關。", "case": {"title": "肩關節等長肌力與羽球正手殺球球拍速度的相關", "explanation": "日本研究以 14 名大學羽球選手測量四種肩部等長肌力與正手殺球的球拍速度。只有在外展外轉姿勢（AEP）下的肩內旋力矩與球拍速度達顯著中度正相關（r = 0.652），中立姿勢的肌力則無顯著相關。", "findings": "n = 14；IT-AEP 內旋力矩 26.8 (11.9) Nm；球拍速度 156.2 (18.3) km/h；r = 0.652（95% CI 0.186–0.879，p = 0.046）", "citation": "Awatani, T., Morikita, I., Urata, T., Shinohara, J., & Tatsumi, Y. (2018). Correlation between isometric shoulder strength and racket velocity during badminton forehand smash movements: Study of valid clinical assessment methods. Journal of Physical Therapy Science, 30(6), 850–854.", "doi": "10.1589/jpts.30.850", "url": "https://doi.org/10.1589/jpts.30.850"}, "spec": {"n": 14, "x": {"name": "ir_torque", "label": "肩內旋力矩（外展外轉姿勢）(Nm)", "mean": 26.8, "sd": 11.9, "decimals": 1, "min": 0}, "y": {"name": "racket_vel", "label": "正手殺球球拍速度 (km/h)", "mean": 156.2, "sd": 18.3, "decimals": 1, "min": 0}, "r": 0.652}, "assumed": ["min 下限為避免負值而設定，非論文報告。"]}, "baseball": {"description": "探討高中棒球投手的投球球速與手肘外翻力矩（elbow valgus torque）之間的相關。", "case": {"title": "高中投手球速與手肘外翻力矩的相關", "explanation": "研究評估19名15–18歲男性高中投手，以二維影像分析軀幹側傾並測量球速與手肘最大外翻力矩。球速（33.6±1.8 m/s）與手肘外翻力矩（43.2±8.3 Nm）呈強正相關（r=0.69, p<0.001），顯示球速越快手肘負荷越大。", "findings": "n=19；球速33.6±1.8 m/s，手肘最大外翻力矩43.2±8.3 Nm；r=0.69, p<0.001", "citation": "Tanaka, H., & Kagaya, Y. (2026). Contralateral trunk tilt in high school baseball pitchers: Comparison and relationship with trunk rotational mobility, compensatory lateral flexion, and performance. International Journal of Sports Physical Therapy, 21(8), 746–755.", "doi": "10.26603/001c.165035", "url": "https://doi.org/10.26603/001c.165035"}, "spec": {"n": 19, "x": {"name": "velocity", "label": "球速 (m/s)", "mean": 33.6, "sd": 1.8, "decimals": 1}, "y": {"name": "valgus", "label": "手肘最大外翻力矩 (Nm)", "mean": 43.2, "sd": 8.3, "decimals": 1, "min": 0}, "r": 0.69}, "assumed": []}, "basketball": {"description": "本研究探討職業籃球選手的反向跳（CMJ）高度與 30 公尺衝刺時間的相關性。", "case": {"title": "職業籃球選手肌力、無氧能力、敏捷、衝刺與垂直跳表現的關係", "explanation": "研究以 12 名土耳其甲級男子籃球選手為對象，測量等速膝關節肌力、Wingate 無氧測驗、10–30 m 衝刺、反向跳、蹲踞跳與 T 字敏捷測驗。CMJ 為 34.91 ± 3.83 cm，30 m 衝刺 4.34 ± 0.15 秒，兩者呈負相關（r = −0.619，p < 0.05）：跳得越高，衝刺越快。", "findings": "n = 12；CMJ 34.91 ± 3.83 cm；30 m 衝刺 4.34 ± 0.15 s；r = −0.619（p < 0.05）", "citation": "Alemdaroğlu, U. (2012). The relationship between muscle strength, anaerobic performance, agility, sprint ability and vertical jump performance in professional basketball players. Journal of Human Kinetics, 31, 149–158.", "doi": "10.2478/v10078-012-0016-6", "url": "https://doi.org/10.2478/v10078-012-0016-6"}, "spec": {"n": 12, "x": {"name": "cmj", "label": "反向跳高度 CMJ (cm)", "mean": 34.91, "sd": 3.83, "decimals": 1}, "y": {"name": "sprint30", "label": "30 公尺衝刺時間 (秒)", "mean": 4.34, "sd": 0.15, "decimals": 2}, "r": -0.619}, "assumed": []}, "boxing": {"description": "本研究探討菁英業餘拳擊選手下肢（腿部溫蓋特）與上肢（手臂曲柄溫蓋特）無氧平均功率之間的相關。", "case": {"title": "菁英業餘拳擊選手無氧能力剖析", "explanation": "Venckunas 等人（2024）讓 12 名立陶宛菁英業餘拳擊選手完成跑步、上肢與下肢溫蓋特、打沙包等全力測驗。下肢溫蓋特絕對平均功率與上肢溫蓋特絕對平均功率呈高度正相關（r = 0.782）。", "findings": "n=12；腿部溫蓋特平均功率 719.9±107.5 W；手臂曲柄溫蓋特平均功率 404.7±90.7 W；r = 0.782 (p < 0.01)", "citation": "Venckunas, T., Bruzas, V., Snieckus, A., Stasiule, L., Kniubaite, A., Mickevicius, M., Kamandulis, S., & Stasiulis, A. (2024). Anaerobic performance profiling in elite amateur boxers. Sports, 12(9), 231. https://doi.org/10.3390/sports12090231", "doi": "10.3390/sports12090231", "url": "https://doi.org/10.3390/sports12090231"}, "spec": {"n": 12, "x": {"name": "leg_mp", "label": "腿部溫蓋特平均功率 (W)", "mean": 719.9, "sd": 107.5, "decimals": 1, "min": 400}, "y": {"name": "arm_mp", "label": "手臂溫蓋特平均功率 (W)", "mean": 404.7, "sd": 90.7, "decimals": 1, "min": 200}, "r": 0.782}, "assumed": ["min 下限為避免不合理值而設定。"]}, "martialArts": {"description": "本研究探討菁英空手道對打（kumite）選手背腿胸（BLC）等長肌力與垂直跳躍高度之間的相關。", "case": {"title": "菁英空手道對打選手最大肌力與跳躍、衝刺表現的關係", "explanation": "Cinarli 等人（2025）以 14 名國際級男子空手道對打選手為對象，測量背腿胸等長肌力、衝刺與跳躍表現。背腿胸肌力與跳躍高度呈中度正相關（r = 0.550），與衝刺時間則呈極高負相關（r = −0.930）。", "findings": "n=14；背腿胸肌力 135.0±13.30 kg；跳躍高度 39.89±5.43 cm；r = 0.550 (p < 0.05)", "citation": "Cinarli, F. S., Aydogdu, O., Aydin, Y., Tokgöz, G., Kahraman, A., Beykumül, A., Aygoren, C., Yılmaz, N., & Ramirez-Campillo, R. (2025). Maximal strength, sprint and jump performance in elite kumite karatekas. BMC Sports Science, Medicine and Rehabilitation, 17(1), 8. https://doi.org/10.1186/s13102-024-01051-9", "doi": "10.1186/s13102-024-01051-9", "url": "https://doi.org/10.1186/s13102-024-01051-9"}, "spec": {"n": 14, "x": {"name": "blc", "label": "背腿胸等長肌力 (kg)", "mean": 135.0, "sd": 13.3, "decimals": 1}, "y": {"name": "jump", "label": "跳躍高度 (cm)", "mean": 39.89, "sd": 5.43, "decimals": 2}, "r": 0.55}, "assumed": []}, "running": {"description": "本研究探討女性長跑選手的最大攝氧量（VO2max）與馬拉松完賽時間的相關性。", "case": {"title": "女性長跑選手的最大攝氧量與馬拉松成績之關係", "explanation": "研究追蹤 35 名女性長跑選手賽前 12 週的訓練日誌，並在賽前測量 VO2max。VO2max 為 56.5 ± 6.2 ml/kg/min，馬拉松完賽時間平均 227.0 ± 31.6 分鐘，兩者呈負相關（r = -0.65）：VO2max 越高，完賽時間越短。", "findings": "n = 35；VO2max 56.5 ± 6.2 ml/kg/min；馬拉松完賽時間 227.0 ± 31.6 min；r = -0.65", "citation": "Hagan, R. D., Upton, S. J., Duncan, J. J., & Gettman, L. R. (1987). Marathon performance in relation to maximal aerobic power and training indices in female distance runners. British Journal of Sports Medicine, 21(1), 3–7.", "doi": "10.1136/bjsm.21.1.3", "url": "https://doi.org/10.1136/bjsm.21.1.3"}, "spec": {"n": 35, "x": {"name": "vo2max", "label": "最大攝氧量 VO2max (ml/kg/min)", "mean": 56.5, "sd": 6.2, "decimals": 1}, "y": {"name": "mpt", "label": "馬拉松完賽時間 (分鐘)", "mean": 227.0, "sd": 31.6, "decimals": 1, "min": 140}, "r": -0.65}, "assumed": ["完賽時間下限 min=140 分鐘為產生資料時的合理限制，論文未報告範圍。"]}, "soccer": {"description": "探討青少年菁英足球選手 Yo-Yo 間歇恢復測驗（level 1）距離與友誼賽總跑動距離的相關。", "case": {"title": "Yo-Yo 間歇恢復測驗與比賽總跑動距離的相關", "explanation": "研究以 GPS 記錄土耳其青少年菁英男子足球選手的友誼賽跑動，並與 Yo-Yo IR1、30-15 間歇體能測驗等場地測驗比較。Yo-Yo IR1 總距離與比賽總跑動距離呈中度正相關（r=.524, p<0.01），是最一致的比賽跑動預測指標。", "findings": "n=38；Yo-Yo IR1 距離2405.8±566.7 m，比賽總跑動9533±483 m；r=.524, p<0.01", "citation": "Işıkdemir, E., Köklü, Y., Alemdaroğlu, B. U., & Aşçı, A. (2025). Relationship between running demands in friendly match and aerobic–anaerobic field test results in youth soccer players. BMC Sports Science, Medicine and Rehabilitation, 17(1), 365.", "doi": "10.1186/s13102-025-01414-w", "url": "https://doi.org/10.1186/s13102-025-01414-w"}, "spec": {"n": 38, "x": {"name": "yoyo", "label": "Yo-Yo IR1 距離 (m)", "mean": 2405.8, "sd": 566.7, "decimals": 0, "min": 0}, "y": {"name": "match_td", "label": "比賽總跑動距離 (m)", "mean": 9533, "sd": 483, "decimals": 0, "min": 0}, "r": 0.524}, "assumed": []}, "swimming": {"description": "探討國際級女子游泳選手反向動作跳的起跳速度與出發至 5 公尺時間的相關。", "case": {"title": "陸上垂直跳表現與游泳出發 5 公尺時間的相關", "explanation": "García-Ramos 等人（2016）測試 20 名國際級女子選手的陸上跳躍與自由式出發表現。反向動作跳起跳速度（2.344±0.17 m/s）與 5 公尺出發時間（1.77±0.12 s）呈顯著負相關（r = -0.62），即跳得越快、出發越快。", "findings": "n=20；CMJ 起跳速度 2.344±0.17 m/s；5 m 出發時間 1.77±0.12 s；r = -0.62（p<0.01）", "citation": "García-Ramos, A., Tomazin, K., Feriche, B., Strojnik, V., de la Fuente, B., Argüelles-Cienfuegos, J., Strumbelj, B., & Štirn, I. (2016). The relationship between the lower-body muscular profile and swimming start performance. Journal of Human Kinetics, 50, 157–165. https://doi.org/10.1515/hukin-2015-0152", "doi": "10.1515/hukin-2015-0152", "url": "https://doi.org/10.1515/hukin-2015-0152"}, "spec": {"n": 20, "x": {"name": "cmj_tov", "label": "反向動作跳起跳速度 (m/s)", "mean": 2.344, "sd": 0.17, "decimals": 3, "min": 1.9, "max": 2.8}, "y": {"name": "t5", "label": "出發至 5 m 時間 (s)", "mean": 1.77, "sd": 0.12, "decimals": 2, "min": 1.45, "max": 2.1}, "r": -0.62}, "assumed": ["min/max 為合理範圍設定。"]}, "tableTennis": {"description": "本研究探討桌球選手上肢力覺（力量重現準確度）與正手搓球球速的相關。", "case": {"title": "桌球選手上肢本體感覺與擊球效果的相關", "explanation": "上海體育大學中國乒乓球學院研究測量 106 名右手持拍選手的力覺、肘關節位置覺與擊球效果。力覺與球速呈顯著中度正相關（r = 0.426，p < 0.01），力覺越準確，球速越快。", "findings": "n = 106；力覺 FS 84.17 ± 14.02；球速 15.31 ± 2.48；r = 0.426（p < 0.01）", "citation": "Liu, Y., Li, H., Yang, Z., & Xiao, Y. (2025). Correlation between upper limb proprioception and stroke effect of table tennis players. Scientific Reports, 15(1), 13655.", "doi": "10.1038/s41598-025-98648-y", "url": "https://doi.org/10.1038/s41598-025-98648-y"}, "spec": {"n": 106, "x": {"name": "force_sense", "label": "力覺準確度 FS (0–100 分)", "mean": 84.17, "sd": 14.02, "decimals": 2, "min": 20.64, "max": 100}, "y": {"name": "ball_speed", "label": "正手搓球球速（原文表格未標單位）", "mean": 15.31, "sd": 2.48, "decimals": 2, "min": 7.67, "max": 23.14}, "r": 0.426}, "assumed": ["min/max 取自論文表 2 的最小值與最大值。"]}, "tennis": {"description": "探討青少年男子網球選手的身高與正拍擊球球速之間的相關。", "case": {"title": "青少年男子網球選手身高與正拍球速的相關", "explanation": "Parpa 等人（2023）以 Pearson 相關分析 16 名青少年男子選手，發現身高與正拍球速呈顯著正相關（r = 0.58），握力與正拍球速的相關更高（r = 0.70）。", "findings": "男子 n=16；身高 177.50±6.06 cm；正拍球速 139.00±13.69 km/h；身高與正拍球速 r = 0.58（p<0.05）", "citation": "Parpa, K., Michaelides, M., Petrov, D., Kyrillou, C., & Paludo, A. C. (2023). Relationship between physical performance, anthropometric measurements and stroke velocity in youth tennis players. Sports, 11(1), 7. https://doi.org/10.3390/sports11010007", "doi": "10.3390/sports11010007", "url": "https://doi.org/10.3390/sports11010007"}, "spec": {"n": 16, "x": {"name": "height", "label": "身高 (cm)", "mean": 177.5, "sd": 6.06, "decimals": 1, "min": 160, "max": 195}, "y": {"name": "forehand", "label": "正拍球速 (km/h)", "mean": 139.0, "sd": 13.69, "decimals": 1, "min": 105, "max": 170}, "r": 0.58}, "assumed": ["min/max 為合理範圍設定，非論文報告值。"]}}, "simpleRegression": {"badminton": {"description": "本研究以羽球專項間歇耐力測驗（AIR-BT）的持續時間預測羽球選手的最大攝氧量。", "case": {"title": "羽球專項漸進式場地測驗 AIR-BT 預測最大攝氧量", "explanation": "西班牙研究讓 36 名羽球選手完成跑步機漸增測驗與 AIR-BT。AIR-BT 時間與跑步機測得的 VO2max 呈高度相關（r = 0.87），迴歸式 VO2max = 0.023 ×（AIR-BT 秒數）+ 31.334，調整後 R² = 0.76。", "findings": "n = 36；AIR-BT 809 ± 251 s；VO2max 50.2 ± 6.7 ml·kg⁻¹·min⁻¹；r = 0.87；VO2max = 0.023 × AIR-BT(s) + 31.334；adjusted R² = 0.76；SEE = 3.34", "citation": "Abián-Vicén, J., Bravo-Sánchez, A., & Abián, P. (2021). AIR-BT, a new badminton-specific incremental easy-to-use test. PLoS ONE, 16(9), e0257124.", "doi": "10.1371/journal.pone.0257124", "url": "https://doi.org/10.1371/journal.pone.0257124"}, "spec": {"n": 36, "x": {"name": "airbt_time", "label": "AIR-BT 持續時間 (秒)", "mean": 809, "sd": 251, "decimals": 0, "min": 60}, "y": {"name": "vo2max", "label": "最大攝氧量 (ml/kg/min)", "mean": 50.2, "sd": 6.7, "decimals": 1, "min": 20}, "r": 0.87}, "assumed": ["min 下限為避免不合理值而設定，非論文報告。"]}, "baseball": {"description": "以國中投手反向跳（CMJ）的煞車期力量預測其快速球球速。", "case": {"title": "以反向跳煞車力量預測青少年投手球速", "explanation": "研究以測力板測量32名國中男性投手的反向跳，並以雷達槍測快速球球速。絕對煞車力量與球速相關最高（r=0.618），單獨即可解釋38.2%的球速變異，迴歸式為 y = 0.024x + 92.78。", "findings": "n=32；煞車力量763.54±202.94 N，快速球球速111±7.8 km/h；r=0.618，R²=38.2%（adj. 36.1%），y=0.024x+92.78", "citation": "Hsiao, H.-W., & Lee, H.-J. (2026). Countermovement jump analysis as a predictor of overhead pitching velocity in adolescent baseball pitchers. Journal of Human Kinetics, 102, 23–34.", "doi": "10.5114/jhk/211720", "url": "https://doi.org/10.5114/jhk/211720"}, "spec": {"n": 32, "x": {"name": "brake_f", "label": "CMJ煞車力量 (N)", "mean": 763.54, "sd": 202.94, "decimals": 1, "min": 0}, "y": {"name": "velocity", "label": "快速球球速 (km/h)", "mean": 111, "sd": 7.8, "decimals": 1, "min": 0}, "r": 0.618}, "assumed": []}, "basketball": {"description": "本研究以職業男子籃球選手反向跳離心期平均功率預測其賽季平均上場時間。", "case": {"title": "職業男子籃球選手的垂直跳表現與上場時間及效率之關係", "explanation": "研究以測力板測量 24 名職業男子籃球選手的反向跳力量–時間指標，並在例行賽結束後取得上場時間與效率值。平均上場時間為 16.3 ± 8.9 分鐘；離心期平均功率（581.9 ± 103.9 W）與上場時間呈中度正相關（r = 0.464，p = 0.022）。", "findings": "n = 24；離心期平均功率 581.9 ± 103.9 W；平均上場時間 16.3 ± 8.9 min；r = 0.464（p = 0.022）；跳躍高度與上場時間 r = 0.072（p = 0.737）", "citation": "Cabarkapa, D., Cabarkapa, D. V., Aleksic, J., Scott, A. A., & Fry, A. C. (2024). Relationship between vertical jump performance and playing time and efficiency in professional male basketball players. Frontiers in Sports and Active Living, 6, 1399399.", "doi": "10.3389/fspor.2024.1399399", "url": "https://doi.org/10.3389/fspor.2024.1399399"}, "spec": {"n": 24, "x": {"name": "ecc_power", "label": "離心期平均功率 (W)", "mean": 581.9, "sd": 103.9, "decimals": 1, "min": 300}, "y": {"name": "minutes", "label": "平均上場時間 (分鐘)", "mean": 16.3, "sd": 8.9, "decimals": 1, "min": 0, "max": 40}, "r": 0.464}, "assumed": ["上場時間限制在 0–40 分鐘、離心功率下限 300 W 為產生資料時的合理範圍；論文未報告範圍。由於上場時間 SD 相對平均數大，截斷可能使模擬資料的平均與 SD 略偏離論文值。"]}, "boxing": {"description": "本研究以菁英男子拳擊選手慣用腿膝伸肌在 240°/s 的相對峰值力矩，預測反向跳高度。", "case": {"title": "菁英拳擊選手膝關節等速肌力與反向跳表現的關係", "explanation": "Chen 等人（2023）以 13 名菁英男子拳擊選手進行等速膝關節測試與反向跳。慣用腿膝伸肌 240°/s 相對峰值力矩可解釋反向跳高度 42.8% 的變異（R² = 0.428，p = 0.015）。", "findings": "N=13；慣用腿膝伸肌 240°/s 相對峰值力矩 1.56±0.25 Nm/kg；反向跳 37.67±4.51 cm；r = 0.654；R² = 0.428；F = 8.217；p = 0.015", "citation": "Chen, C., Ali, Z., Rehman Rashid, M. A., Samethanovna, M. U., Wu, G., Mukhametkali, S., & Dilnur, T. (2023). Relationship between isokinetic strength of the knee joint and countermovement jump performance in elite boxers. PeerJ, 11, e16521. https://doi.org/10.7717/peerj.16521", "doi": "10.7717/peerj.16521", "url": "https://doi.org/10.7717/peerj.16521"}, "spec": {"n": 13, "x": {"name": "rpt240", "label": "膝伸肌相對峰值力矩 240°/s (Nm/kg)", "mean": 1.56, "sd": 0.25, "decimals": 2, "min": 0.8}, "y": {"name": "cmj", "label": "反向跳高度 (cm)", "mean": 37.67, "sd": 4.51, "decimals": 1, "min": 20}, "r": 0.654}, "assumed": ["min 下限為避免不合理值而設定。"]}, "martialArts": {"description": "本研究以跆拳道選手的反向跳高度預測專項無氧測驗（多組踢擊頻率測驗 FSKT-mult）的總踢擊次數。", "case": {"title": "跆拳道選手身體組成與下肢爆發力對多組踢擊頻率測驗的影響", "explanation": "Apollaro 等人（2024）測量 19 名義大利黑帶跆拳道選手的身體組成、蹲跳／反向跳與 FSKT-mult。簡單線性迴歸顯示反向跳高度可解釋總踢擊次數約 26% 的變異（FSKT_total = 72.38 + 0.42 × CMJ）。", "findings": "N=19；反向跳 31.9±7.3 cm；FSKT 總踢擊次數 86±6 次；r = 0.508；R² = 0.26；迴歸式 72.38 + 0.42 (CMJ_height_cm)，p = 0.026", "citation": "Apollaro, G., Panascì, M., Ouergui, I., Falcó, C., Franchini, E., Ruggeri, P., & Faelli, E. (2024). Influence of body composition and muscle power performance on multiple frequency speed of kick test in taekwondo athletes. Sports, 12(12), 322. https://doi.org/10.3390/sports12120322", "doi": "10.3390/sports12120322", "url": "https://doi.org/10.3390/sports12120322"}, "spec": {"n": 19, "x": {"name": "cmj", "label": "反向跳高度 (cm)", "mean": 31.9, "sd": 7.3, "decimals": 1, "min": 10}, "y": {"name": "fskt", "label": "FSKT 總踢擊次數 (次)", "mean": 86, "sd": 6, "decimals": 0, "min": 50}, "r": 0.508}, "assumed": ["min 下限為避免不合理值而設定。"]}, "running": {"description": "本研究以業餘男性跑者的每週跑量（公里）預測半程馬拉松最佳成績（分鐘）。", "case": {"title": "業餘男性跑者半程馬拉松成績的預測因子", "explanation": "研究對 134 名業餘男性跑者進行體能測驗並調查訓練習慣。每週跑量平均 53.1 ± 21.1 公里，半馬最佳成績平均 104.6 ± 16.2 分鐘；每週跑量與半馬成績呈負相關（r = -0.53），跑量越大，完賽時間越短。", "findings": "n = 134；每週跑量 53.1 ± 21.1 km；半馬最佳成績 104.6 ± 16.2 min；r = -0.53（p < 0.001）", "citation": "Nikolaidis, P. T., & Knechtle, B. (2023). Predictors of half-marathon performance in male recreational athletes. EXCLI Journal, 22, 559–566.", "doi": "10.17179/excli2023-6198", "url": "https://doi.org/10.17179/excli2023-6198"}, "spec": {"n": 134, "x": {"name": "weekly_km", "label": "每週跑量 (km)", "mean": 53.1, "sd": 21.1, "decimals": 1, "min": 5}, "y": {"name": "hm_time", "label": "半程馬拉松最佳成績 (分鐘)", "mean": 104.6, "sd": 16.2, "decimals": 1, "min": 70}, "r": -0.53}, "assumed": ["每週跑量下限 5 km、半馬成績下限 70 分鐘為產生資料時的合理限制（論文分組範圍最快為 73 分鐘），避免出現負值或不合理值。"]}, "soccer": {"description": "以5公尺衝刺時間預測職業足球選手的變向加速測驗（不帶球）成績。", "case": {"title": "以短距離衝刺預測職業足球員變向能力", "explanation": "研究對40名突尼西亞甲級聯賽男子足球選手進行變向加速測驗（CODAT）、5/20公尺衝刺、跳躍與平衡測驗。逐步迴歸顯示5公尺衝刺是不帶球CODAT的唯一最佳預測變項（β=0.72），可解釋52%的變異。", "findings": "n=40；5 m衝刺0.84±0.05 s，CODATwb 5.16±0.29 s；β=0.72，B=4.36，R²=0.52（adj. 0.50），p<0.001", "citation": "Sariati, D., Hammami, R., Chtara, M., Zagatto, A., Boullosa, D., Clark, C. C. T., Hackney, A. C., Granacher, U., Souissi, N., & Zouhal, H. (2020). Change-of-direction performance in elite soccer players: Preliminary analysis according to their playing positions. International Journal of Environmental Research and Public Health, 17(22), 8360.", "doi": "10.3390/ijerph17228360", "url": "https://doi.org/10.3390/ijerph17228360"}, "spec": {"n": 40, "x": {"name": "sprint5", "label": "5公尺衝刺 (秒)", "mean": 0.84, "sd": 0.05, "decimals": 2, "min": 0.6}, "y": {"name": "codat", "label": "變向加速測驗 (秒)", "mean": 5.16, "sd": 0.29, "decimals": 2, "min": 4}, "r": 0.72}, "assumed": ["min 下限為避免模擬出不合理時間而設定。"]}, "swimming": {"description": "以深蹲一次最大反覆重量（1RM）預測青少年女子游泳選手 50 公尺自由式平均速度。", "case": {"title": "深蹲最大肌力預測 50 公尺自由式速度", "explanation": "Keller 與 Wahl（2025）分析 24 名德國國家級青少年女子選手，逐步迴歸中 50 m 速度只保留深蹲 1RM 一個預測變項（標準化 β = 0.551），解釋 30% 的變異（R² = 0.30）。", "findings": "50 m 模型 n=16；深蹲 1RM 61.9±13.3 kg；50 m 速度 1.84±0.07 m/s；標準化 β = 0.551，R² = 0.30，F = 6.098，p = 0.03", "citation": "Keller, S., & Wahl, P. (2025). Higher relevance of mechanical determinants for short-distance performance and metabolic determinants for middle-distance performance in female adolescent swimmers at national level. Scientific Reports, 15(1), 7132. https://doi.org/10.1038/s41598-025-92056-y", "doi": "10.1038/s41598-025-92056-y", "url": "https://doi.org/10.1038/s41598-025-92056-y"}, "spec": {"n": 16, "x": {"name": "squat_1rm", "label": "深蹲 1RM (kg)", "mean": 61.9, "sd": 13.3, "decimals": 1, "min": 35, "max": 95}, "y": {"name": "speed50", "label": "50 m 自由式平均速度 (m/s)", "mean": 1.84, "sd": 0.07, "decimals": 2, "min": 1.65, "max": 2.02}, "r": 0.551}, "assumed": ["單一預測變項模型的標準化 β 等於 Pearson r，故 r 取 0.551（√0.30 ≈ 0.55，一致）。", "深蹲 1RM（n=20）與 50 m 速度（n=21）的平均±SD 來自 Table 1 描述統計，樣本數與迴歸模型的 n=16 略有不同。", "min/max 為合理範圍設定（Table 1 全距：1RM 37.0–87.5 kg）。"]}, "tableTennis": {"description": "本研究以桌球選手的上肢力覺準確度預測正手搓球的旋轉速度。", "case": {"title": "上肢力覺對桌球擊球旋轉速度的預測", "explanation": "同一研究（106 名選手）以高速攝影（2100 fps）測量正手搓球轉速。力覺與轉速呈顯著正相關（r = 0.330，p < 0.01），換算 R² 約 0.11，表示力覺只能解釋轉速約一成的變異。", "findings": "n = 106；力覺 FS 84.17 ± 14.02；轉速 123.06 ± 27.16 r/s；r = 0.330（p < 0.01）", "citation": "Liu, Y., Li, H., Yang, Z., & Xiao, Y. (2025). Correlation between upper limb proprioception and stroke effect of table tennis players. Scientific Reports, 15(1), 13655.", "doi": "10.1038/s41598-025-98648-y", "url": "https://doi.org/10.1038/s41598-025-98648-y"}, "spec": {"n": 106, "x": {"name": "force_sense", "label": "力覺準確度 FS (0–100 分)", "mean": 84.17, "sd": 14.02, "decimals": 2, "min": 20.64, "max": 100}, "y": {"name": "spin_rate", "label": "正手搓球轉速 (轉/秒)", "mean": 123.06, "sd": 27.16, "decimals": 2, "min": 58.33, "max": 190.91}, "r": 0.33}, "assumed": ["論文只報告 Pearson r，未做迴歸；R² ≈ 0.11 與斜率（≈ 0.33 × 27.16 / 14.02 ≈ 0.64 r/s 每分）為由 r 與 SD 換算，非論文報告。", "min/max 取自論文表 2。"]}, "tennis": {"description": "以藥球推擲（shot put）距離預測男子網球選手的平均發球速度。", "case": {"title": "藥球推擲距離預測網球發球速度", "explanation": "Sánchez-Pay 等人（2021）測試 15 名西班牙全國級與職業級男子選手，藥球推擲距離與平均發球速度相關 r = 0.932，單一預測模型可解釋 87% 的發球速度變異（R² = 0.869）。", "findings": "n=15；藥球推擲與平均發球速度 r = 0.932，R² = 0.869，F = 85.640，p<0.001", "citation": "Sánchez-Pay, A., Ramón-Llin, J., Martínez-Gallego, R., Sanz-Rivas, D., Sánchez-Alcaraz, B. J., & Frutos, S. (2021). Fitness testing in tennis: Influence of anthropometric characteristics, physical performance, and functional test on serve velocity in professional players. PLoS ONE, 16(11), e0259497. https://doi.org/10.1371/journal.pone.0259497", "doi": "10.1371/journal.pone.0259497", "url": "https://doi.org/10.1371/journal.pone.0259497"}, "spec": {"n": 15, "x": {"name": "mbt_shot", "label": "藥球推擲距離 (m)", "mean": 12.1, "sd": 2.27, "decimals": 2, "min": 6, "max": 18}, "y": {"name": "serve_vel", "label": "平均發球速度 (km/h)", "mean": 171.13, "sd": 17.14, "decimals": 1, "min": 120, "max": 220}, "r": 0.932}, "assumed": ["論文只分組報告平均數與標準差（全國級 n=8、職業級 n=7），全體 n=15 的平均數與標準差（藥球 12.10±2.27 m；發球 171.13±17.14 km/h）是依兩組數據合併計算而得，非論文直接報告。", "min/max 為合理範圍設定。"]}}, "multipleRegression": {"badminton": {"description": "本研究以加速期時間與後拉末期軀幹扭轉角（X-factor）預測羽球跳殺的擊球後球速。", "case": {"title": "羽球跳殺球速的運動學決定因素", "explanation": "英國研究以 3D 動作捕捉分析 18 名男子羽球選手的正手跳殺。逐步多元迴歸顯示，較短的加速期與較大的骨盆—胸廓分離（X-factor 更負）共同解釋球速 43.7% 的變異。", "findings": "n = 18；球速 89.6 ± 5.3 m/s；加速期 38.1 (5.2) ms，r = −0.543；後拉末期 X-factor −33.3 (5.8)°，r = −0.484；兩變項模型解釋 43.7% 變異（Wherry 調整 R²），SEE = 3.8 m/s", "citation": "King, M., Towler, H., Dillon, R., & McErlain-Naylor, S. (2020). A correlational analysis of shuttlecock speed kinematic determinants in the badminton jump smash. Applied Sciences, 10(4), 1248.", "doi": "10.3390/app10041248", "url": "https://doi.org/10.3390/app10041248"}, "spec": {"n": 18, "y": {"name": "shuttle_spd", "label": "擊球後球速 (m/s)", "mean": 89.6, "sd": 5.3, "decimals": 1, "min": 60}, "x": [{"name": "ap_dur", "label": "加速期時間 (ms)", "mean": 38.1, "sd": 5.2, "decimals": 1, "min": 15}, {"name": "xfactor_er", "label": "後拉末期 X-factor (度)", "mean": -33.3, "sd": 5.8, "decimals": 1}], "corr": [[1, 0.05, -0.543], [0.05, 1, -0.484], [-0.543, -0.484, 1]]}, "assumed": ["兩預測變項間相關 r = 0.05 為推算值：論文未報告；由調整 R² = 0.437（n = 18、k = 2 → 未調整 R² ≈ 0.504）與兩個零階 r 反推，得 r12 ≈ 0.05，並與論文加速期係數（換算 β ≈ −0.50）相符。", "min 下限為避免不合理值而設定。"]}, "baseball": {"description": "以反向跳煞車力量與身高兩個變項共同預測國中投手的快速球球速。", "case": {"title": "煞車力量與身高共同預測青少年投手球速", "explanation": "同一研究以逐步迴歸找出最佳預測組合：CMJ絕對煞車力量加上身高，共可解釋47.0%（adjusted 43.4%）的球速變異，迴歸式為 y = 0.018x₁ + 50.2x₂ + 10.03。兩者與球速的相關分別為 r=0.618 與 r=0.539。", "findings": "n=32；球速111±7.8 km/h，煞車力量763.54±202.94 N（r=0.618），身高1.73±0.05 m（r=0.539）；R²=47.0%（adj. 43.4%）", "citation": "Hsiao, H.-W., & Lee, H.-J. (2026). Countermovement jump analysis as a predictor of overhead pitching velocity in adolescent baseball pitchers. Journal of Human Kinetics, 102, 23–34.", "doi": "10.5114/jhk/211720", "url": "https://doi.org/10.5114/jhk/211720"}, "spec": {"n": 32, "y": {"name": "velocity", "label": "快速球球速 (km/h)", "mean": 111, "sd": 7.8, "decimals": 1, "min": 0}, "x": [{"name": "brake_f", "label": "CMJ煞車力量 (N)", "mean": 763.54, "sd": 202.94, "decimals": 1, "min": 0}, {"name": "height", "label": "身高 (m)", "mean": 1.73, "sd": 0.05, "decimals": 2}], "corr": [[1, 0.441, 0.618], [0.441, 1, 0.539], [0.618, 0.539, 1]]}, "assumed": ["煞車力量與身高的相關 r=0.441 論文未報告；由報告的 r(煞車力量,球速)=0.618、r(身高,球速)=0.539 與 R²=0.470，代入兩預測變項 R² 公式反推得到。"]}, "basketball": {"description": "本研究以反向跳（CMJ）、蹲踞跳（SJ）與 30 公尺衝刺時間預測職業籃球選手的 T 字敏捷測驗成績。", "case": {"title": "職業籃球選手跳躍與衝刺能力對敏捷表現的預測", "explanation": "研究以 12 名甲級男子籃球選手進行多項場地測驗。T 字敏捷測驗（9.25 ± 0.46 秒）與 CMJ（r = −0.594）、SJ（r = −0.473）呈負相關，與 30 m 衝刺時間呈正相關（r = .505），表示跳得越高、衝刺越快的選手敏捷測驗也越快。", "findings": "n = 12；T 字敏捷 9.25 ± 0.46 s；CMJ 34.91 ± 3.83 cm（r = −0.594）；SJ 32.91 ± 3.82 cm（r = −0.473）；30 m 衝刺 4.34 ± 0.15 s（r = .505）；預測變項間：CMJ–SJ .807、CMJ–30 m −.619、SJ–30 m −.760", "citation": "Alemdaroğlu, U. (2012). The relationship between muscle strength, anaerobic performance, agility, sprint ability and vertical jump performance in professional basketball players. Journal of Human Kinetics, 31, 149–158.", "doi": "10.2478/v10078-012-0016-6", "url": "https://doi.org/10.2478/v10078-012-0016-6"}, "spec": {"n": 12, "y": {"name": "t_drill", "label": "T 字敏捷測驗 (秒)", "mean": 9.25, "sd": 0.46, "decimals": 2}, "x": [{"name": "cmj", "label": "反向跳 CMJ (cm)", "mean": 34.91, "sd": 3.83, "decimals": 1}, {"name": "sj", "label": "蹲踞跳 SJ (cm)", "mean": 32.91, "sd": 3.82, "decimals": 1}, {"name": "sprint30", "label": "30 公尺衝刺 (秒)", "mean": 4.34, "sd": 0.15, "decimals": 2}], "corr": [[1, 0.807, -0.619, -0.594], [0.807, 1, -0.76, -0.473], [-0.619, -0.76, 1, 0.505], [-0.594, -0.473, 0.505, 1]]}, "assumed": ["相關矩陣所有數值皆取自論文 Table 6；論文未做多元迴歸，故 R² 與 β 不是論文數字。以此矩陣計算的理論 R² 約 0.40（CMJ 標準化 β 約 −0.60），僅供教師核對，不可當作論文結果。矩陣已確認為正定。"]}, "boxing": {"description": "本研究以訓練年資、自我效能與自我控制預測中國拳擊選手的攻擊行為。", "case": {"title": "拳擊選手自我效能與攻擊行為：自我控制的中介角色", "explanation": "Chen 等人（2019）調查 414 名中國專業拳擊選手。自我效能與攻擊行為呈負相關（r = −0.313），自我控制與攻擊行為的負相關更強（r = −0.602），結構方程模型顯示自我控制完全中介自我效能對攻擊行為的影響。", "findings": "N=414；訓練年資 3.89±2.73 年；自我效能 3.47±0.62；自我控制 3.69±0.46；攻擊行為 2.23±0.57；與攻擊行為 r：年資 −0.089、自我效能 −0.313、自我控制 −0.602", "citation": "Chen, X., Zhang, G., Yin, X., Li, Y., Cao, G., Gutiérrez-García, C., & Guo, L. (2019). The relationship between self-efficacy and aggressive behavior in boxers: The mediating role of self-control. Frontiers in Psychology, 10, 212. https://doi.org/10.3389/fpsyg.2019.00212", "doi": "10.3389/fpsyg.2019.00212", "url": "https://doi.org/10.3389/fpsyg.2019.00212"}, "spec": {"n": 414, "y": {"name": "aggression", "label": "攻擊行為 (平均分)", "mean": 2.23, "sd": 0.57, "decimals": 2, "min": 1, "max": 5}, "x": [{"name": "train_yrs", "label": "訓練年資 (年)", "mean": 3.89, "sd": 2.73, "decimals": 1, "min": 0}, {"name": "self_eff", "label": "自我效能 (1–5 分)", "mean": 3.47, "sd": 0.62, "decimals": 2, "min": 1, "max": 5}, {"name": "self_ctrl", "label": "自我控制 (1–5 分)", "mean": 3.69, "sd": 0.46, "decimals": 2, "min": 1, "max": 5}], "corr": [[1, 0.23, 0.202, -0.089], [0.23, 1, 0.618, -0.313], [0.202, 0.618, 1, -0.602], [-0.089, -0.313, -0.602, 1]]}, "assumed": ["論文以結構方程模型分析，未報告此三預測變項的多元迴歸；相關矩陣全部取自論文表 3，屬教學情境改編。依矩陣推算之標準化 β 約為 0.02、0.09、−0.66，R² 約 0.37（僅供教師核對，非論文結果）。", "攻擊行為量表上下限（1–5）論文未明確說明，為設定值；自我效能與自我控制論文說明為 5 點量表。"]}, "martialArts": {"description": "本研究以教練的自主支持行為、過度個人控制與條件式關注三項知覺教練行為，預測跆拳道品勢選手的自主需求滿足。", "case": {"title": "教練行為對跆拳道品勢選手心理需求與表現的影響", "explanation": "Jeong 等人（2022）調查 474 名韓國國中至大學跆拳道品勢選手的知覺教練行為與基本心理需求。自主支持教練行為與自主感呈正相關（r = 0.44），過度個人控制（r = −0.39）與條件式關注（r = −0.38）則呈負相關。", "findings": "N=474；自主支持 5.20±1.31、過度個人控制 2.39±1.27、條件式關注 2.77±1.38（7 點量表）；自主感 4.03±0.84（5 點量表）；與自主感 r 分別為 0.44、−0.39、−0.38", "citation": "Jeong, J., Shim, Y., & Shin, M. (2022). Exploring the effects of coaching behavior on the mental conditioning process of Taekwondo Poomsae athletes: A moderated mediation effect of psychological needs and gender. International Journal of Environmental Research and Public Health, 19(12), 7016. https://doi.org/10.3390/ijerph19127016", "doi": "10.3390/ijerph19127016", "url": "https://doi.org/10.3390/ijerph19127016"}, "spec": {"n": 474, "y": {"name": "autonomy", "label": "自主需求滿足 (1–5 分)", "mean": 4.03, "sd": 0.84, "decimals": 2, "min": 1, "max": 5}, "x": [{"name": "ascb", "label": "自主支持教練行為 (1–7 分)", "mean": 5.2, "sd": 1.31, "decimals": 2, "min": 1, "max": 7}, {"name": "epc", "label": "過度個人控制 (1–7 分)", "mean": 2.39, "sd": 1.27, "decimals": 2, "min": 1, "max": 7}, {"name": "cr", "label": "條件式關注 (1–7 分)", "mean": 2.77, "sd": 1.38, "decimals": 2, "min": 1, "max": 7}], "corr": [[1, -0.47, -0.52, 0.44], [-0.47, 1, 0.64, -0.39], [-0.52, 0.64, 1, -0.38], [0.44, -0.39, -0.38, 1]]}, "assumed": ["論文以多重中介調節模型分析（依變項為表現），並未以這三個預測變項對自主感做多元迴歸；本案例改以自主感為結果變項，相關矩陣全部取自論文表 1，屬教學情境改編。", "論文未報告此模型的 R² 或 β；依相關矩陣推算之標準化 β 約為 0.30、−0.18、−0.11，R² 約 0.24（僅供教師核對，不可當作論文結果呈現）。"]}, "running": {"description": "本研究以 VO2max、每日平均跑量與訓練配速三個變項預測女性長跑選手的馬拉松完賽時間。", "case": {"title": "女性長跑選手馬拉松成績的多元預測：有氧能力與訓練指標", "explanation": "研究收集 35 名女性長跑選手賽前 12 週訓練日誌與 VO2max。馬拉松時間與 VO2max（r = -0.65）、每日平均跑量（r = -0.77）、訓練配速（r = -0.66）皆呈負相關；以每日跑量與訓練配速建立的預測方程式 R² = 0.68。", "findings": "n = 35；完賽時間 227.0 ± 31.6 min；VO2max 56.5 ± 6.2 ml/kg/min（r = -0.65）；每日平均跑量 13.8 ± 2.4 km（r = -0.77）；訓練配速 187.0 ± 18.0 m/min（r = -0.66）；預測模型 r = 0.82、R² = 0.68、SEE = ±18.4 min", "citation": "Hagan, R. D., Upton, S. J., Duncan, J. J., & Gettman, L. R. (1987). Marathon performance in relation to maximal aerobic power and training indices in female distance runners. British Journal of Sports Medicine, 21(1), 3–7.", "doi": "10.1136/bjsm.21.1.3", "url": "https://doi.org/10.1136/bjsm.21.1.3"}, "spec": {"n": 35, "y": {"name": "mpt", "label": "馬拉松完賽時間 (分鐘)", "mean": 227.0, "sd": 31.6, "decimals": 1, "min": 140}, "x": [{"name": "vo2max", "label": "最大攝氧量 VO2max (ml/kg/min)", "mean": 56.5, "sd": 6.2, "decimals": 1}, {"name": "km_day", "label": "每日平均跑量 (km)", "mean": 13.8, "sd": 2.4, "decimals": 1, "min": 3}, {"name": "pace", "label": "訓練配速 (m/min)", "mean": 187.0, "sd": 18.0, "decimals": 1}], "corr": [[1, 0.45, 0.6, -0.65], [0.45, 1, 0.5, -0.77], [0.6, 0.5, 1, -0.66], [-0.65, -0.77, -0.66, 1]]}, "assumed": ["預測變項之間的相關（VO2max–每日跑量 0.45、VO2max–訓練配速 0.60、每日跑量–訓練配速 0.50）論文摘要未報告，為設定值；其中每日跑量–配速設 0.50，使這兩個變項預測完賽時間的 R² 約 0.69，接近論文報告的 R² = 0.68。矩陣已確認為正定。以此矩陣三個預測變項合計的理論 R² 約 0.74（非論文數字）。", "完賽時間下限 140 分鐘、每日跑量下限 3 km 為產生資料時的合理限制。"]}, "soccer": {"description": "以年齡、體脂率與去脂體重預測青少年足球選手的35公尺衝刺時間。", "case": {"title": "年齡與身體組成預測青少年足球員衝刺表現", "explanation": "研究測量96名葡萄牙青少年男子足球選手的身體組成、垂直跳功率、衝刺與敏捷性。35公尺衝刺與年齡（r=−0.61）、體脂率（r=0.52）、去脂體重（r=−0.65）均顯著相關；年齡與身體組成即可解釋35公尺衝刺61%的變異，加入CMJ功率後提高到67%。", "findings": "n=96；35 m衝刺4.97±0.33 s，年齡16.1±1.6歲（r=−0.61），體脂率11.9±5.4%（r=0.52），去脂體重57.1±8.3 kg（r=−0.65）；年齡＋身體組成 R²=0.613，加入CMJ後 R²=0.672", "citation": "França, C., Gouveia, É. R., Martins, F., Ihle, A., Henriques, R., Marques, A., Sarmento, H., Przednowek, K., & Lopes, H. (2024). Lower-body power, body composition, speed, and agility performance among youth soccer players. Sports, 12(5), 135.", "doi": "10.3390/sports12050135", "url": "https://doi.org/10.3390/sports12050135"}, "spec": {"n": 96, "y": {"name": "sprint35", "label": "35公尺衝刺 (秒)", "mean": 4.97, "sd": 0.33, "decimals": 2, "min": 3.5}, "x": [{"name": "age", "label": "年齡 (歲)", "mean": 16.1, "sd": 1.6, "decimals": 1, "min": 12}, {"name": "bf", "label": "體脂率 (%)", "mean": 11.9, "sd": 5.4, "decimals": 1, "min": 3}, {"name": "ffm", "label": "去脂體重 (kg)", "mean": 57.1, "sd": 8.3, "decimals": 1, "min": 30}], "corr": [[1, -0.18, 0.64, -0.61], [-0.18, 1, -0.25, 0.52], [0.64, -0.25, 1, -0.65], [-0.61, 0.52, -0.65, 1]]}, "assumed": ["相關矩陣全部取自論文 Table 2，未自行設定；min 下限為避免模擬出不合理值而設定。"]}, "swimming": {"description": "以深蹲 1RM 與臂展共同預測青少年女子游泳選手 100 公尺自由式平均速度。", "case": {"title": "深蹲肌力與臂展預測 100 公尺自由式速度", "explanation": "Keller 與 Wahl（2025）的逐步多元迴歸中，100 m 速度保留深蹲 1RM（β = 0.489）與臂展（β = 0.315）兩個預測變項，共解釋 35% 的變異（R² = 0.35）；中距離則以乳酸閾值等代謝指標為主。", "findings": "100 m 模型 n=18；R² = 0.35，調整後 R² = 0.27，F = 4.104，p = 0.04；深蹲 1RM β = 0.489（p = 0.03），臂展 β = 0.315（p = 0.15）", "citation": "Keller, S., & Wahl, P. (2025). Higher relevance of mechanical determinants for short-distance performance and metabolic determinants for middle-distance performance in female adolescent swimmers at national level. Scientific Reports, 15(1), 7132. https://doi.org/10.1038/s41598-025-92056-y", "doi": "10.1038/s41598-025-92056-y", "url": "https://doi.org/10.1038/s41598-025-92056-y"}, "spec": {"n": 18, "y": {"name": "speed100", "label": "100 m 自由式平均速度 (m/s)", "mean": 1.68, "sd": 0.06, "decimals": 2, "min": 1.52, "max": 1.84}, "x": [{"name": "squat_1rm", "label": "深蹲 1RM (kg)", "mean": 61.9, "sd": 13.3, "decimals": 1, "min": 37, "max": 88}, {"name": "armspan", "label": "臂展 (cm)", "mean": 176, "sd": 9, "decimals": 1, "min": 164, "max": 200}], "corr": [[1, 0.04, 0.5], [0.04, 1, 0.33], [0.5, 0.33, 1]]}, "assumed": ["論文的兩兩相關只以圖呈現（Fig. 2–4），沒有文字數值。相關矩陣是由報告的標準化 β（0.489、0.315）與 R²（0.35）反推：預測變項間 r ≈ 0.04，各自與速度的 r ≈ 0.50、0.33；這與文中『1RM_SQ … r ≥ 0.45』及『arm span … r ≥ 0.26』相符，但不是論文直接報告的數字。", "平均±SD 取自 Table 1 描述統計（n=20–24），與迴歸 n=18 不完全相同。", "min/max 取自 Table 1 全距或合理範圍。"]}, "tableTennis": {"description": "本研究以水平跳與 10 公尺衝刺表現預測桌球選手的改良式敏捷測驗（MAT）時間。", "case": {"title": "桌球選手跳躍、衝刺與變向敏捷能力的關係", "explanation": "以 71 名桌球選手的體能測驗相關矩陣為基礎：MAT 時間與水平跳呈高度負相關（r = −0.79），與 10 公尺衝刺時間呈高度正相關（r = 0.72），兩預測變項彼此相關 r = −0.71。跳得越遠、衝得越快的選手，變向敏捷時間越短。", "findings": "n = 71；MAT 6.72 ± 0.92 s；水平跳 1.92 ± 0.31 m（與 MAT r = −0.79）；10 m 衝刺 1.93 ± 0.16 s（與 MAT r = 0.72）；水平跳與 10 m 衝刺 r = −0.71", "citation": "Picabea, J. M., Cámara, J., & Yanci, J. (2021). Physical fitness profiling of national category table tennis players: Implication for health and performance. International Journal of Environmental Research and Public Health, 18(17), 9362.", "doi": "10.3390/ijerph18179362", "url": "https://doi.org/10.3390/ijerph18179362"}, "spec": {"n": 71, "y": {"name": "mat", "label": "改良式敏捷測驗 MAT (秒)", "mean": 6.72, "sd": 0.92, "decimals": 2, "min": 5.4, "max": 9.2}, "x": [{"name": "hjump", "label": "手臂擺動水平跳 (m)", "mean": 1.92, "sd": 0.31, "decimals": 2, "min": 1.3, "max": 2.4}, {"name": "sprint10", "label": "10 公尺衝刺 (秒)", "mean": 1.93, "sd": 0.16, "decimals": 2, "min": 1.6, "max": 2.4}], "corr": [[1, -0.71, -0.79], [-0.71, 1, 0.72], [-0.79, 0.72, 1]]}, "assumed": ["論文只報告相關矩陣，沒有做多元迴歸；由此矩陣推得的 R² ≈ 0.675、β（水平跳）≈ −0.56、β（10 m 衝刺）≈ 0.32 為計算值，非論文報告。"]}, "tennis": {"description": "以藥球推擲距離與前臂長度共同預測男子網球選手的平均發球速度。", "case": {"title": "藥球推擲與前臂長度預測發球速度的多元迴歸", "explanation": "Sánchez-Pay 等人（2021）以逐步多元迴歸分析 15 名男子選手，藥球推擲（β = 0.733）與前臂長度（β = 0.312）共同解釋 92.5% 的發球速度變異（R² = 0.925）。", "findings": "n=15；R = 0.962，R² = 0.925，調整後 R² = 0.913，F = 74.861；藥球推擲 β = 0.733，前臂 β = 0.312；與發球速度相關：藥球 r = 0.932、前臂 r = 0.780", "citation": "Sánchez-Pay, A., Ramón-Llin, J., Martínez-Gallego, R., Sanz-Rivas, D., Sánchez-Alcaraz, B. J., & Frutos, S. (2021). Fitness testing in tennis: Influence of anthropometric characteristics, physical performance, and functional test on serve velocity in professional players. PLoS ONE, 16(11), e0259497. https://doi.org/10.1371/journal.pone.0259497", "doi": "10.1371/journal.pone.0259497", "url": "https://doi.org/10.1371/journal.pone.0259497"}, "spec": {"n": 15, "y": {"name": "serve_vel", "label": "平均發球速度 (km/h)", "mean": 171.13, "sd": 17.14, "decimals": 1, "min": 120, "max": 220}, "x": [{"name": "mbt_shot", "label": "藥球推擲距離 (m)", "mean": 12.1, "sd": 2.27, "decimals": 2, "min": 6, "max": 18}, {"name": "forearm", "label": "前臂長度 (cm)", "mean": 28.07, "sd": 1.62, "decimals": 1, "min": 24, "max": 32}], "corr": [[1, 0.64, 0.932], [0.64, 1, 0.78], [0.932, 0.78, 1]]}, "assumed": ["藥球推擲與前臂長度之間的相關（0.64）論文未報告；是由論文報告的兩個標準化 β（0.733、0.312）與兩者對發球速度的相關（0.932、0.780）反推而得，代入後隱含 R² ≈ 0.926，與報告值 0.925 一致。", "三個變項的全體平均數與標準差由兩組（n=8、n=7）數據合併計算。", "min/max 為合理範圍設定。"]}}, "ttest": {"badminton": {"description": "本研究比較 U11 男女羽球選手殺球時的羽球速度差異。", "case": {"title": "U11 羽球選手上肢分段等長肌力與殺球球速", "explanation": "土耳其研究測量 24 名 U11 競技羽球選手（男女各 12 人）的上肢肌力與雷達測速的殺球球速。男生殺球球速 82.91 ± 7.63 km/h，顯著高於女生的 62.58 ± 14.45 km/h（p < 0.001，d = 1.76）。", "findings": "男（n = 12）82.91 ± 7.63 km/h；女（n = 12）62.58 ± 14.45 km/h；平均差 20.33；t = 4.309；p < 0.001；d = 1.76", "citation": "Aydin, Y., Tutal, V., Bilgic, F. B., Ceyhan, A., Bayer, E., França, C., & Cinarli, F. S. (2026). Associations between segmental upper-extremity isometric strength and shuttlecock velocity in young badminton players. Journal of Functional Morphology and Kinesiology, 11(3), 360.", "doi": "10.3390/jfmk11030360", "url": "https://doi.org/10.3390/jfmk11030360"}, "spec": {"group": {"name": "group", "label": "組別", "levels": [{"code": 1, "label": "男生"}, {"code": 2, "label": "女生"}]}, "y": {"name": "shuttle_vel", "label": "殺球球速 (km/h)", "decimals": 2, "min": 20}, "groups": [{"mean": 82.91, "sd": 7.63, "n": 12}, {"mean": 62.58, "sd": 14.45, "n": 12}]}, "assumed": ["min 下限為避免不合理值而設定。"]}, "baseball": {"description": "比較有與無內側手肘疼痛病史的高中棒球選手，其投球時肩最大外旋角與被動外旋活動度的比值（MER/ER）。", "case": {"title": "手肘內側疼痛史與投球肩外旋比值（MER/ER）", "explanation": "研究比較20名近一個月內曾有內側手肘疼痛的高中棒球選手與20名從未疼痛的選手。疼痛組的 MER/ER 比值（1.52±0.19）顯著高於對照組（1.33±0.23, p=0.008），而 MER 與 ER 各自無顯著差異。", "findings": "疼痛組 MER/ER 1.52±0.19（n=20），對照組 1.33±0.23（n=20），p=0.008", "citation": "Miyashita, K., Urabe, Y., Kobayashi, H., Yokoe, K., Koshida, S., Kawamura, M., & Ida, K. (2008). The role of shoulder maximum external rotation during throwing for elbow injury prevention in baseball players. Journal of Sports Science & Medicine, 7(2), 223–228.", "doi": "", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3761461/"}, "spec": {"group": {"name": "group", "label": "組別", "levels": [{"code": 1, "label": "手肘疼痛史組"}, {"code": 2, "label": "對照組"}]}, "y": {"name": "mer_er", "label": "MER/ER 比值", "decimals": 2, "min": 0.5}, "groups": [{"mean": 1.52, "sd": 0.19, "n": 20}, {"mean": 1.33, "sd": 0.23, "n": 20}]}, "assumed": ["y 下限 0.5 為避免模擬出不合理比值而設定。"]}, "basketball": {"description": "本研究比較 NBA 選秀聯合試訓中被選中與未被選中的控球後衛在最大垂直跳高度上的差異。", "case": {"title": "NBA 選秀聯合試訓：被選中與未被選中控球後衛的跳躍能力比較", "explanation": "研究以獨立樣本 t 檢定比較 2000–2018 年 NBA 選秀聯合試訓中被選中與未被選中球員。控球後衛中，被選中者（n = 184）最大垂直跳 91.9 (8.7) cm，高於未被選中者（n = 507）的 86.6 (10) cm，效果量 0.57（p < 0.01）。", "findings": "被選中 n = 184，91.9 (8.7) cm；未被選中 n = 507，86.6 (10) cm；效果量 0.57，p < 0.01", "citation": "Cui, Y., Liu, F., Bao, D., Liu, H., Zhang, S., & Gómez, M.-Á. (2019). Key anthropometric and physical determinants for different playing positions during National Basketball Association draft combine test. Frontiers in Psychology, 10, 2359.", "doi": "10.3389/fpsyg.2019.02359", "url": "https://doi.org/10.3389/fpsyg.2019.02359"}, "spec": {"group": {"name": "group", "label": "選秀結果", "levels": [{"code": 1, "label": "被選中"}, {"code": 2, "label": "未被選中"}]}, "y": {"name": "max_jump", "label": "最大垂直跳 (cm)", "decimals": 1}, "groups": [{"mean": 91.9, "sd": 8.7, "n": 184}, {"mean": 86.6, "sd": 10.0, "n": 507}]}, "assumed": ["各組 n 採論文報告的控球後衛人數（184 / 507）；論文未報告實際完成最大垂直跳測驗的人數。"]}, "boxing": {"description": "本研究比較職業等級與業餘等級大學男子拳擊選手刺拳（jab）的水平加速度。", "case": {"title": "穿戴式感測器分析拳擊出拳加速度與足底壓力分布", "explanation": "Sha 與 Chiu（2026）以手套慣性感測器與壓力鞋墊比較 12 名職業等級與 12 名業餘等級大學拳擊選手。職業組刺拳平均水平加速度顯著高於業餘組（t = 2.97，p = 0.007，Cohen's d = 1.23）。", "findings": "刺拳平均水平加速度：職業組 1.96±0.81 m/s²（n=12），業餘組 1.22±0.30 m/s²（n=12）；t = 2.97，p = 0.007，d = 1.23", "citation": "Sha, L., & Chiu, W. H. (2026). Wearable sensor-based analysis of punch acceleration and plantar pressure distribution in boxing. Sensors, 26(9), 2707. https://doi.org/10.3390/s26092707", "doi": "10.3390/s26092707", "url": "https://doi.org/10.3390/s26092707"}, "spec": {"group": {"name": "group", "label": "組別", "levels": [{"code": 1, "label": "職業等級"}, {"code": 2, "label": "業餘等級"}]}, "y": {"name": "jab_acc", "label": "刺拳平均水平加速度 (m/s²)", "decimals": 2, "min": 0}, "groups": [{"mean": 1.96, "sd": 0.81, "n": 12}, {"mean": 1.22, "sd": 0.3, "n": 12}]}, "assumed": ["min 下限 0 為避免負值而設定。"]}, "martialArts": {"description": "本研究比較菁英空手道對打（kumite）與型（kata）選手的立定三級跳表現。", "case": {"title": "菁英空手道對打與型選手的身體與體能特徵比較", "explanation": "Koropanovski 等人（2011）比較塞爾維亞國家隊 19 名對打選手與 12 名型選手。對打選手的立定三級跳（7.24 m）顯著優於型選手（6.82 m，p = 0.03），顯示對打項目更需要水平爆發力。", "findings": "對打組 7.24±0.25 m（n=19）；型組 6.82±0.43 m（n=12）；獨立樣本 t 檢定 p = 0.03", "citation": "Koropanovski, N., Berjan, B., Bozic, P. R., Pazin, N., Sanader, A., Jovanovic, S., & Jaric, S. (2011). Anthropometric and physical performance profiles of elite karate kumite and kata competitors. Journal of Human Kinetics, 30, 107–114. https://doi.org/10.2478/v10078-011-0078-x", "doi": "10.2478/v10078-011-0078-x", "url": "https://doi.org/10.2478/v10078-011-0078-x"}, "spec": {"group": {"name": "group", "label": "組別", "levels": [{"code": 1, "label": "對打（kumite）"}, {"code": 2, "label": "型（kata）"}]}, "y": {"name": "stj", "label": "立定三級跳 (m)", "decimals": 2, "min": 5}, "groups": [{"mean": 7.24, "sd": 0.25, "n": 19}, {"mean": 6.82, "sd": 0.43, "n": 12}]}, "assumed": ["min 下限 5 m 為避免不合理值而設定。"]}, "running": {"description": "本研究比較國際級中距離跑者與長距離跑者的最大攝氧量（VO2max，相對體重）差異。", "case": {"title": "菁英中距離與長距離跑者專項的生理決定因素", "explanation": "研究對 40 名中距離與 32 名長距離國際級跑者進行漸增負荷跑步測驗。長距離跑者 VO2max（71.6 ± 5.0 ml/kg/min）顯著高於中距離跑者（65.9 ± 4.5 ml/kg/min），P < 0.001，效果量 d = 1.18。", "findings": "中距離組 n = 40，VO2max 65.9 ± 4.5 ml/kg/min；長距離組 n = 32，VO2max 71.6 ± 5.0 ml/kg/min；P < 0.001，d = 1.18（95% CI 0.68–1.68）", "citation": "Rabadán, M., Díaz, V., Calderón, F. J., Benito, P. J., Peinado, A. B., & Maffulli, N. (2011). Physiological determinants of speciality of elite middle- and long-distance runners. Journal of Sports Sciences, 29(9), 975–982.", "doi": "10.1080/02640414.2011.571271", "url": "https://doi.org/10.1080/02640414.2011.571271"}, "spec": {"group": {"name": "group", "label": "組別", "levels": [{"code": 1, "label": "中距離跑者"}, {"code": 2, "label": "長距離跑者"}]}, "y": {"name": "vo2max", "label": "最大攝氧量 VO2max (ml/kg/min)", "decimals": 1}, "groups": [{"mean": 65.9, "sd": 4.5, "n": 40}, {"mean": 71.6, "sd": 5.0, "n": 32}]}, "assumed": []}, "soccer": {"description": "比較30-15間歇體能測驗最終速度（VIFT）較高與較低的青少年足球選手，在5對5小場地比賽中的每分鐘跑動距離。", "case": {"title": "有氧體能高低組在小場地比賽中的跑動距離差異", "explanation": "研究以30-15間歇體能測驗評估26名16歲男子足球選手，以中位數15 km/h分為高低兩組並比較5對5小場地比賽表現。高VIFT組每分鐘總跑動距離（106.1±6.7 m/min）顯著高於低VIFT組（99.5±6.1 m/min；p=0.015，d=1.033）。", "findings": "低VIFT組99.5±6.1 m/min，高VIFT組106.1±6.7 m/min；差異6.64%，p=0.015，d=1.033；總樣本 n=26", "citation": "Quan, Y., Zhao, Y., Wang, X., & Xu, Q. (2024). Higher final speed in 30–15 intermittent fitness tests correlates with soccer's locomotor demands, not heart rate responses in small-sided soccer games. Scientific Reports, 14(1), 10970.", "doi": "10.1038/s41598-024-61468-7", "url": "https://doi.org/10.1038/s41598-024-61468-7"}, "spec": {"group": {"name": "group", "label": "有氧體能組別", "levels": [{"code": 1, "label": "低VIFT組"}, {"code": 2, "label": "高VIFT組"}]}, "y": {"name": "td_min", "label": "每分鐘總跑動距離 (m/min)", "decimals": 1, "min": 60}, "groups": [{"mean": 99.5, "sd": 6.1, "n": 13}, {"mean": 106.1, "sd": 6.7, "n": 13}]}, "assumed": ["兩組人數論文未報告；依中位數切分26人，設定為各13人（以兩組各13人計算之 Cohen's d≈1.03，與論文 d=1.033 相符）。"]}, "swimming": {"description": "比較中國短中距離自由式菁英選手與非菁英選手的身高差異。", "case": {"title": "菁英與非菁英自由式選手的身體測量比較", "explanation": "Pan 等人（2023）測量 254 名短中距離自由式選手（菁英 89、非菁英 165）的 71 項身體測量指標，以 Welch t 檢定比較，菁英選手身高（179±8 cm）高於非菁英選手（176±7 cm），p < 0.001。", "findings": "菁英 179±8 cm（n=89）vs 非菁英 176±7 cm（n=165），Welch t 檢定 p<0.001", "citation": "Pan, Q., Zhu, R., Qiu, J., & Cai, G. (2023). Construction of an anthropometric discriminant model for identification of elite swimmers: An adaptive lasso approach. PeerJ, 11, e14635. https://doi.org/10.7717/peerj.14635", "doi": "10.7717/peerj.14635", "url": "https://doi.org/10.7717/peerj.14635"}, "spec": {"group": {"name": "group", "label": "運動等級", "levels": [{"code": 1, "label": "菁英"}, {"code": 2, "label": "非菁英"}]}, "y": {"name": "stature", "label": "身高 (cm)", "decimals": 1, "min": 155, "max": 205}, "groups": [{"mean": 179, "sd": 8, "n": 89}, {"mean": 176, "sd": 7, "n": 165}]}, "assumed": ["min/max 為合理範圍設定。"]}, "tableTennis": {"description": "本研究比較高水準男、女桌球選手的相對最大攝氧量。", "case": {"title": "高水準桌球選手專項體能的性別差異", "explanation": "西班牙研究以 48 名高水準桌球選手（男女各 24 人）進行跑步機最大漸增測驗、握力、垂直跳與側向移動測驗。男生相對 VO2max 53.00 ± 6.03 mL·kg⁻¹·min⁻¹，顯著高於女生的 44.21 ± 5.69（p < 0.001）。", "findings": "男（n = 24）53.00 ± 6.03；女（n = 24）44.21 ± 5.69 mL·kg⁻¹·min⁻¹；p < 0.001；ES = 1.52", "citation": "Pradas, F., Toro-Román, V., de la Torre, A., Moreno-Azze, A., Gutiérrez-Betancur, J. F., & Ortega-Zayas, M. Á. (2022). Analysis of specific physical fitness in high-level table tennis players—Sex differences. International Journal of Environmental Research and Public Health, 19(9), 5119.", "doi": "10.3390/ijerph19095119", "url": "https://doi.org/10.3390/ijerph19095119"}, "spec": {"group": {"name": "group", "label": "組別", "levels": [{"code": 1, "label": "男生"}, {"code": 2, "label": "女生"}]}, "y": {"name": "vo2max", "label": "相對最大攝氧量 (ml/kg/min)", "decimals": 2, "min": 30, "max": 65}, "groups": [{"mean": 53.0, "sd": 6.03, "n": 24}, {"mean": 44.21, "sd": 5.69, "n": 24}]}, "assumed": ["min/max 依論文兩組全距（41.00–63.10、32.65–54.30）放寬設定，非論文直接報告的界限。"]}, "tennis": {"description": "比較青少年男子與女子網球選手的正拍擊球球速差異。", "case": {"title": "青少年網球選手正拍球速的性別差異", "explanation": "Parpa 等人（2023）以獨立樣本 t 檢定比較 16 名男子與 11 名女子青少年選手，男子正拍球速（139.00±13.69 km/h）顯著高於女子（124.18±6.59 km/h），t(25) = 3.75，d = 1.38。", "findings": "男 139.00±13.69 km/h（n=16）vs 女 124.18±6.59 km/h（n=11）；t(25) = 3.75，d = 1.38，p<0.05", "citation": "Parpa, K., Michaelides, M., Petrov, D., Kyrillou, C., & Paludo, A. C. (2023). Relationship between physical performance, anthropometric measurements and stroke velocity in youth tennis players. Sports, 11(1), 7. https://doi.org/10.3390/sports11010007", "doi": "10.3390/sports11010007", "url": "https://doi.org/10.3390/sports11010007"}, "spec": {"group": {"name": "group", "label": "性別", "levels": [{"code": 1, "label": "男子"}, {"code": 2, "label": "女子"}]}, "y": {"name": "forehand", "label": "正拍球速 (km/h)", "decimals": 1, "min": 95, "max": 175}, "groups": [{"mean": 139.0, "sd": 13.69, "n": 16}, {"mean": 124.18, "sd": 6.59, "n": 11}]}, "assumed": ["min/max 為合理範圍設定。"]}}, "anova": {"badminton": {"description": "本研究比較高水準羽球選手、休閒羽球參與者與無羽球經驗者在顏色—文字配對（一致情境）反應時間的差異。", "case": {"title": "高水準羽球選手是否具有廣泛的執行功能優勢？", "explanation": "中國研究招募 96 人（高水準選手 33、休閒 31、無羽球經驗 32）完成多項執行功能作業。顏色—文字配對作業中，高水準選手在一致與不一致情境的反應都比另兩組快；調整性別、年齡與瑞文分數後，一致情境 RT 組間差異 F(2, 90) = 17.196，p < 0.001。", "findings": "一致情境 RT：高水準 609.78 ± 80.25 ms（n = 33）、休閒 732.64 ± 102.09 ms（n = 31）、無經驗 710.96 ± 117.18 ms（n = 32）；調整後 F(2, 90) = 17.196，p < 0.001", "citation": "Sun, S., & Zhang, Z. (2026). Do high-level badminton players show broad executive-function advantages? Evidence from a multi-task assessment. Frontiers in Psychology, 17, 1960617.", "doi": "10.3389/fpsyg.2026.1960617", "url": "https://doi.org/10.3389/fpsyg.2026.1960617"}, "spec": {"group": {"name": "group", "label": "組別", "levels": [{"code": 1, "label": "高水準選手"}, {"code": 2, "label": "休閒參與者"}, {"code": 3, "label": "無羽球經驗"}]}, "y": {"name": "rt_cong", "label": "顏色—文字配對反應時間（一致）(ms)", "decimals": 2, "min": 200}, "groups": [{"mean": 609.78, "sd": 80.25, "n": 33}, {"mean": 732.64, "sd": 102.09, "n": 31}, {"mean": 710.96, "sd": 117.18, "n": 32}]}, "assumed": ["min 下限為避免不合理值而設定。"]}, "baseball": {"description": "比較加拿大魁北克不同年齡層（11U、13U、15U、18U、21U）男性棒球選手的投球速度差異。", "case": {"title": "不同年齡層青少年投手的球速差異", "explanation": "研究測量150名10–22歲男性棒球選手的身體與運動能力，並以 Rapsodo 測快速球球速。單因子變異數分析顯示各年齡層球速差異顯著（F=102.958, p<0.001），由 11U 的 52.60 mph 增加到 21U 的 78.10 mph。", "findings": "11U 52.60±3.15 mph (n=11)；13U 55.40±6.79 (n=53)；15U 66.96±4.45 (n=34)；18U 73.36±4.31 (n=35)；21U 78.10±3.69 (n=14)；F(4,142)=102.958, p<0.001", "citation": "Tremblay, M., Tétreau, C., Corbin-Berrigan, L.-A., & Descarreaux, M. (2022). Anthropometrics, athletic abilities and perceptual-cognitive skills associated with baseball pitching velocity in young athletes aged between 10 and 22 years old. Frontiers in Sports and Active Living, 4, 822454.", "doi": "10.3389/fspor.2022.822454", "url": "https://doi.org/10.3389/fspor.2022.822454"}, "spec": {"group": {"name": "group", "label": "年齡組", "levels": [{"code": 1, "label": "11U"}, {"code": 2, "label": "13U"}, {"code": 3, "label": "15U"}, {"code": 4, "label": "18U"}, {"code": 5, "label": "21U"}]}, "y": {"name": "velocity", "label": "快速球球速 (mph)", "decimals": 1, "min": 30}, "groups": [{"mean": 52.6, "sd": 3.15, "n": 11}, {"mean": 55.4, "sd": 6.79, "n": 53}, {"mean": 66.96, "sd": 4.45, "n": 34}, {"mean": 73.36, "sd": 4.31, "n": 35}, {"mean": 78.1, "sd": 3.69, "n": 14}]}, "assumed": ["y 下限 30 mph 為避免模擬出不合理值而設定。"]}, "basketball": {"description": "本研究比較韓國菁英高中男子籃球選手後衛、前鋒與中鋒三種位置的四分之三場衝刺時間差異。", "case": {"title": "韓國菁英高中男子籃球選手體格、體能與下肢穩定度的位置差異", "explanation": "研究測量 204 名韓國菁英高中男子籃球選手，依位置分為後衛 97 人、前鋒 69 人、中鋒 38 人，並以單因子變異數分析比較。四分之三場衝刺時間：後衛 3.56 ± 0.18 秒、前鋒 3.63 ± 0.17 秒、中鋒 3.68 ± 0.21 秒，F = 6.572，p = 0.002，後衛顯著快於中鋒。", "findings": "後衛 n = 97，3.56 ± 0.18 s；前鋒 n = 69，3.63 ± 0.17 s；中鋒 n = 38，3.68 ± 0.21 s；F = 6.572，p = 0.002", "citation": "Bae, J. Y. (2022). Positional differences in physique, physical strength, and lower extremity stability in Korean male elite high school basketball athletes. International Journal of Environmental Research and Public Health, 19(6), 3416.", "doi": "10.3390/ijerph19063416", "url": "https://doi.org/10.3390/ijerph19063416"}, "spec": {"group": {"name": "position", "label": "位置", "levels": [{"code": 1, "label": "後衛"}, {"code": 2, "label": "前鋒"}, {"code": 3, "label": "中鋒"}]}, "y": {"name": "sprint34", "label": "四分之三場衝刺時間 (秒)", "decimals": 2}, "groups": [{"mean": 3.56, "sd": 0.18, "n": 97}, {"mean": 3.63, "sd": 0.17, "n": 69}, {"mean": 3.68, "sd": 0.21, "n": 38}]}, "assumed": []}, "boxing": {"description": "本研究比較線性導向肌力體能訓練、旋轉導向肌力體能訓練與一般拳擊訓練三組，8 週後後手鉤拳衝擊功率進步量的差異。", "case": {"title": "專項肌力體能訓練對拳擊出拳衝擊功率的影響", "explanation": "Pinto 等人（2026）將拳擊練習者分為線性導向、旋轉導向與對照三組進行 8 週介入（完成者 31 人）。後手鉤拳進步量以旋轉導向組最大（9097 W），單因子變異數分析 F(2, 28) = 13.73，p < 0.001。", "findings": "後手鉤拳衝擊功率變化量（後測−前測）：線性導向組 3532±2930 W (n=8)、旋轉導向組 9097±4971 W (n=12)、對照組 774±2978 W (n=11)；F(2, 28) = 13.73，p < 0.001，ω² = 0.45", "citation": "Pinto, M., Crisóstomo, J., Kirk, C., Abián-Vicén, J., & Monteiro, L. (2026). Effects of specific training programs on punch performance. Sports, 14(5), 194. https://doi.org/10.3390/sports14050194", "doi": "10.3390/sports14050194", "url": "https://doi.org/10.3390/sports14050194"}, "spec": {"group": {"name": "group", "label": "訓練組別", "levels": [{"code": 1, "label": "線性導向訓練組"}, {"code": 2, "label": "旋轉導向訓練組"}, {"code": 3, "label": "對照組"}]}, "y": {"name": "rhook_gain", "label": "後手鉤拳衝擊功率進步量 (W)", "decimals": 0}, "groups": [{"mean": 3532, "sd": 2930, "n": 8}, {"mean": 9097, "sd": 4971, "n": 12}, {"mean": 774, "sd": 2978, "n": 11}]}, "assumed": []}, "martialArts": {"description": "本研究比較不同量級成年男子柔道選手的最大等長握力（右手絕對值）。", "case": {"title": "成年男子柔道選手各量級最大握力比較與常模", "explanation": "Franchini 等人（2018）測量 406 名巴西成年男子柔道選手的最大等長握力，以單因子變異數分析比較七個量級。右手絕對握力隨量級增加（60 kg 級 43 kgf 至超過 100 kg 級 61 kgf），F(6, 399) = 29.53，p < 0.001，ηp² = 0.308。", "findings": "右手絕對握力（kgf）：60 kg 43±7 (n=69)、66 kg 48±6 (n=73)、73 kg 51±8 (n=83)、81 kg 54±7 (n=70)、90 kg 56±8 (n=52)、100 kg 56±8 (n=29)、+100 kg 61±11 (n=30)；F(6, 399)=29.53，P<0.001，ηp²=0.308", "citation": "Franchini, E., Schwartz, J., & Takito, M. Y. (2018). Maximal isometric handgrip strength: Comparison between weight categories and classificatory table for adult judo athletes. Journal of Exercise Rehabilitation, 14(6), 968–973. https://doi.org/10.12965/jer.1836396.198", "doi": "10.12965/jer.1836396.198", "url": "https://doi.org/10.12965/jer.1836396.198"}, "spec": {"group": {"name": "group", "label": "量級", "levels": [{"code": 1, "label": "60 kg 級"}, {"code": 2, "label": "66 kg 級"}, {"code": 3, "label": "73 kg 級"}, {"code": 4, "label": "81 kg 級"}, {"code": 5, "label": "90 kg 級"}, {"code": 6, "label": "100 kg 級"}, {"code": 7, "label": "超過 100 kg 級"}]}, "y": {"name": "grip_r", "label": "右手最大握力 (kgf)", "decimals": 0, "min": 20}, "groups": [{"mean": 43, "sd": 7, "n": 69}, {"mean": 48, "sd": 6, "n": 73}, {"mean": 51, "sd": 8, "n": 83}, {"mean": 54, "sd": 7, "n": 70}, {"mean": 56, "sd": 8, "n": 52}, {"mean": 56, "sd": 8, "n": 29}, {"mean": 61, "sd": 11, "n": 30}]}, "assumed": ["min 下限 20 kgf 為避免不合理值而設定。"]}, "running": {"description": "本研究比較短跑（100 m）、中距離（800 m）與長距離（10,000 m）專項跑者的最大攝氧量差異。", "case": {"title": "從短跑到馬拉松：不同專項跑者在 VO2max 的停留時間", "explanation": "研究以蒙特婁大學場地測驗（UMTT）測量 78 名訓練有素男性跑者的 VO2max，再讓他們跑自己專項的距離。100 m 組 VO2max 為 53.1 ± 5.5、800 m 組 64.6 ± 3.4、10,000 m 組 67.0 ± 6.5 mL/kg/min；10 km 組顯著高於短跑組（p < 0.0001），800 m 組也顯著高於短跑組。", "findings": "100 m 組 n = 13，53.1 ± 5.5；800 m 組 n = 8，64.6 ± 3.4；10,000 m 組 n = 7，67.0 ± 6.5（VO2max, mL/kg/min）；10 km vs 短跑 p < 0.0001", "citation": "Molinari, C. A., Edwards, J., & Billat, V. (2020). Maximal time spent at VO2max from sprint to the marathon. International Journal of Environmental Research and Public Health, 17(24), 9250.", "doi": "10.3390/ijerph17249250", "url": "https://doi.org/10.3390/ijerph17249250"}, "spec": {"group": {"name": "group", "label": "專項", "levels": [{"code": 1, "label": "短跑 (100 m)"}, {"code": 2, "label": "中距離 (800 m)"}, {"code": 3, "label": "長距離 (10,000 m)"}]}, "y": {"name": "vo2max", "label": "最大攝氧量 VO2max (mL/kg/min)", "decimals": 1}, "groups": [{"mean": 53.1, "sd": 5.5, "n": 13}, {"mean": 64.6, "sd": 3.4, "n": 8}, {"mean": 67.0, "sd": 6.5, "n": 7}]}, "assumed": []}, "soccer": {"description": "比較西甲職業足球隊不同場上位置球員在季前友誼賽中的總跑動距離。", "case": {"title": "西甲球隊不同位置球員的比賽總跑動距離", "explanation": "研究以GPS分析一支西甲球隊在兩個季前共17場友誼賽的111筆球員比賽表現。全隊平均總跑動10793±1153 m；邊路中場跑最多（11321±1238 m），中後衛最少（10206±1067 m），兩者差異顯著（p<0.05）。", "findings": "中後衛10206±1067 m (n=23)；邊後衛10452±1063 (n=20)；中路中場11154±1117 (n=22)；邊路中場11321±1238 (n=26)；前鋒10726±879 (n=20)；全體10793±1153 m", "citation": "Mallo, J., Mena, E., Nevado, F., & Paredes, V. (2015). Physical demands of top-class soccer friendly matches in relation to a playing position using global positioning system technology. Journal of Human Kinetics, 47, 179–188.", "doi": "10.1515/hukin-2015-0073", "url": "https://doi.org/10.1515/hukin-2015-0073"}, "spec": {"group": {"name": "position", "label": "場上位置", "levels": [{"code": 1, "label": "中後衛"}, {"code": 2, "label": "邊後衛"}, {"code": 3, "label": "中路中場"}, {"code": 4, "label": "邊路中場"}, {"code": 5, "label": "前鋒"}]}, "y": {"name": "td", "label": "總跑動距離 (m)", "decimals": 0, "min": 6000}, "groups": [{"mean": 10206, "sd": 1067, "n": 23}, {"mean": 10452, "sd": 1063, "n": 20}, {"mean": 11154, "sd": 1117, "n": 22}, {"mean": 11321, "sd": 1238, "n": 26}, {"mean": 10726, "sd": 879, "n": 20}]}, "assumed": ["y 下限 6000 m 為避免模擬出不合理值而設定。"]}, "swimming": {"description": "比較不同主項（自由式、仰式、蝶式、蛙式、混合式）游泳選手的腰圍差異。", "case": {"title": "不同泳式專項選手的身體特徵差異", "explanation": "Rejman 等人（2023）測量波蘭、挪威、葡萄牙 130 名選手的身體特徵，依主項分為五組比較，只有軀幹高度（p = 0.037）與腰圍（p = 0.032）在泳式間有顯著差異；蝶式選手腰圍最大（79.3 cm），蛙式最小（74.9 cm）。", "findings": "腰圍：自由式 78.6±5.8（n=58）、仰式 76.1±6.1（n=15）、蝶式 79.3±3.1（n=14）、蛙式 74.9±6.3（n=33）、混合式 76.5±5.4（n=10）cm；p = 0.032", "citation": "Rejman, M., Nevill, A. M., Garrido, N. D., Rudnik, D., & Morais, J. E. (2023). Identification of key somatic features that are common and the ones that differ between swim strokes through allometric modeling. Frontiers in Sports and Active Living, 5, 1308033. https://doi.org/10.3389/fspor.2023.1308033", "doi": "10.3389/fspor.2023.1308033", "url": "https://doi.org/10.3389/fspor.2023.1308033"}, "spec": {"group": {"name": "group", "label": "主項泳式", "levels": [{"code": 1, "label": "自由式"}, {"code": 2, "label": "仰式"}, {"code": 3, "label": "蝶式"}, {"code": 4, "label": "蛙式"}, {"code": 5, "label": "混合式"}]}, "y": {"name": "waist", "label": "腰圍 (cm)", "decimals": 1, "min": 62, "max": 95}, "groups": [{"mean": 78.6, "sd": 5.8, "n": 58}, {"mean": 76.1, "sd": 6.1, "n": 15}, {"mean": 79.3, "sd": 3.1, "n": 14}, {"mean": 74.9, "sd": 6.3, "n": 33}, {"mean": 76.5, "sd": 5.4, "n": 10}]}, "assumed": ["min/max 為合理範圍設定。"]}, "tableTennis": {"description": "本研究比較菁英桌球選手、業餘桌球選手與非運動員在視覺空間注意作業（非延遲情境）的反應時間。", "case": {"title": "不同技術水準桌球選手的視覺空間認知差異（ERP 研究）", "explanation": "國立臺灣師範大學研究招募 54 名大學生（菁英、業餘桌球選手與非運動員各 18 人）進行視覺空間注意與記憶作業並記錄腦波。不論技術水準，桌球選手的反應時間都比非運動員快，兩組選手之間則無差異（組別主效果 F(2, 51) = 5.494）。", "findings": "非延遲情境 RT：菁英 674.30 ± 74.41 ms、業餘 682.80 ± 72.42 ms、非運動員 762.80 ± 111.41 ms（各 n = 18）；組別主效果 F(2, 51) = 5.494，p < 0.05，η² = 0.177", "citation": "Chen, K.-F., Chueh, T.-Y., & Hung, T.-M. (2024). Differences in visuospatial cognition among table tennis players of different skill levels: An event-related potential study. PeerJ, 12, e17295.", "doi": "10.7717/peerj.17295", "url": "https://doi.org/10.7717/peerj.17295"}, "spec": {"group": {"name": "group", "label": "組別", "levels": [{"code": 1, "label": "菁英桌球選手"}, {"code": 2, "label": "業餘桌球選手"}, {"code": 3, "label": "非運動員"}]}, "y": {"name": "rt", "label": "視覺空間作業反應時間（非延遲）(ms)", "decimals": 2, "min": 300}, "groups": [{"mean": 674.3, "sd": 74.41, "n": 18}, {"mean": 682.8, "sd": 72.42, "n": 18}, {"mean": 762.8, "sd": 111.41, "n": 18}]}, "assumed": ["min 下限為避免不合理值而設定。"]}, "tennis": {"description": "比較匈牙利菁英青少年網球選手四個組別（U14 女、U14 男、U18 女、U18 男）的發球速度差異。", "case": {"title": "菁英青少年網球選手不同年齡性別組的發球速度", "explanation": "Dobos 等人（2021）以 10 項場地測驗評估 160 名匈牙利菁英青少年選手（四組各 40 人）。發球速度由 U14 女子 128.62 km/h 到 U18 男子 174.60 km/h 遞增。", "findings": "U14 女 128.62±18.42、U14 男 140.52±17.07、U18 女 152.00±10.31、U18 男 174.60±13.8 km/h；各組 n=40", "citation": "Dobos, K., Novak, D., & Barbaros, P. (2021). Neuromuscular fitness is associated with success in sport for elite female, but not male tennis players. International Journal of Environmental Research and Public Health, 18(12), 6512. https://doi.org/10.3390/ijerph18126512", "doi": "10.3390/ijerph18126512", "url": "https://doi.org/10.3390/ijerph18126512"}, "spec": {"group": {"name": "group", "label": "組別", "levels": [{"code": 1, "label": "U14 女子"}, {"code": 2, "label": "U14 男子"}, {"code": 3, "label": "U18 女子"}, {"code": 4, "label": "U18 男子"}]}, "y": {"name": "serve_vel", "label": "發球速度 (km/h)", "decimals": 1, "min": 87, "max": 211}, "groups": [{"mean": 128.62, "sd": 18.42, "n": 40}, {"mean": 140.52, "sd": 17.07, "n": 40}, {"mean": 152.0, "sd": 10.31, "n": 40}, {"mean": 174.6, "sd": 13.8, "n": 40}]}, "assumed": ["min/max 取自論文 Table 2 各組全距的最小值（87.00）與最大值（211）。"]}}, "chisquare": {"badminton": {"description": "本研究分析世界青少年羽球錦標賽選手的睡眠行為（差／中等至良好）與目前是否有肌肉骨骼症狀的關聯。", "case": {"title": "菁英青少年羽球選手的睡眠行為與肌肉骨骼症狀", "explanation": "研究以 2018 年世界青少年羽球錦標賽 153 名選手填答睡眠與肌肉骨骼健康問卷。28% 睡眠行為差、27% 有目前肌肉骨骼症狀，兩者間無顯著關聯（P = .376）。", "findings": "睡眠差：無症狀 29、有症狀 14；睡眠中等/良好：無症狀 82、有症狀 28；P = .376；crude OR = 1.41（95% CI 0.66–3.05）", "citation": "Skare, K., Viberg, B., Hölmich, P., Kerr, S., & Kaldau, N. C. (2024). Cross-sectional study assessing sleep behavior and musculoskeletal symptoms in elite junior badminton athletes. Medicine, 103(27), e38698.", "doi": "10.1097/MD.0000000000038698", "url": "https://doi.org/10.1097/MD.0000000000038698"}, "spec": {"row": {"name": "sleep", "label": "睡眠行為", "levels": [{"code": 1, "label": "差"}, {"code": 2, "label": "中等至良好"}]}, "col": {"name": "msk", "label": "目前肌肉骨骼症狀", "levels": [{"code": 0, "label": "無"}, {"code": 1, "label": "有"}]}, "counts": [[29, 14], [82, 28]]}, "assumed": []}, "baseball": {"description": "分析大聯盟球員接受肩關節鏡手術後，投手與野手能否重返大聯盟的比例是否不同。", "case": {"title": "大聯盟投手與野手肩關節鏡術後重返大聯盟比例", "explanation": "研究整理1998–2018年接受肩關節鏡手術的134名大聯盟球員。89名投手中54人（60.7%）重返大聯盟，45名野手中35人（77.8%）重返，兩者差異達顯著（P=.048）。", "findings": "投手 54/89（60.7%）重返；野手 35/45（77.8%）重返；P=.048", "citation": "Biagini, E. K., Peebles, L. A., Higgins, M., Stamm, M., Lefante, J. J., & Mulcahey, M. K. (2023). Return to play after shoulder arthroscopy in Major League Baseball pitchers vs position players. Orthopaedic Journal of Sports Medicine, 11(2), 23259671221150782.", "doi": "10.1177/23259671221150782", "url": "https://doi.org/10.1177/23259671221150782"}, "spec": {"row": {"name": "position", "label": "球員類型", "levels": [{"code": 1, "label": "投手"}, {"code": 2, "label": "野手"}]}, "col": {"name": "rtp", "label": "重返大聯盟", "levels": [{"code": 1, "label": "是"}, {"code": 2, "label": "否"}]}, "counts": [[54, 35], [35, 10]]}, "assumed": ["「否」的次數由總數減去重返人數得到（89−54=35；45−35=10）。"]}, "basketball": {"description": "本研究分析 NBA 球員場上位置與追蹤期間是否發生踝關節傷害的關聯。", "case": {"title": "NBA 踝關節傷害的特徵與危險因子", "explanation": "研究分析 2015-16 至 2020-21 球季（排除 2019-20 縮短球季）NBA 踝關節傷害資料。1,011 名出賽球員中有 332 人（33%）發生踝關節傷害；五個位置的受傷人數比例相近，位置與是否受傷無顯著關聯（P = .66）。", "findings": "受傷 n = 332：控衛 66、得分後衛 86、小前鋒 53、大前鋒 70、中鋒 57；未受傷 n = 679：控衛 141、得分後衛 155、小前鋒 129、大前鋒 133、中鋒 121；P = .66", "citation": "Tummala, S. V., Morikawa, L., Brinkman, J. C., Crijns, T. J., Vij, N., Gill, V., Kile, T. A., Patel, K., & Chhabra, A. (2023). Characterization of ankle injuries and associated risk factors in the National Basketball Association: Minutes per game and usage rate associated with time loss. Orthopaedic Journal of Sports Medicine, 11(7), 23259671231184459.", "doi": "10.1177/23259671231184459", "url": "https://doi.org/10.1177/23259671231184459"}, "spec": {"row": {"name": "position", "label": "位置", "levels": [{"code": 1, "label": "控球後衛"}, {"code": 2, "label": "得分後衛"}, {"code": 3, "label": "小前鋒"}, {"code": 4, "label": "大前鋒"}, {"code": 5, "label": "中鋒"}]}, "col": {"name": "ankle_inj", "label": "是否發生踝關節傷害", "levels": [{"code": 1, "label": "受傷"}, {"code": 2, "label": "未受傷"}]}, "counts": [[66, 141], [86, 155], [53, 129], [70, 133], [57, 121]]}, "assumed": []}, "boxing": {"description": "本研究分析職業拳擊與綜合格鬥（MMA）比賽中發生眼部傷害後，是否需要醫師許可才能再出賽的比例差異。", "case": {"title": "綜合格鬥與拳擊比賽的眼部與臉部創傷比較", "explanation": "Chang 等人（2024）分析美國內華達州運動委員會 2000–2020 年的拳擊與 MMA 比賽紀錄。拳擊的 733 件眼傷中 227 件（30.97%）需醫師許可才能再出賽，MMA 的 369 件中有 166 件（44.99%），差異達顯著（p < 0.0001）。", "findings": "拳擊眼傷 733 件，需醫師許可 227 件（30.97%）；MMA 眼傷 369 件，需醫師許可 166 件（44.99%）；p < 0.0001；MMA 相對拳擊 OR = 1.823", "citation": "Chang, C. C., Saifee, M., Ton, L., Ashraf, D., Winn, B. J., Kersten, R., Vagefi, M. R., Deiner, M., & Grob, S. R. (2024). Eye trauma in mixed martial arts and boxing. Ophthalmic Plastic and Reconstructive Surgery, 40(1), 75–87. https://doi.org/10.1097/IOP.0000000000002510", "doi": "10.1097/IOP.0000000000002510", "url": "https://doi.org/10.1097/IOP.0000000000002510"}, "spec": {"row": {"name": "sport", "label": "運動項目", "levels": [{"code": 1, "label": "拳擊"}, {"code": 2, "label": "綜合格鬥 (MMA)"}]}, "col": {"name": "clearance", "label": "需醫師許可再出賽", "levels": [{"code": 1, "label": "需要"}, {"code": 2, "label": "不需要"}]}, "counts": [[227, 506], [166, 203]]}, "assumed": ["「不需要」欄由總數減去需要者算得（733−227=506；369−166=203），屬直接換算。"]}, "martialArts": {"description": "本研究分析跆拳道比賽使用電子護具與傳統護具時，選手所使用的踢擊技術類型分布是否不同。", "case": {"title": "跆拳道電子護具與傳統護具比賽的技術動作型態比較", "explanation": "Cho 等人（2020）分析韓國兩場大學跆拳道錦標賽共 110 場比賽的踢擊技術次數。使用電子護具時踢頭比例較高（19.8% 對 10.4%），而傳統護具的得分判定比例（32.2%）約為電子護具（9.5%）的 3.4 倍。", "findings": "電子護具（總計 2483 次）：旋踢 1109、雙旋踢 189、後旋／轉身踢 215、推踢 479、踢頭 491；傳統護具（總計 2433 次）：旋踢 1375、雙旋踢 209、轉身踢 328、推踢 269、踢頭 252。護具 × 技術交互作用 G²(4) = 139.44", "citation": "Cho, E. H., Eom, H. J., & Jang, S. Y. (2020). Comparison of patterns of skill actions between analog and electronic protectors in Taekwondo: A log-linear analysis. International Journal of Environmental Research and Public Health, 17(11), 3927. https://doi.org/10.3390/ijerph17113927", "doi": "10.3390/ijerph17113927", "url": "https://doi.org/10.3390/ijerph17113927"}, "spec": {"row": {"name": "protector", "label": "護具類型", "levels": [{"code": 1, "label": "電子護具"}, {"code": 2, "label": "傳統護具"}]}, "col": {"name": "skill", "label": "踢擊技術", "levels": [{"code": 1, "label": "旋踢"}, {"code": 2, "label": "雙旋踢"}, {"code": 3, "label": "轉身踢"}, {"code": 4, "label": "推踢"}, {"code": 5, "label": "踢頭"}]}, "counts": [[1109, 189, 215, 479, 491], [1375, 209, 328, 269, 252]]}, "assumed": []}, "running": {"description": "本研究分析初學跑者參加八個月跑步學校期間，性別與下肢運動傷害發生與否的關聯。", "case": {"title": "初學跑者的下肢傷害：發生率、類型與危險因子（前瞻性世代研究）", "explanation": "研究追蹤 349 名參加八個月跑步學校的初學跑者，每三個月篩檢下肢傷害，約半數（173 人，49.9%）發生傷害。受傷組中女性 127 人（74.3%）、未受傷組中女性 142 人（84.5%），女性受傷比例低於男性（p = 0.023）。", "findings": "受傷組 n = 171，女性 127（74.30%）；未受傷組 n = 168，女性 142（84.50%）；p = 0.023（χ² 檢定）；女性 46.70% vs 男性 62.90% 受傷", "citation": "Vlahek, P., & Matijević, V. (2018). Lower extremity injuries in novice runners: Incidence, types, time patterns, sociodemographic and motivational risk factors in a prospective cohort study. Acta Clinica Croatica, 57(1), 31–38.", "doi": "10.20471/acc.2018.57.01.04", "url": "https://doi.org/10.20471/acc.2018.57.01.04"}, "spec": {"row": {"name": "sex", "label": "性別", "levels": [{"code": 1, "label": "女性"}, {"code": 2, "label": "男性"}]}, "col": {"name": "injury", "label": "是否受傷", "levels": [{"code": 1, "label": "受傷"}, {"code": 2, "label": "未受傷"}]}, "counts": [[127, 142], [44, 26]]}, "assumed": ["男性人數由表 2 推算：受傷組 171 − 127 女性 = 44 男性；未受傷組 168 − 142 女性 = 26 男性。合計 339 人（總樣本 349 人中 10 人此項無資料）。"]}, "soccer": {"description": "分析埃及職業足球選手的場上位置與受傷情境（比賽或訓練中受傷）之間的關聯。", "case": {"title": "場上位置與受傷情境（比賽／訓練）的關聯", "explanation": "研究前瞻追蹤埃及職業聯賽12支球隊384名球員一個賽季，共記錄422次缺賽傷害。守門員的傷害多發生在訓練（75.5%），中場與前鋒則較多發生在比賽（54.2%、58.8%），位置與受傷情境有顯著關聯（χ²=17.23, P=.001）。", "findings": "守門員 比賽12／訓練37；後衛 47／46；中場 90／76；前鋒 67／47；χ²=17.23, P=.001, Cramér V=0.202", "citation": "Haroun, H. K., El Ghazaly, S. A., Elzifzaf, D. S., Elsayed, M. A., & Labib, H. S. (2026). Sport injury profile and influence of playing position in Egyptian professional soccer players: A prospective cohort study. Orthopaedic Journal of Sports Medicine, 14(8), 23259671261464701.", "doi": "10.1177/23259671261464701", "url": "https://doi.org/10.1177/23259671261464701"}, "spec": {"row": {"name": "position", "label": "場上位置", "levels": [{"code": 1, "label": "守門員"}, {"code": 2, "label": "後衛"}, {"code": 3, "label": "中場"}, {"code": 4, "label": "前鋒"}]}, "col": {"name": "context", "label": "受傷情境", "levels": [{"code": 1, "label": "比賽"}, {"code": 2, "label": "訓練"}]}, "counts": [[12, 37], [47, 46], [90, 76], [67, 47]]}, "assumed": []}, "swimming": {"description": "分析自由式選手運動等級（菁英、非菁英）與性別的關聯。", "case": {"title": "菁英與非菁英自由式選手的性別組成", "explanation": "Pan 等人（2023）的 254 名選手中，菁英組女性 41 人（46%）、非菁英組女性 68 人（41%），以 Pearson 卡方檢定比較，性別比例在兩組間沒有顯著差異（p = 0.5）。", "findings": "菁英：男 48、女 41；非菁英：男 97、女 68；Pearson χ² 檢定 p = 0.5", "citation": "Pan, Q., Zhu, R., Qiu, J., & Cai, G. (2023). Construction of an anthropometric discriminant model for identification of elite swimmers: An adaptive lasso approach. PeerJ, 11, e14635. https://doi.org/10.7717/peerj.14635", "doi": "10.7717/peerj.14635", "url": "https://doi.org/10.7717/peerj.14635"}, "spec": {"row": {"name": "level", "label": "運動等級", "levels": [{"code": 1, "label": "菁英"}, {"code": 2, "label": "非菁英"}]}, "col": {"name": "sex", "label": "性別", "levels": [{"code": 1, "label": "男"}, {"code": 2, "label": "女"}]}, "counts": [[48, 41], [97, 68]]}, "assumed": ["男性人數由組別人數減去女性人數得出（89−41=48；165−68=97），合計男 145、女 109 與摘要一致。"]}, "tableTennis": {"description": "本研究分析法國國家級青少年桌球選手的年齡組別與傷害部位（上肢／下肢／脊椎）的關聯。", "case": {"title": "青少年高水準桌球選手的肌肉骨骼傷害：17 年回溯性世代研究", "explanation": "法國南特大學醫院回溯 17 個球季、139 名國家級青少年選手，共記錄 95 件傷害，以下肢最多（71.6%）。各年齡組（U-11、U-13、U-15、U-19）的傷害部位分布差異未達顯著（P = 0.06）。", "findings": "傷害部位（上肢/下肢/脊椎）：U-11 0/13/1；U-13 1/24/6；U-15 9/24/4；U-19 3/7/3；合計 13/68/14；P = 0.06", "citation": "Bonhomme, C., Menu, P., Grondin, J., Hirardot, T., Dauty, M., & Fouasson-Chailloux, A. (2026). Table tennis musculoskeletal injuries in young high-level players: A 17-year retrospective cohort study. Annals of Medicine and Surgery, 88(8), 4828–4835.", "doi": "10.1097/MS9.0000000000005269", "url": "https://doi.org/10.1097/MS9.0000000000005269"}, "spec": {"row": {"name": "agegroup", "label": "年齡組別", "levels": [{"code": 1, "label": "U-11"}, {"code": 2, "label": "U-13"}, {"code": 3, "label": "U-15"}, {"code": 4, "label": "U-19"}]}, "col": {"name": "location", "label": "傷害部位", "levels": [{"code": 1, "label": "上肢"}, {"code": 2, "label": "下肢"}, {"code": 3, "label": "脊椎"}]}, "counts": [[0, 13, 1], [1, 24, 6], [9, 24, 4], [3, 7, 3]]}, "assumed": []}, "tennis": {"description": "分析大滿貫男子單打四強前後賽事中，場地類型（紅土、草地、硬地）與來回球數長度（短、中、長）的關聯。", "case": {"title": "大滿貫男單場地類型與回合長度的關聯", "explanation": "Prieto-Lage 等人（2023）分析 2021 年法網、溫網、美網八強後共 4,669 分。短回合（0–4 拍）在三種場地都佔多數（64.9%、77.4%、68.8%），紅土的中、長回合比例較高，場地與回合長度關聯顯著（χ² = 74.200，p < .001）。", "findings": "紅土 短1078/中359/長223；草地 1257/254/112；硬地 954/250/182；χ² = 74.200，p = .000", "citation": "Prieto-Lage, I., Paramés-González, A., Torres-Santos, D., Argibay-González, J. C., Reguera-López-de-la-Osa, X., & Gutiérrez-Santiago, A. (2023). Match analysis and probability of winning a point in elite men's singles tennis. PLoS ONE, 18(9), e0286076. https://doi.org/10.1371/journal.pone.0286076", "doi": "10.1371/journal.pone.0286076", "url": "https://doi.org/10.1371/journal.pone.0286076"}, "spec": {"row": {"name": "surface", "label": "場地類型", "levels": [{"code": 1, "label": "紅土（法網）"}, {"code": 2, "label": "草地（溫網）"}, {"code": 3, "label": "硬地（美網）"}]}, "col": {"name": "rally", "label": "回合長度", "levels": [{"code": 1, "label": "短（0–4 拍）"}, {"code": 2, "label": "中（5–8 拍）"}, {"code": 3, "label": "長（9 拍以上）"}]}, "counts": [[1078, 359, 223], [1257, 254, 112], [954, 250, 182]]}, "assumed": []}}};</script>
+<script>/* 練習資料產生器：引擎（種子亂數、依論文參數產生資料、輸出 .sav / CSV）
+   瀏覽器與 Node 共用。 */
+(function (root) {
+'use strict';
+
+/* ---------- 種子亂數 ---------- */
+function hashStr(s) { let h = 1779033703 ^ s.length; for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); } h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return (h ^= h >>> 16) >>> 0; }
+function rng(seed) { let a = hashStr(String(seed)); return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function normal(r) { let u = 0, v = 0; while (u === 0) u = r(); while (v === 0) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+/* ---------- 線性代數 ---------- */
+function chol(A) { const n = A.length, L = A.map(r => r.map(() => 0)); for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) { let s = A[i][j]; for (let k = 0; k < j; k++) s -= L[i][k] * L[j][k]; if (i === j) { if (s <= 1e-10) throw new Error('相關矩陣不是正定'); L[i][i] = Math.sqrt(s); } else L[i][j] = s / L[j][j]; } return L; }
+function invLower(L) { const n = L.length, M = L.map(r => r.map(() => 0)); for (let i = 0; i < n; i++) { M[i][i] = 1 / L[i][i]; for (let j = 0; j < i; j++) { let s = 0; for (let k = j; k < i; k++) s += L[i][k] * M[k][j]; M[i][j] = -s / L[i][i]; } } return M; }
+
+/* 產生 n × p 的資料，樣本平均、SD、相關「剛好」等於目標（再四捨五入） */
+function mvnExact(r, n, means, sds, R) {
+  const p = means.length;
+  let Z = Array.from({ length: n }, () => Array.from({ length: p }, () => normal(r)));
+  // 中心化並白化：讓樣本相關恰為單位矩陣
+  const m = Array(p).fill(0); Z.forEach(z => z.forEach((v, j) => m[j] += v / n));
+  Z = Z.map(z => z.map((v, j) => v - m[j]));
+  const S = Array.from({ length: p }, (_, i) => Array.from({ length: p }, (_, j) => Z.reduce((s, z) => s + z[i] * z[j], 0) / (n - 1)));
+  const W = invLower(chol(S));
+  Z = Z.map(z => W.map(row => row.reduce((s, w, k) => s + w * z[k], 0)));
+  const L = chol(R);
+  return Z.map(z => L.map(row => row.reduce((s, l, k) => s + l * z[k], 0)).map((v, j) => means[j] + sds[j] * v));
+}
+function groupExact(r, n, mean, sd) {
+  if (n < 2) return [mean];
+  let z = Array.from({ length: n }, () => normal(r)); const m = z.reduce((a, b) => a + b, 0) / n; z = z.map(v => v - m);
+  const s = Math.sqrt(z.reduce((a, b) => a + b * b, 0) / (n - 1)); return z.map(v => mean + sd * v / s);
+}
+function shuffle(r, a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function round(v, d) { const f = Math.pow(10, d || 0); return Math.round(v * f) / f; }
+function clamp(v, x) { if (x.min != null && v < x.min) v = x.min; if (x.max != null && v > x.max) v = x.max; return v; }
+function alloc(n, weights) { const tot = weights.reduce((a, b) => a + b, 0); const raw = weights.map(w => n * w / tot); const out = raw.map(Math.floor); let rest = n - out.reduce((a, b) => a + b, 0); raw.map((v, i) => [v - Math.floor(v), i]).sort((a, b) => b[0] - a[0]).slice(0, rest).forEach(([, i]) => out[i]++); return out; }
+
+/* ---------- 依 spec 產生 ----------
+   回傳 { vars:[{name,label,measure,decimals,labels?}], rows:[[...]] } ，第一欄一律是 id */
+function generate(method, spec, n, seed) {
+  const r = rng(seed + '|' + method);
+  const idVar = { name: 'id', label: '編號', measure: 'nominal', decimals: 0 };
+  const num = x => ({ name: x.name, label: x.label, measure: 'scale', decimals: x.decimals == null ? 1 : x.decimals });
+  const cat = x => ({ name: x.name, label: x.label, measure: 'nominal', decimals: 0, labels: x.levels.map(l => [l.code, l.label]) });
+  if (method === 'descriptive') {
+    const v = spec.vars, p = v.length, R = spec.corr || v.map((_, i) => v.map((_, j) => i === j ? 1 : 0));
+    const X = mvnExact(r, n, v.map(x => x.mean), v.map(x => x.sd), R);
+    return { vars: [idVar].concat(v.map(num)), rows: X.map((x, i) => [i + 1].concat(x.map((val, j) => round(clamp(val, v[j]), v[j].decimals)))) };
+  }
+  if (method === 'correlation' || method === 'simpleRegression') {
+    const X = mvnExact(r, n, [spec.x.mean, spec.y.mean], [spec.x.sd, spec.y.sd], [[1, spec.r], [spec.r, 1]]);
+    return { vars: [idVar, num(spec.x), num(spec.y)], rows: X.map((x, i) => [i + 1, round(clamp(x[0], spec.x), spec.x.decimals), round(clamp(x[1], spec.y), spec.y.decimals)]) };
+  }
+  if (method === 'multipleRegression') {
+    const v = spec.x.concat([spec.y]);
+    const X = mvnExact(r, n, v.map(x => x.mean), v.map(x => x.sd), spec.corr);
+    return { vars: [idVar].concat(v.map(num)), rows: X.map((x, i) => [i + 1].concat(x.map((val, j) => round(clamp(val, v[j]), v[j].decimals)))) };
+  }
+  if (method === 'ttest' || method === 'anova') {
+    const ns = alloc(n, spec.groups.map(g => g.n || 1)); const rows = [];
+    spec.groups.forEach((g, k) => groupExact(r, ns[k], g.mean, g.sd).forEach(v => rows.push([spec.group.levels[k].code, round(clamp(v, spec.y), spec.y.decimals)])));
+    shuffle(r, rows);
+    return { vars: [idVar, cat(spec.group), num(spec.y)], rows: rows.map((x, i) => [i + 1].concat(x)) };
+  }
+  if (method === 'chisquare') {
+    const flat = []; spec.counts.forEach((row, i) => row.forEach((c, j) => flat.push([i, j, c])));
+    const cell = alloc(n, flat.map(f => f[2])); const rows = [];
+    flat.forEach((f, k) => { for (let t = 0; t < cell[k]; t++) rows.push([spec.row.levels[f[0]].code, spec.col.levels[f[1]].code]); });
+    shuffle(r, rows);
+    return { vars: [idVar, cat(spec.row), cat(spec.col)], rows: rows.map((x, i) => [i + 1].concat(x)) };
+  }
+  throw new Error('未知方法 ' + method);
+}
+
+/* ---------- 輸出 CSV ---------- */
+function toCSV(ds) { return '\ufeff' + [ds.vars.map(v => v.name).join(',')].concat(ds.rows.map(r => r.join(','))).join('\r\n') + '\r\n'; }
+
+/* ---------- 輸出 SPSS .sav（未壓縮、UTF-8 編碼、含變數標籤、數值標籤、測量層級） ---------- */
+function toSAV(ds, fileLabel) {
+  const enc = s => new TextEncoder().encode(s);
+  const parts = []; const push = b => parts.push(b);
+  const i32 = v => { const b = new ArrayBuffer(4); new DataView(b).setInt32(0, v, true); return new Uint8Array(b); };
+  const f64 = v => { const b = new ArrayBuffer(8); new DataView(b).setFloat64(0, v, true); return new Uint8Array(b); };
+  const pad = (bytes, len, fill) => { const o = new Uint8Array(len).fill(fill == null ? 32 : fill); o.set(bytes.slice(0, len)); return o; };
+  const cut = (s, maxBytes) => { let b = enc(s); if (b.length <= maxBytes) return b; let t = s; while (enc(t).length > maxBytes) t = t.slice(0, -1); return enc(t); };
+  const nv = ds.vars.length;
+  const short = ds.vars.map((v, i) => { const s = v.name.toUpperCase().replace(/[^A-Z0-9_]/g, '').slice(0, 8); return s || ('V' + (i + 1)); });
+  const seen = {}; short.forEach((s, i) => { let t = s, k = 1; while (seen[t]) { t = s.slice(0, 7 - String(k).length) + '_' + k; k++; } seen[t] = 1; short[i] = t; });
+  // header
+  push(enc('$FL2')); push(pad(enc('@(#) SPSS DATA FILE - AdvStat generator'), 60));
+  push(i32(2)); push(i32(nv)); push(i32(0)); push(i32(0)); push(i32(ds.rows.length)); push(f64(100));
+  const d = new Date(), two = x => String(x).padStart(2, '0'), mon = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  push(enc(two(d.getDate()) + ' ' + mon[d.getMonth()] + ' ' + two(d.getFullYear() % 100))); push(enc(two(d.getHours()) + ':' + two(d.getMinutes()) + ':' + two(d.getSeconds())));
+  push(pad(cut(fileLabel || '', 64), 64)); push(new Uint8Array(3));
+  // variables
+  ds.vars.forEach((v, i) => {
+    const fmt = (5 << 16) | (Math.max(8, 3 + (v.decimals || 0) + 6) << 8) | (v.decimals || 0);
+    const lab = cut(v.label || '', 255);
+    push(i32(2)); push(i32(0)); push(i32(1)); push(i32(0)); push(i32(fmt)); push(i32(fmt)); push(pad(enc(short[i]), 8));
+    push(i32(lab.length)); const padded = new Uint8Array(Math.ceil(lab.length / 4) * 4).fill(32); padded.set(lab); push(padded);
+  });
+  // value labels
+  ds.vars.forEach((v, i) => {
+    if (!v.labels) return;
+    push(i32(3)); push(i32(v.labels.length));
+    v.labels.forEach(([code, label]) => { push(f64(code)); const lb = cut(label, 120); const tot = Math.ceil((lb.length + 1) / 8) * 8; const o = new Uint8Array(tot).fill(32); o[0] = lb.length; o.set(lb, 1); push(o); });
+    push(i32(4)); push(i32(1)); push(i32(i + 1));
+  });
+  // 7/3 machine integer info, 7/4 floating point info
+  push(i32(7)); push(i32(3)); push(i32(4)); push(i32(8)); [25, 0, 0, -1, 1, 1, 2, 65001].forEach(x => push(i32(x)));
+  push(i32(7)); push(i32(4)); push(i32(8)); push(i32(3)); push(f64(-Number.MAX_VALUE)); push(f64(Number.MAX_VALUE)); push(f64(-Number.MAX_VALUE * 0.9999999999999999));
+  // 7/11 measure / width / alignment
+  push(i32(7)); push(i32(11)); push(i32(4)); push(i32(nv * 3));
+  ds.vars.forEach(v => { push(i32(v.measure === 'nominal' ? 1 : v.measure === 'ordinal' ? 2 : 3)); push(i32(10)); push(i32(1)); });
+  // 7/13 long variable names
+  const ln = enc(ds.vars.map((v, i) => short[i] + '=' + v.name).join('\t'));
+  push(i32(7)); push(i32(13)); push(i32(1)); push(i32(ln.length)); push(ln);
+  // 7/20 encoding
+  const ce = enc('UTF-8'); push(i32(7)); push(i32(20)); push(i32(1)); push(i32(ce.length)); push(ce);
+  // dictionary termination + data
+  push(i32(999)); push(i32(0));
+  ds.rows.forEach(row => row.forEach(v => push(f64(v == null || isNaN(v) ? -Number.MAX_VALUE : v))));
+  const len = parts.reduce((a, b) => a + b.length, 0), out = new Uint8Array(len); let o = 0; parts.forEach(p => { out.set(p, o); o += p.length; });
+  return out;
+}
+
+const API = { generate, toCSV, toSAV, rng, hashStr };
+if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.GenEngine = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>(function () {
+'use strict';
+const C = window.GEN_CASES, G = window.GenEngine;
+const METHODS = [
+  ['descriptive', '敘述統計', 1, 'DES', '選「分析 → 敘述統計 → 描述性統計量」（或「預檢資料」）放入各變數，比對平均數與標準差；也可以畫直方圖看分配形狀。'],
+  ['ttest', '獨立樣本 t 檢定', 4, 'TT', '選「分析 → 比較平均數 → 獨立樣本 T 檢定」，檢定變數放結果變數，分組變數放 <code>group</code>，按「定義組別」輸入 1 與 2。先看 Levene 檢定再讀 t 值。'],
+  ['anova', '單因子變異數分析', 5, 'AOV', '選「分析 → 比較平均數 → 單因子變異數分析」，依變數放結果變數，因子放 <code>group</code>；「選項」勾描述性統計與變異數同質性檢定，「事後多重比較」可選 Tukey 或 Bonferroni。'],
+  ['chisquare', '卡方檢定', 6, 'CHI', '選「分析 → 敘述統計 → 交叉資料表」，列與欄各放一個類別變數，「統計量」勾卡方，「儲存格」勾期望值與列百分比；期望值小於 5 的格子太多時改看 Fisher 精確檢定。'],
+  ['correlation', '相關分析', 7, 'COR', '選「分析 → 相關 → 雙變異數」，放入兩個變數、勾 Pearson；先用「圖形 → 散佈圖」看關係是否線性。'],
+  ['simpleRegression', '簡單線性迴歸', 7, 'SLR', '選「分析 → 迴歸 → 線性」，依變數放結果、自變數放預測變數；讀模型摘要的 R²、係數表的斜率與 p 值。'],
+  ['multipleRegression', '多元線性迴歸', 8, 'MLR', '選「分析 → 迴歸 → 線性」，自變數放入所有預測變數；「統計量」勾共線性診斷，比較標準化係數 Beta 與各自的 p 值。']
+];
+const SPORTS = [['running', '田徑（跑步）', 'RUN'], ['basketball', '籃球', 'BKB'], ['baseball', '棒球', 'BSB'], ['soccer', '足球', 'SOC'], ['martialArts', '武術', 'MAR'], ['boxing', '拳擊', 'BOX'], ['badminton', '羽毛球', 'BAD'], ['tableTennis', '桌球', 'TTN'], ['tennis', '網球', 'TEN'], ['swimming', '游泳', 'SWM']];
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const mByKey = Object.fromEntries(METHODS.map(m => [m[0], m])), sByKey = Object.fromEntries(SPORTS.map(s => [s[0], s]));
+const mByAb = Object.fromEntries(METHODS.map(m => [m[3], m[0]])), sByAb = Object.fromEntries(SPORTS.map(s => [s[2], s[0]]));
+const KEYCH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function randKey(len, seed) { const r = seed ? G.rng(seed) : Math.random; let s = ''; for (let i = 0; i < len; i++) s += KEYCH[Math.floor(r() * KEYCH.length)]; return s; }
+let uid = null, key = randKey(5);
+
+$('gMethod').innerHTML = METHODS.filter(m => C[m[0]]).map(m => `<option value="${m[0]}">${m[1]}（第 ${m[2]} 章）</option>`).join('');
+function fillSports() { const m = $('gMethod').value, cur = $('gSport').value; $('gSport').innerHTML = SPORTS.filter(s => C[m] && C[m][s[0]]).map(s => `<option value="${s[0]}">${s[1]}</option>`).join(''); if ([...$('gSport').options].some(o => o.value === cur)) $('gSport').value = cur; }
+function cs() { return C[$('gMethod').value][$('gSport').value]; }
+function nMin() { const c = cs(), sp = c.spec; return $('gMethod').value === 'anova' || $('gMethod').value === 'ttest' ? sp.groups.length * 3 : $('gMethod').value === 'chisquare' ? 20 : ($('gMethod').value === 'multipleRegression' ? sp.x.length + 10 : 10); }
+function paperN() { const sp = cs().spec; return sp.n || (sp.groups ? sp.groups.reduce((a, g) => a + (g.n || 0), 0) : sp.counts ? sp.counts.flat().reduce((a, b) => a + b, 0) : 30); }
+function code() { return [sByKey[$('gSport').value][2], mByKey[$('gMethod').value][3], $('gN').value, key].join('-'); }
+function readCode(s) { const p = String(s || '').trim().toUpperCase().split('-'); if (p.length !== 4 || !sByAb[p[0]] || !mByAb[p[1]] || !/^\d+$/.test(p[2]) || !p[3]) return false; $('gMethod').value = mByAb[p[1]]; fillSports(); if (![...$('gSport').options].some(o => o.value === sByAb[p[0]])) return false; $('gSport').value = sByAb[p[0]]; $('gN').value = p[2]; key = p[3]; return true; }
+let ds = null;
+function render() {
+  const m = $('gMethod').value, c = cs(), meta = mByKey[m];
+  let n = Math.round(+$('gN').value || paperN()); n = Math.max(nMin(), Math.min(500, n)); $('gN').value = n;
+  $('gNHint').textContent = `研究原始樣本數 ${paperN()}；可改為 ${nMin()}–500。`;
+  $('gCode').value = code();
+  ds = G.generate(m, c.spec, n, $('gCode').value);
+  const cc = c.case;
+  $('scn').innerHTML = `<h2>研究情境</h2><p>${esc(c.description)}</p>
+    <div class="case"><span class="tag">研究出處</span><h3>${esc(cc.title)}</h3><p>${esc(cc.explanation)}</p>
+    <div class="find"><b>論文報告的數據：</b>${esc(cc.findings)}</div>
+    <div class="cite">${esc(cc.citation)}${cc.url ? ` <a href="${esc(cc.url)}" target="_blank" rel="noopener">${esc(cc.doi ? 'doi:' + cc.doi : '原文連結')}</a>` : ''}</div></div>
+    <p class="sim-note">這份資料是依上述研究報告的數據「模擬」產生，樣本統計量會與論文報告值一致或非常接近，但每一筆個案都不是真實受試者。若論文使用的分析方法不同（例如調整共變數、重複量數設計），你用 SPSS 算出的檢定統計量可能和論文報告的不同，這是正常的。${c.assumed && c.assumed.length ? '論文沒有報告、由老師設定的參數：' + esc(c.assumed.join('；')) : ''}</p>`;
+  $('dict').innerHTML = '<tr><th>變數名稱</th><th>標籤</th><th>測量層級</th><th>數值標籤</th></tr>' + ds.vars.map(v => `<tr><td><code>${esc(v.name)}</code></td><td>${esc(v.label)}</td><td>${v.measure === 'scale' ? '尺度' : '名義'}</td><td>${v.labels ? esc(v.labels.map(l => l[0] + ' = ' + l[1]).join('、')) : ''}</td></tr>`).join('');
+  $('prev').innerHTML = '<tr>' + ds.vars.map(v => `<th>${esc(v.name)}</th>`).join('') + '</tr>' + ds.rows.slice(0, 15).map(r => '<tr>' + r.map((x, j) => `<td class="n">${esc(ds.vars[j].labels ? (ds.vars[j].labels.find(l => l[0] === x) || [, x])[1] : x)}</td>`).join('') + '</tr>').join('');
+  $('prevN').textContent = `（前 15 筆，共 ${ds.rows.length} 筆）`;
+  $('tip').innerHTML = `<h2>在 SPSS 裡怎麼做</h2><p>下載後在 SPSS 選「檔案 → 開啟 → 資料」開啟 .sav。${meta[4]}</p><p class="muted">本方法的完整操作步驟見 <a href="../ch${meta[2]}/#spss">第 ${meta[2]} 章 SPSS 操作</a>。</p>`;
+  try { const q = new URLSearchParams({ m, s: $('gSport').value }); history.replaceState(null, '', '?' + q + '#' + code()); } catch (_) {}
+}
+function dl(bytes, name, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+const fname = ext => `練習資料_${$('gCode').value}.${ext}`;
+$('gSav').onclick = () => dl(G.toSAV(ds, `${sByKey[$('gSport').value][1]} ${mByKey[$('gMethod').value][1]} ${$('gCode').value}`), fname('sav'), 'application/octet-stream');
+$('gCsv').onclick = () => dl(G.toCSV(ds), fname('csv'), 'text/csv;charset=utf-8');
+$('gMethod').onchange = () => { fillSports(); $('gN').value = paperN(); render(); };
+$('gSport').onchange = () => { $('gN').value = paperN(); render(); };
+$('gN').onchange = render;
+$('gNew').onclick = () => { key = randKey(5); render(); };
+$('gCode').onchange = () => { if (readCode($('gCode').value)) render(); else { alert('資料代碼格式不對，應類似 BKB-TT-40-K7Q2M'); render(); } };
+// 初始：網址的 #代碼 > ?m=&s= > 預設
+const qs = new URLSearchParams(location.search);
+const fromUrl = readCode(decodeURIComponent(location.hash.slice(1)));
+if (!fromUrl) {
+  if (qs.get('m') && C[qs.get('m')]) $('gMethod').value = qs.get('m');
+  fillSports(); if (qs.get('s') && [...$('gSport').options].some(o => o.value === qs.get('s'))) $('gSport').value = qs.get('s');
+  $('gN').value = paperN();
+}
+render();
+// 登入後：代碼跟著帳號固定（同一方法、運動、樣本數，同一人永遠拿到同一份）
+try { if (window.firebase && firebase.auth) firebase.auth().onAuthStateChanged(u => { if (u && !fromUrl) { uid = u.uid; key = randKey(5, uid + '|' + $('gMethod').value + '|' + $('gSport').value); render(); } else if (u) uid = u.uid; }); } catch (_) {}
+const relock = () => { if (uid) key = randKey(5, uid + '|' + $('gMethod').value + '|' + $('gSport').value); };
+$('gMethod').addEventListener('change', () => { relock(); render(); }); $('gSport').addEventListener('change', () => { relock(); render(); });
+})();
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>/* ===== AdvStat：Google 登入與進度同步（Firebase） ===== */
+(function(){
+'use strict';
+var CFG={apiKey:'AIzaSyBoRC-HE1njeOKFg2Nq3FMv4m2ua2MikKg',authDomain:'advstat-ntsu.firebaseapp.com',projectId:'advstat-ntsu',storageBucket:'advstat-ntsu.firebasestorage.app',messagingSenderId:'736539818685',appId:'1:736539818685:web:1e5faa3dcbbde0279f55d4'};
+var TEACHER='robbinlin@ntsu.edu.tw';
+var CH_KEYS=[1,2,3,4,5,6,7,8].map(function(i){return 'ass-ch'+i+'-v2';});
+var OWNER='advstat-owner';
+if(!window.firebase||!firebase.initializeApp){console.warn('Firebase SDK 未載入');return;}
+var app=firebase.apps.length?firebase.app():firebase.initializeApp(CFG);
+var auth=firebase.auth(),db=firebase.firestore();
+var ADV=window.__ADV||null; // chapter bridge (only on chapter pages)
+var chId=ADV?(ADV.key.match(/ch(\d)/)||[])[1]:null;
+
+/* ---------- account widget ---------- */
+var host=document.querySelector('.intro-top')||document.querySelector('.wrap.top');
+var box=document.createElement('div');box.className='acct';box.innerHTML='<span class="acct-wait">…</span>';
+if(host)host.appendChild(box);
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var syncState='';
+function renderBox(u){
+  if(!u){box.innerHTML='<button type="button" class="acct-in" id="acctIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9c-.3 1.4-1 2.5-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.4-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1-3.7 1-2.9 0-5.3-1.9-6.2-4.5H2.2v2.8C4 20.5 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.8 14.1c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V7.1H2.2C1.4 8.6 1 10.3 1 12s.4 3.4 1.2 4.9l3.6-2.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.1-3.1C17.4 2.2 15 1 12 1 7.7 1 4 3.5 2.2 7.1l3.6 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg>登入，進度跟著帳號</button>';
+    return;}
+  var nm=u.displayName||u.email;
+  box.innerHTML=(u.email===TEACHER&&!/\/teacher\//.test(location.pathname)?'<a class="acct-teacher" href="'+(chId?'../':'')+'teacher/">教師頁面</a>':'')+
+    '<span class="acct-user" title="'+esc(u.email)+'">'+(u.photoURL?'<img src="'+esc(u.photoURL)+'" alt="" referrerpolicy="no-referrer">':'')+'<span class="acct-name">'+esc(nm)+'</span></span>'+
+    (chId?'<span class="acct-sync" id="acctSync">'+esc(syncState)+'</span>':'')+
+    '<button type="button" class="acct-out" id="acctOut">登出</button>';
+}
+function setSync(t){syncState=t;var e=document.getElementById('acctSync');if(e)e.textContent=t;}
+box.addEventListener('click',function(e){
+  if(e.target.closest('#acctIn')){var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+    auth.signInWithPopup(p).catch(function(err){
+      if(err&&(err.code==='auth/popup-blocked'||err.code==='auth/operation-not-supported-in-this-environment'))return auth.signInWithRedirect(p);
+      if(err&&err.code!=='auth/popup-closed-by-user'&&err.code!=='auth/cancelled-popup-request')alert('登入失敗：'+(err.message||err.code));});}
+  if(e.target.closest('#acctOut')){var uid=auth.currentUser&&auth.currentUser.uid;flush().then(function(){
+      // 共用電腦：登出時清掉這個帳號存在本機的進度（雲端仍保留）
+      try{if(uid&&localStorage.getItem(OWNER)===uid){CH_KEYS.forEach(function(k){localStorage.removeItem(k);});localStorage.removeItem(OWNER);}}catch(_){}
+      return auth.signOut();}).then(function(){location.reload();});}
+});
+
+/* ---------- merge local + cloud ---------- */
+function isObj(x){return x&&typeof x==='object'&&!Array.isArray(x);}
+function filled(v){return !(v===undefined||v===null||v===''||(Array.isArray(v)&&!v.length));}
+function merge(cloud,local){
+  var o=JSON.parse(JSON.stringify(local||{}));cloud=cloud||{};
+  Object.keys(cloud).forEach(function(k){if(!(k in o))o[k]=cloud[k];});
+  ['videos','spss','hwChecked'].forEach(function(k){if(isObj(cloud[k])||isObj(o[k])){var r={},a=cloud[k]||{},b=o[k]||{};Object.keys(a).concat(Object.keys(b)).forEach(function(x){r[x]=!!(a[x]||b[x]);});o[k]=r;}});
+  o.slidesDone=!!(cloud.slidesDone||o.slidesDone);o.slideMax=Math.max(+cloud.slideMax||1,+o.slideMax||1);
+  if(isObj(cloud.quiz)||isObj(o.quiz)){var q={},qa=cloud.quiz||{},qb=o.quiz||{};Object.keys(qa).concat(Object.keys(qb)).forEach(function(x){var A=qa[x],B=qb[x];q[x]=(B&&B.ok)?B:(A&&A.ok)?A:(B||A);});o.quiz=q;}
+  if(isObj(cloud.hw)||isObj(o.hw)){var h={},ha=cloud.hw||{},hb=o.hw||{};Object.keys(ha).concat(Object.keys(hb)).forEach(function(x){h[x]=filled(hb[x])?hb[x]:ha[x];});o.hw=h;}
+  if(!filled(o.think)&&filled(cloud.think))o.think=cloud.think;
+  return o;
+}
+function canon(x){var s=function(v){if(Array.isArray(v))return v.map(s);if(isObj(v)){var r={};Object.keys(v).sort().forEach(function(k){r[k]=s(v[k]);});return r;}return v;};return JSON.stringify(s(x));}
+
+/* ---------- summary for the teacher page ---------- */
+function summary(){
+  var t=function(id){var e=document.getElementById(id);return e?e.textContent.trim():'';};
+  var pct=parseInt(t('meterPct'),10)||0;
+  var steps=[].slice.call(document.querySelectorAll('.stage-tab.done')).map(function(x){return x.dataset.tab;});
+  var hw=(t('hwStatus').match(/(\d+)\s*\/\s*(\d+)/)||[]);
+  return {pct:pct,steps:steps,quizCorrect:parseInt(t('quizScore'),10)||0,hwAnswered:+hw[1]||0,hwTotal:+hw[2]||0};
+}
+
+/* ---------- chapter sync ---------- */
+var timer=null,pending=false,ready=false;
+function ref(u){return db.collection('users').doc(u.uid).collection('progress').doc('ch'+chId);}
+function push(){
+  var u=auth.currentUser;if(!u||!ADV||!ready)return Promise.resolve();
+  pending=false;setSync('同步中…');
+  var s=summary();
+  return ref(u).set({chapter:+chId,state:JSON.stringify(ADV.state),pct:s.pct,steps:s.steps,quizCorrect:s.quizCorrect,hwAnswered:s.hwAnswered,hwTotal:s.hwTotal,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})
+    .then(function(){setSync('✓ 已同步');}).catch(function(e){console.error(e);setSync('⚠ 未同步');});
+}
+function queue(){if(!auth.currentUser||!ready)return;pending=true;setSync('…');clearTimeout(timer);timer=setTimeout(push,1200);}
+function flush(){clearTimeout(timer);return pending?push():Promise.resolve();}
+if(ADV){ADV._cb=queue;
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush();});
+  window.addEventListener('pagehide',function(){flush();});}
+
+function onSignedIn(u){
+  db.collection('users').doc(u.uid).set({email:u.email||'',name:u.displayName||'',photo:u.photoURL||'',lastSeen:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(function(e){console.error(e);});
+  var owner=null;try{owner=localStorage.getItem(OWNER);}catch(_){}
+  if(!ADV){try{localStorage.setItem(OWNER,u.uid);}catch(_){}homeProgress(u);return;}
+  setSync('讀取中…');
+  ref(u).get().then(function(snap){
+    var cloud=null;if(snap.exists){try{cloud=JSON.parse(snap.data().state||'{}');}catch(_){cloud={};}}
+    var local=ADV.state;
+    // 本機進度若屬於另一個帳號，就不合併，直接以雲端為準
+    var foreign=owner&&owner!==u.uid;
+    var merged=foreign?(cloud||{}):merge(cloud,local);
+    try{localStorage.setItem(OWNER,u.uid);}catch(_){}
+    if(foreign){try{CH_KEYS.forEach(function(k){if(k!==ADV.key)localStorage.removeItem(k);});}catch(_){}}
+    if(canon(merged)!==canon(local)){
+      var flag='advstat-merged-'+chId;
+      if(!sessionStorage.getItem(flag)){sessionStorage.setItem(flag,'1');
+        try{localStorage.setItem(ADV.key,JSON.stringify(merged));}catch(_){}
+        // 先把合併結果寫回雲端，再重新載入頁面套用
+        ready=true;return ref(u).set({chapter:+chId,state:JSON.stringify(merged),updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).then(function(){location.reload();});}
+    }
+    sessionStorage.removeItem('advstat-merged-'+chId);
+    ready=true;setSync('✓ 已同步');
+    push();
+  }).catch(function(e){console.error(e);ready=true;setSync('⚠ 無法讀取雲端進度');});
+}
+
+/* ---------- home: show per-chapter progress ---------- */
+function homeProgress(u){
+  var rows=[].slice.call(document.querySelectorAll('.chrow'));if(!rows.length)return;
+  db.collection('users').doc(u.uid).collection('progress').get().then(function(qs){
+    var m={};qs.forEach(function(d){m[d.id]=d.data();});
+    rows.forEach(function(r,i){var d=m['ch'+(i+1)];var tag=r.querySelector('.my-prog');if(!tag){tag=document.createElement('p');tag.className='my-prog';(r.querySelector('.cmain')||r).appendChild(tag);}
+      var p=d&&typeof d.pct==='number'?d.pct:0;tag.innerHTML='<span>你的進度</span><span class="mp-bar"><span style="width:'+p+'%"></span></span><b>'+p+'%</b>';tag.title='你的第 '+(i+1)+' 章進度';});
+  }).catch(function(e){console.error(e);});
+}
+
+auth.getRedirectResult().catch(function(e){console.error(e);});
+auth.onAuthStateChanged(function(u){renderBox(u);if(u)onSignedIn(u);else{ready=false;[].forEach.call(document.querySelectorAll('.my-prog'),function(x){x.remove();});}});
+})();
+</script>
+</body></html>
