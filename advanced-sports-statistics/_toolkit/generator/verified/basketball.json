@@ -1,0 +1,448 @@
+[
+ {
+  "sport": "basketball",
+  "method": "descriptive",
+  "status": "replaced",
+  "description": "本研究以 2000–2018 年 NBA 選秀聯合試訓（Draft Combine）中最終被選中的控球後衛為對象，描述其身高、體重、臂展、最大垂直跳、折返敏捷與四分之三場衝刺表現。",
+  "case": {
+   "title": "NBA 選秀聯合試訓中各位置的關鍵身體與體能指標",
+   "explanation": "研究分析 2000–2018 年 NBA 選秀聯合試訓共 3,610 筆球員資料，比較各位置被選中與未被選中球員的測驗結果。被選中的控球後衛（n = 184）身高 186.3 (5.4) cm、臂展 198.0 (7.3) cm、最大垂直跳 91.9 (8.7) cm、折返敏捷 11.1 (0.45) 秒、四分之三場衝刺 3.2 (0.1) 秒。",
+   "findings": "被選中控球後衛 n = 184；身高 186.3 (5.4) cm；體重 85.4 (6.8) kg；臂展 198.0 (7.3) cm；最大垂直跳 91.9 (8.7) cm；折返敏捷 11.1 (0.45) s；四分之三場衝刺 3.2 (0.1) s",
+   "citation": "Cui, Y., Liu, F., Bao, D., Liu, H., Zhang, S., & Gómez, M.-Á. (2019). Key anthropometric and physical determinants for different playing positions during National Basketball Association draft combine test. Frontiers in Psychology, 10, 2359.",
+   "doi": "10.3389/fpsyg.2019.02359",
+   "url": "https://doi.org/10.3389/fpsyg.2019.02359"
+  },
+  "evidence": [
+   "In total, 3610 player observations were included (drafted: 1,160, undrafted: 2,450).",
+   "The average ages (years) for drafted (n = 184) and undrafted (n = 507) PG are 20.4 ± 1.22 vs. 22.1 ± 0.97",
+   "Table 2 (PG drafted vs undrafted): Height (cm) 186.3 (5.4) 183.9 (5.4); Weight (kg) 85.4 (6.8) 81.8 (7.3); Wingspan (cm) 198.0 (7.3) 193.4 (6.8); Max. Jump (cm) 91.9 (8.7) 86.6 (10); Lane Agility (s) 11.1 (0.45) 11.4 (0.57); Sprint (s) 3.2 (0.1) 3.3 (0.16)",
+   "Data of analyzed combine measurement variables are presented as mean and standard deviation (SD)."
+  ],
+  "spec": {
+   "n": 184,
+   "vars": [
+    {
+     "name": "height",
+     "label": "身高 (cm)",
+     "mean": 186.3,
+     "sd": 5.4,
+     "decimals": 1
+    },
+    {
+     "name": "weight",
+     "label": "體重 (kg)",
+     "mean": 85.4,
+     "sd": 6.8,
+     "decimals": 1
+    },
+    {
+     "name": "wingspan",
+     "label": "臂展 (cm)",
+     "mean": 198.0,
+     "sd": 7.3,
+     "decimals": 1
+    },
+    {
+     "name": "max_jump",
+     "label": "最大垂直跳 (cm)",
+     "mean": 91.9,
+     "sd": 8.7,
+     "decimals": 1
+    },
+    {
+     "name": "lane_agi",
+     "label": "折返敏捷測驗 (秒)",
+     "mean": 11.1,
+     "sd": 0.45,
+     "decimals": 2
+    },
+    {
+     "name": "sprint34",
+     "label": "四分之三場衝刺 (秒)",
+     "mean": 3.2,
+     "sd": 0.1,
+     "decimals": 2
+    }
+   ]
+  },
+  "assumed": [
+   "n = 184 為被選中控球後衛的人數；論文未逐項報告各測驗的實際受測人數（並非每位球員都完成所有體能測驗），此處以 184 作為產生資料的樣本數。"
+  ],
+  "notes": "原案例（NBA.com combine 統計頁）為動態資料庫，頁面沒有「垂直跳 95.3±8.2 cm、禁區衝刺 3.15±0.12 秒」等摘要數字，判定 replace。Table 2 以「平均 (SD)」呈現，表格引文為整理自 PMC6820507 全文 Table 2 的 PG 欄。本研究同時用於 ttest 案例。"
+ },
+ {
+  "sport": "basketball",
+  "method": "correlation",
+  "status": "replaced",
+  "description": "本研究探討職業籃球選手的反向跳（CMJ）高度與 30 公尺衝刺時間的相關性。",
+  "case": {
+   "title": "職業籃球選手肌力、無氧能力、敏捷、衝刺與垂直跳表現的關係",
+   "explanation": "研究以 12 名土耳其甲級男子籃球選手為對象，測量等速膝關節肌力、Wingate 無氧測驗、10–30 m 衝刺、反向跳、蹲踞跳與 T 字敏捷測驗。CMJ 為 34.91 ± 3.83 cm，30 m 衝刺 4.34 ± 0.15 秒，兩者呈負相關（r = −0.619，p < 0.05）：跳得越高，衝刺越快。",
+   "findings": "n = 12；CMJ 34.91 ± 3.83 cm；30 m 衝刺 4.34 ± 0.15 s；r = −0.619（p < 0.05）",
+   "citation": "Alemdaroğlu, U. (2012). The relationship between muscle strength, anaerobic performance, agility, sprint ability and vertical jump performance in professional basketball players. Journal of Human Kinetics, 31, 149–158.",
+   "doi": "10.2478/v10078-012-0016-6",
+   "url": "https://doi.org/10.2478/v10078-012-0016-6"
+  },
+  "evidence": [
+   "Twelve male first division basketball players participated in this study.",
+   "Table 3 Field Performance Test Results of Basketball players ... CMJ (cm) 34.91 3.83 ... 30m (s) 4.34 .15",
+   "Table 6 Correlations between field tests ... CMJ (cm) .807** NS −.619* −.594* −.487*",
+   "Also strong correlations were found between the field tests, as it can be seen in Table 6."
+  ],
+  "spec": {
+   "n": 12,
+   "x": {
+    "name": "cmj",
+    "label": "反向跳高度 CMJ (cm)",
+    "mean": 34.91,
+    "sd": 3.83,
+    "decimals": 1
+   },
+   "y": {
+    "name": "sprint30",
+    "label": "30 公尺衝刺時間 (秒)",
+    "mean": 4.34,
+    "sd": 0.15,
+    "decimals": 2
+   },
+   "r": -0.619
+  },
+  "assumed": [],
+  "notes": "原案例（NBA Stats 首頁）沒有「垂直跳與籃板 r=0.58」等數字，查無對應研究，判定 replace。情境由「垂直跳 × 籃板」改為「垂直跳 × 衝刺」。樣本僅 12 人，相關係數的信賴區間很寬，可作為教學討論點。數字取自 PMC3588656 全文 Table 3、Table 6。本研究同時用於 multipleRegression 案例。"
+ },
+ {
+  "sport": "basketball",
+  "method": "simpleRegression",
+  "status": "replaced",
+  "description": "本研究以職業男子籃球選手反向跳離心期平均功率預測其賽季平均上場時間。",
+  "case": {
+   "title": "職業男子籃球選手的垂直跳表現與上場時間及效率之關係",
+   "explanation": "研究以測力板測量 24 名職業男子籃球選手的反向跳力量–時間指標，並在例行賽結束後取得上場時間與效率值。平均上場時間為 16.3 ± 8.9 分鐘；離心期平均功率（581.9 ± 103.9 W）與上場時間呈中度正相關（r = 0.464，p = 0.022）。",
+   "findings": "n = 24；離心期平均功率 581.9 ± 103.9 W；平均上場時間 16.3 ± 8.9 min；r = 0.464（p = 0.022）；跳躍高度與上場時間 r = 0.072（p = 0.737）",
+   "citation": "Cabarkapa, D., Cabarkapa, D. V., Aleksic, J., Scott, A. A., & Fry, A. C. (2024). Relationship between vertical jump performance and playing time and efficiency in professional male basketball players. Frontiers in Sports and Active Living, 6, 1399399.",
+   "doi": "10.3389/fspor.2024.1399399",
+   "url": "https://doi.org/10.3389/fspor.2024.1399399"
+  },
+  "evidence": [
+   "Twenty-four professional male basketball players (age = 22.7 ± 3.9 years; height = 198.1 cm ± 6.6 cm; body mass = 92.8 ± 8.9 kg; playing experience = 9.2 ± 2.1 years) volunteered to participate in the present study.",
+   "The average basketball playing efficiency score and playing time were 7.3 ± 4.8 and 16.3 ± 8.9 min, respectively.",
+   "Eccentric mean power [W] 581.9 ± 103.9",
+   "Similarly, an increase in eccentric mean power was positively correlated with the number of minutes played during the competitive season (r = 0.464).",
+   "Table 2 ... Eccentric mean power [W] 0.522 0.009 0.464 0.022 ... Jump height [cm] 0.130 0.546 0.072 0.737"
+  ],
+  "spec": {
+   "n": 24,
+   "x": {
+    "name": "ecc_power",
+    "label": "離心期平均功率 (W)",
+    "mean": 581.9,
+    "sd": 103.9,
+    "decimals": 1,
+    "min": 300
+   },
+   "y": {
+    "name": "minutes",
+    "label": "平均上場時間 (分鐘)",
+    "mean": 16.3,
+    "sd": 8.9,
+    "decimals": 1,
+    "min": 0,
+    "max": 40
+   },
+   "r": 0.464
+  },
+  "assumed": [
+   "上場時間限制在 0–40 分鐘、離心功率下限 300 W 為產生資料時的合理範圍；論文未報告範圍。由於上場時間 SD 相對平均數大，截斷可能使模擬資料的平均與 SD 略偏離論文值。"
+  ],
+  "notes": "原案例（Basketball-Reference 首頁）沒有「R²=0.62、每分鐘 0.52 分」等數字，判定 replace。情境由「上場時間預測得分」改為「垂直跳離心功率預測上場時間」。注意：論文摘要寫效率相關 r = 0.406–0.552，但 Table 2 中離心平均功率與效率為 0.522，兩者不一致，本案例未使用效率指標。數字取自 PMC11180803 全文。"
+ },
+ {
+  "sport": "basketball",
+  "method": "multipleRegression",
+  "status": "replaced",
+  "description": "本研究以反向跳（CMJ）、蹲踞跳（SJ）與 30 公尺衝刺時間預測職業籃球選手的 T 字敏捷測驗成績。",
+  "case": {
+   "title": "職業籃球選手跳躍與衝刺能力對敏捷表現的預測",
+   "explanation": "研究以 12 名甲級男子籃球選手進行多項場地測驗。T 字敏捷測驗（9.25 ± 0.46 秒）與 CMJ（r = −0.594）、SJ（r = −0.473）呈負相關，與 30 m 衝刺時間呈正相關（r = .505），表示跳得越高、衝刺越快的選手敏捷測驗也越快。",
+   "findings": "n = 12；T 字敏捷 9.25 ± 0.46 s；CMJ 34.91 ± 3.83 cm（r = −0.594）；SJ 32.91 ± 3.82 cm（r = −0.473）；30 m 衝刺 4.34 ± 0.15 s（r = .505）；預測變項間：CMJ–SJ .807、CMJ–30 m −.619、SJ–30 m −.760",
+   "citation": "Alemdaroğlu, U. (2012). The relationship between muscle strength, anaerobic performance, agility, sprint ability and vertical jump performance in professional basketball players. Journal of Human Kinetics, 31, 149–158.",
+   "doi": "10.2478/v10078-012-0016-6",
+   "url": "https://doi.org/10.2478/v10078-012-0016-6"
+  },
+  "evidence": [
+   "Twelve male first division basketball players participated in this study.",
+   "Table 3 Field Performance Test Results of Basketball players ... CMJ (cm) 34.91 3.83 SJ (cm) 32.91 3.82 ... 30m (s) 4.34 .15 T Drill test (s) 9.25 .46",
+   "Table 6 Correlations between field tests ... CMJ (cm) .807** NS −.619* −.594* −.487* / SJ (cm) 807** NS −.760** −.473* −.494* / 30m (s) −.619* −.760** NS 505* NS / T Drill test (s) −.594* −.473* NS .505* NS"
+  ],
+  "spec": {
+   "n": 12,
+   "y": {
+    "name": "t_drill",
+    "label": "T 字敏捷測驗 (秒)",
+    "mean": 9.25,
+    "sd": 0.46,
+    "decimals": 2
+   },
+   "x": [
+    {
+     "name": "cmj",
+     "label": "反向跳 CMJ (cm)",
+     "mean": 34.91,
+     "sd": 3.83,
+     "decimals": 1
+    },
+    {
+     "name": "sj",
+     "label": "蹲踞跳 SJ (cm)",
+     "mean": 32.91,
+     "sd": 3.82,
+     "decimals": 1
+    },
+    {
+     "name": "sprint30",
+     "label": "30 公尺衝刺 (秒)",
+     "mean": 4.34,
+     "sd": 0.15,
+     "decimals": 2
+    }
+   ],
+   "corr": [
+    [
+     1,
+     0.807,
+     -0.619,
+     -0.594
+    ],
+    [
+     0.807,
+     1,
+     -0.76,
+     -0.473
+    ],
+    [
+     -0.619,
+     -0.76,
+     1,
+     0.505
+    ],
+    [
+     -0.594,
+     -0.473,
+     0.505,
+     1
+    ]
+   ]
+  },
+  "assumed": [
+   "相關矩陣所有數值皆取自論文 Table 6；論文未做多元迴歸，故 R² 與 β 不是論文數字。以此矩陣計算的理論 R² 約 0.40（CMJ 標準化 β 約 −0.60），僅供教師核對，不可當作論文結果。矩陣已確認為正定。"
+  ],
+  "notes": "原案例（NBA.com 投籃統計頁）沒有 Second Spectrum「R²=0.54、出手距離 β=−0.42」等數字，判定 replace。情境由「投籃命中率」改為「敏捷測驗表現」。n = 12 且有 3 個預測變項，CMJ 與 SJ 相關 .807，可作為共線性與小樣本過度配適的教學例子。Table 6 原文 SJ–CMJ 寫作「807」、30m–T 寫作「505」（漏小數點），對照矩陣另一半可確認為 .807 與 .505。與 correlation 案例為同一篇研究。"
+ },
+ {
+  "sport": "basketball",
+  "method": "ttest",
+  "status": "replaced",
+  "description": "本研究比較 NBA 選秀聯合試訓中被選中與未被選中的控球後衛在最大垂直跳高度上的差異。",
+  "case": {
+   "title": "NBA 選秀聯合試訓：被選中與未被選中控球後衛的跳躍能力比較",
+   "explanation": "研究以獨立樣本 t 檢定比較 2000–2018 年 NBA 選秀聯合試訓中被選中與未被選中球員。控球後衛中，被選中者（n = 184）最大垂直跳 91.9 (8.7) cm，高於未被選中者（n = 507）的 86.6 (10) cm，效果量 0.57（p < 0.01）。",
+   "findings": "被選中 n = 184，91.9 (8.7) cm；未被選中 n = 507，86.6 (10) cm；效果量 0.57，p < 0.01",
+   "citation": "Cui, Y., Liu, F., Bao, D., Liu, H., Zhang, S., & Gómez, M.-Á. (2019). Key anthropometric and physical determinants for different playing positions during National Basketball Association draft combine test. Frontiers in Psychology, 10, 2359.",
+   "doi": "10.3389/fpsyg.2019.02359",
+   "url": "https://doi.org/10.3389/fpsyg.2019.02359"
+  },
+  "evidence": [
+   "The average ages (years) for drafted (n = 184) and undrafted (n = 507) PG are 20.4 ± 1.22 vs. 22.1 ± 0.97",
+   "Table 2 ... Max. Jump (cm) 91.9 (8.7) 86.6 (10) 0.57** ...",
+   "After testing data normality distribution (Shapiro–Wilks test) and equal variances of compared variables, the independent t-test was applied to investigate difference between drafted and undrafted players in these variables, regarding five playing positions (PG, SG, SF, PF, and C).",
+   "Compared to undrafted players, the drafted from five positions were taller, had longer wingspan, had better performance in no step standing vertical jump test, no step vertical reach test and maximum vertical jump test, and ran faster in lane agility test and three-quarter court sprint test (p < 0.01, Cohen’s d = 0.26–0.74 and r = 0.15–0.39, small to moderate effect size)."
+  ],
+  "spec": {
+   "group": {
+    "name": "group",
+    "label": "選秀結果",
+    "levels": [
+     {
+      "code": 1,
+      "label": "被選中"
+     },
+     {
+      "code": 2,
+      "label": "未被選中"
+     }
+    ]
+   },
+   "y": {
+    "name": "max_jump",
+    "label": "最大垂直跳 (cm)",
+    "decimals": 1
+   },
+   "groups": [
+    {
+     "mean": 91.9,
+     "sd": 8.7,
+     "n": 184
+    },
+    {
+     "mean": 86.6,
+     "sd": 10.0,
+     "n": 507
+    }
+   ]
+  },
+  "assumed": [
+   "各組 n 採論文報告的控球後衛人數（184 / 507）；論文未報告實際完成最大垂直跳測驗的人數。"
+  ],
+  "notes": "原案例（The Ringer NBA 首頁）沒有「心像訓練組 82.4±6.8% vs 傳統組 76.2±7.5%」等數字，查無來源，判定 replace。曾評估正念訓練罰球研究（Wang 2025, PMC12486602），但其介入後各組平均只以圖呈現、無數值，故未採用。與 descriptive 案例為同一篇研究。"
+ },
+ {
+  "sport": "basketball",
+  "method": "anova",
+  "status": "replaced",
+  "description": "本研究比較韓國菁英高中男子籃球選手後衛、前鋒與中鋒三種位置的四分之三場衝刺時間差異。",
+  "case": {
+   "title": "韓國菁英高中男子籃球選手體格、體能與下肢穩定度的位置差異",
+   "explanation": "研究測量 204 名韓國菁英高中男子籃球選手，依位置分為後衛 97 人、前鋒 69 人、中鋒 38 人，並以單因子變異數分析比較。四分之三場衝刺時間：後衛 3.56 ± 0.18 秒、前鋒 3.63 ± 0.17 秒、中鋒 3.68 ± 0.21 秒，F = 6.572，p = 0.002，後衛顯著快於中鋒。",
+   "findings": "後衛 n = 97，3.56 ± 0.18 s；前鋒 n = 69，3.63 ± 0.17 s；中鋒 n = 38，3.68 ± 0.21 s；F = 6.572，p = 0.002",
+   "citation": "Bae, J. Y. (2022). Positional differences in physique, physical strength, and lower extremity stability in Korean male elite high school basketball athletes. International Journal of Environmental Research and Public Health, 19(6), 3416.",
+   "doi": "10.3390/ijerph19063416",
+   "url": "https://doi.org/10.3390/ijerph19063416"
+  },
+  "evidence": [
+   "Overall, 204 male elite basketball players participated and were classified as guard (n = 97), forward (n = 69), and center (n = 38) according to their main playing position.",
+   "3/4 court sprint (s) 3.56 ±0.18 3.63 ±0.17 3.68 ±0.21 ** 3.61 ±0.19 0.444 2 0.222 6.572 0.002",
+   "The lane agility time was significantly slower in the center group than in the guard (p < 0.001) and forward groups (p < 0.05), and the 3/4 court sprint time was faster in the guard group than in the center group (p < 0.01).",
+   "Data presented as mean ± SD. G: guard, F: forward, C: center"
+  ],
+  "spec": {
+   "group": {
+    "name": "position",
+    "label": "位置",
+    "levels": [
+     {
+      "code": 1,
+      "label": "後衛"
+     },
+     {
+      "code": 2,
+      "label": "前鋒"
+     },
+     {
+      "code": 3,
+      "label": "中鋒"
+     }
+    ]
+   },
+   "y": {
+    "name": "sprint34",
+    "label": "四分之三場衝刺時間 (秒)",
+    "decimals": 2
+   },
+   "groups": [
+    {
+     "mean": 3.56,
+     "sd": 0.18,
+     "n": 97
+    },
+    {
+     "mean": 3.63,
+     "sd": 0.17,
+     "n": 69
+    },
+    {
+     "mean": 3.68,
+     "sd": 0.21,
+     "n": 38
+    }
+   ]
+  },
+  "assumed": [],
+  "notes": "原案例（NBA.com combine-anthro 頁）沒有「後衛 3.08、前鋒 3.18、中鋒 3.32 秒、F=18.2」等數字，判定 replace。對象為韓國高中菁英選手而非 NBA 新秀。論文統計方法段寫「mean ± standard error」，但各表註明「mean ± SD」；依表中數值與 SS/F 值判斷應為 SD。同表亦有折返敏捷（後衛 11.77±0.62、前鋒 11.96±1.46、中鋒 12.56±0.73，F=8.511）可替代使用。數字取自 PMC8953492 全文 Table 3。"
+ },
+ {
+  "sport": "basketball",
+  "method": "chisquare",
+  "status": "replaced",
+  "description": "本研究分析 NBA 球員場上位置與追蹤期間是否發生踝關節傷害的關聯。",
+  "case": {
+   "title": "NBA 踝關節傷害的特徵與危險因子",
+   "explanation": "研究分析 2015-16 至 2020-21 球季（排除 2019-20 縮短球季）NBA 踝關節傷害資料。1,011 名出賽球員中有 332 人（33%）發生踝關節傷害；五個位置的受傷人數比例相近，位置與是否受傷無顯著關聯（P = .66）。",
+   "findings": "受傷 n = 332：控衛 66、得分後衛 86、小前鋒 53、大前鋒 70、中鋒 57；未受傷 n = 679：控衛 141、得分後衛 155、小前鋒 129、大前鋒 133、中鋒 121；P = .66",
+   "citation": "Tummala, S. V., Morikawa, L., Brinkman, J. C., Crijns, T. J., Vij, N., Gill, V., Kile, T. A., Patel, K., & Chhabra, A. (2023). Characterization of ankle injuries and associated risk factors in the National Basketball Association: Minutes per game and usage rate associated with time loss. Orthopaedic Journal of Sports Medicine, 11(7), 23259671231184459.",
+   "doi": "10.1177/23259671231184459",
+   "url": "https://doi.org/10.1177/23259671231184459"
+  },
+  "evidence": [
+   "Of the 1011 NBA players who appeared in games over the 5-year period, 332 (33%) sustained an ankle injury.",
+   "Table A1 Bivariate Analysis of Factors Associated With Having an Ankle Injury During the Follow-up Period Among NBA Players ... Players With Ankle Injury (n = 332; 33%) Players Without Ankle Injury (n = 679; 67%) P",
+   "Position .66 / Point guard 66 (20) 141 (21) / Shooting guard 86 (26) 155 (23) / Small forward 53 (16) 129 (19) / Power forward 70 (21) 133 (20) / Center 57 (17) 121 (18)",
+   "No relationship was found with players’ demographic characteristics (Appendix Table A1)."
+  ],
+  "spec": {
+   "row": {
+    "name": "position",
+    "label": "位置",
+    "levels": [
+     {
+      "code": 1,
+      "label": "控球後衛"
+     },
+     {
+      "code": 2,
+      "label": "得分後衛"
+     },
+     {
+      "code": 3,
+      "label": "小前鋒"
+     },
+     {
+      "code": 4,
+      "label": "大前鋒"
+     },
+     {
+      "code": 5,
+      "label": "中鋒"
+     }
+    ]
+   },
+   "col": {
+    "name": "ankle_inj",
+    "label": "是否發生踝關節傷害",
+    "levels": [
+     {
+      "code": 1,
+      "label": "受傷"
+     },
+     {
+      "code": 2,
+      "label": "未受傷"
+     }
+    ]
+   },
+   "counts": [
+    [
+     66,
+     141
+    ],
+    [
+     86,
+     155
+    ],
+    [
+     53,
+     129
+    ],
+    [
+     70,
+     133
+    ],
+    [
+     57,
+     121
+    ]
+   ]
+  },
+  "assumed": [],
+  "notes": "原案例（CBS Sports 傷兵名單頁）為即時名單，沒有「後衛腳踝 38%、中鋒膝傷 32%、χ²=24.8」等數字，判定 replace。原情境為「位置 × 傷害類型」，替換為「位置 × 是否踝傷」；本研究結果不顯著（P = .66），可用來教學生解讀不顯著的卡方檢定。次數總和已核對：受傷 332、未受傷 679。數字取自 PMC10387785 全文附錄 Table A1。"
+ }
+]

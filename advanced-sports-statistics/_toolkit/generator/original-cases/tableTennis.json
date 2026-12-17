@@ -1,0 +1,51 @@
+{
+ "descriptive": {
+  "description": "本研究調查菁英桌球選手的專項體能與技術指標。",
+  "caseTitle": "ITTF國際桌總菁英選手體能標準",
+  "caseExplanation": "ITTF公布的菁英選手體能標準：反應時間<200ms、正手攻球速度110+ km/h、敏捷測驗<4.2秒。馬龍、樊振東等頂尖選手反應時間約165ms，遠優於標準。",
+  "caseUrl": "https://www.ittf.com/",
+  "findings": "反應時間182±22ms，攻球速度118±14 km/h，敏捷4.12±0.28秒"
+ },
+ "correlation": {
+  "description": "本研究探討桌球選手反應時間與接發球成功率的相關性。",
+  "caseTitle": "中國桌球隊反應訓練效果分析",
+  "caseExplanation": "中國桌球隊訓練數據顯示，視覺反應時間與接發球成功率呈顯著負相關(r=-0.64)。反應時間每快10ms，接發成功率約提升2%。頂尖選手普遍具備超快反應能力。",
+  "caseUrl": "http://www.ctta.cn/",
+  "findings": "反應時間與接發成功率r=-0.64，178ms對應成功率76.4%"
+ },
+ "simpleRegression": {
+  "description": "本研究以訓練年資預測桌球選手的技術等級。",
+  "caseTitle": "德國桌球協會技術等級系統",
+  "caseExplanation": "德國桌球協會分析選手發展數據，發現訓練年資可解釋技術等級42%的變異。每增加1年專業訓練，等級約提升0.4級。10年以上訓練者多達國家級水準。",
+  "caseUrl": "https://www.tischtennis.de/",
+  "findings": "簡單迴歸R²=0.42，訓練1年≈提升0.4級"
+ },
+ "multipleRegression": {
+  "description": "本研究建立桌球選手比賽表現的多元預測模型。",
+  "caseTitle": "ITTF世界排名積分預測模型",
+  "caseExplanation": "ITTF分析世界巡迴賽數據，發現發球得分率、接發成功率和失誤率共同解釋勝率62%的變異。失誤率是最重要因子(β=-0.46)。減少失誤是提升成績的關鍵。",
+  "caseUrl": "https://www.ittf.com/rankings/",
+  "findings": "多元迴歸R²=0.62，失誤率β=-0.46，發球得分率β=0.38"
+ },
+ "ttest": {
+  "description": "本研究比較視覺訓練對桌球選手反應能力的影響。",
+  "caseTitle": "瑞典桌球隊視覺訓練計畫",
+  "caseExplanation": "瑞典桌球隊實施8週視覺訓練計畫。實驗組反應時間(162ms)顯著優於對照組(186ms)，進步12.9%。視覺訓練有效提升選手的預判和反應能力。",
+  "caseUrl": "https://www.svenskbordtennis.se/",
+  "findings": "實驗組162±18ms，對照組186±22ms，差異12.9%，p<0.01"
+ },
+ "anova": {
+  "description": "本研究分析桌球不同握拍方式選手在技術特徵上的差異。",
+  "caseTitle": "ITTF握拍方式技術分析",
+  "caseExplanation": "ITTF技術分析顯示，不同握拍方式的反手速度有顯著差異。橫拍(98 km/h)顯著快於直拍(82 km/h)和日式筆握(78 km/h)。這解釋現代桌球橫拍的普及。",
+  "caseUrl": "https://www.ittf.com/",
+  "findings": "橫拍反手98±12 km/h，直拍82±10 km/h，筆握78±12 km/h，F=18.4"
+ },
+ "chisquare": {
+  "description": "本研究分析桌球得分類型與局勢的關聯性。",
+  "caseTitle": "奧運桌球決勝局得分類型分析",
+  "caseExplanation": "東京奧運桌球數據顯示，得分類型與局勢有顯著關聯。決勝局發球得分比例(32%)高於一般局(26%)。選手在關鍵時刻更注重發球搶攻。",
+  "caseUrl": "https://olympics.com/en/sports/table-tennis/",
+  "findings": "得分類型與局勢χ²=18.8, p<0.01，決勝局發球得分32%"
+ }
+}

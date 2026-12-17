@@ -1,0 +1,51 @@
+{
+ "descriptive": {
+  "description": "本研究分析職業拳擊手的生理特徵與出拳能力數據。",
+  "caseTitle": "ESPN拳擊體測數據庫",
+  "caseExplanation": "ESPN拳擊體測數據庫記錄頂尖拳擊手資料。平均無氧功率12.8 W/kg、握力58 kg、出拳力量3200 N。重量級拳王Tyson Fury出拳力量達4500N，遠超平均值。",
+  "caseUrl": "https://www.espn.com/boxing/",
+  "findings": "無氧功率12.8±1.6 W/kg，握力58±8 kg，出拳力量3200±420 N"
+ },
+ "correlation": {
+  "description": "本研究探討拳擊手握力與出拳力量的相關性。",
+  "caseTitle": "拳擊科學：握力與KO率關係",
+  "caseExplanation": "拳擊科學研究顯示，握力與直拳力量呈強正相關(r=0.74)。握力每增加5kg，出拳力量約增加180N。這解釋為何拳擊訓練強調前臂和握力訓練。",
+  "caseUrl": "https://boxingscience.co.uk/",
+  "findings": "握力與出拳力量r=0.74，平均握力58±8kg對應3200±420N"
+ },
+ "simpleRegression": {
+  "description": "本研究以體重預測拳擊手的出拳力量。",
+  "caseTitle": "CompuBox拳擊力量分析",
+  "caseExplanation": "CompuBox數據顯示體重與出拳力量呈線性關係。簡單迴歸R²=0.58，體重每增加1kg，出拳力量約增加32N。這是拳擊分級別比賽的科學依據。",
+  "caseUrl": "https://compubox.com/",
+  "findings": "簡單迴歸R²=0.58，斜率32N/kg，70kg拳手約2800N"
+ },
+ "multipleRegression": {
+  "description": "本研究建立拳擊選手出拳力量的多元預測模型。",
+  "caseTitle": "英國拳擊科學出拳力量模型",
+  "caseExplanation": "英國拳擊科學團隊建立出拳力量預測模型。體重、握力和出拳技巧評分共同解釋力量72%的變異。體重是最重要因子(β=0.48)，但技巧也貢獻24%解釋力。",
+  "caseUrl": "https://boxingscience.co.uk/punch-power/",
+  "findings": "多元迴歸R²=0.72，體重β=0.48，握力β=0.32，技巧β=0.24"
+ },
+ "ttest": {
+  "description": "本研究比較高強度間歇訓練與傳統有氧訓練對拳擊選手無氧耐力的影響。",
+  "caseTitle": "美國拳擊隊HIIT訓練效果研究",
+  "caseExplanation": "美國拳擊隊實施8週HIIT訓練計畫。HIIT組3分鐘擊打次數(238次)顯著高於傳統訓練組(212次)，進步12.3%。HIIT更符合拳擊比賽的間歇性能量需求。",
+  "caseUrl": "https://www.teamusa.org/usa-boxing",
+  "findings": "HIIT組238±26次，對照組212±28次，差異12.3%，p<0.01"
+ },
+ "anova": {
+  "description": "本研究分析不同量級拳擊選手在出拳速度與力量上的差異。",
+  "caseTitle": "世界拳擊錦標賽量級別力量分析",
+  "caseExplanation": "世界拳擊錦標賽體測數據顯示，量級間出拳力量差異極為顯著。重量級(4246N)>中量級(3486N)>輕量級(2724N)。但輕量級出拳速度(14.2m/s)最快。",
+  "caseUrl": "https://www.iba.sport/competition/",
+  "findings": "重量級4246±418N，中量級3486±362N，輕量級2724±318N，F=38.6"
+ },
+ "chisquare": {
+  "description": "本研究分析拳擊比賽結果與判定類型的關聯性。",
+  "caseTitle": "BoxRec勝負類型統計",
+  "caseExplanation": "BoxRec統計顯示，種子選手與勝利類型有顯著關聯。種子選手TKO/KO勝率(28%)高於非種子(18%)。頂尖選手更常以終結方式獲勝。",
+  "caseUrl": "https://boxrec.com/",
+  "findings": "種子與勝利類型χ²=18.4, p<0.001，種子TKO率28%"
+ }
+}

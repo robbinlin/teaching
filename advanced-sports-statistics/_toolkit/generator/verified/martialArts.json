@@ -1,0 +1,519 @@
+[
+ {
+  "sport": "martialArts",
+  "method": "descriptive",
+  "status": "replaced",
+  "description": "本研究描述挪威國家隊跆拳道（ITF）選手的身體組成與體能特徵，包含體重、體脂、最大攝氧量、反向跳與腿推蹬爆發力等指標。",
+  "case": {
+   "title": "挪威跆拳道（ITF）國家隊生理特徵剖析",
+   "explanation": "Iversen 等人（2025）測量 33 名挪威 ITF 跆拳道國家隊選手（19 女、14 男）的身體組成、反向跳、最大攝氧量、腿推蹬與上肢耐力。全體平均最大攝氧量 54.9±7.2 ml/kg/min、反向跳 35.7±6.8 cm，並依性別、資歷與是否得牌比較。",
+   "findings": "N=33；體重 66.4±12.2 kg；體脂 14.7±6.5%；VO2max 54.9±7.2 ml/kg/min；反向跳 35.7±6.8 cm；標準化腿推蹬峰值功率 17.1±3.3 W/kg；引體向上 12.2±7.3 次",
+   "citation": "Iversen, V. V., Hafstad, A. B., Falco, C., & Kristoffersen, M. (2025). Physiological profile of the Norwegian taekwondo (ITF) national team. Frontiers in Physiology, 16, 1661237. https://doi.org/10.3389/fphys.2025.1661237",
+   "doi": "10.3389/fphys.2025.1661237",
+   "url": "https://doi.org/10.3389/fphys.2025.1661237"
+  },
+  "evidence": [
+   "Thirty-three taekwondo athletes (M_age_ = 20.8 ± 4), members of the Norwegian National Team, participated in the study.",
+   "TABLE 1 Descriptive statistics (mean and standard deviation) of the taekwondo athletes, according to their competition level (medallists = 18; non-medallists = 15), experience (junior = 10; senior = 23), and gender (male = 14; female = 19).",
+   "[表1欄位] Variables Gender Medalists Non-medalists Junior Senior Total",
+   "[表1 Weight (kg) 列] Total 68.1 ± 13.3 64.4 ± 10.7 64.9 ± 11.7 66.9 ± 12.5 66.4 ± 12.2",
+   "[表1 Fat (%) 列] Total 15.3 ± 6.8 14.1 ± 6.3 12.7 ± 7.8 15.6 ± 5.9 14.7 ± 6.5",
+   "[表1 VO2max (mL/kg/min) 列] Total 55.4 ± 7.1 54.1 ± 7.7 58.3 ± 8.7 53.2 ± 5.9 54.9 ± 7.2",
+   "[表1 CMJ (cm) 列] Total 36.5 ± 7.1 34.8 ± 6.6 33.6 ± 7.1 36.7 ± 6.6 35.7 ± 6.8",
+   "[表1 Peak Power_Norm (W/kg) 列] Total 17.46 ± 3.1 16.8 ± 3.8 16.1 ± 3.6 17.6 ± 3.2 17.1 ± 3.3",
+   "[表1 Pull ups (rep) 列] Total 13.3 ± 7.9 10.7 ± 6.6 12.0 ± 8.1 12.3 ± 7.2 12.2 ± 7.3"
+  ],
+  "spec": {
+   "n": 33,
+   "vars": [
+    {
+     "name": "weight",
+     "label": "體重 (kg)",
+     "mean": 66.4,
+     "sd": 12.2,
+     "decimals": 1,
+     "min": 40
+    },
+    {
+     "name": "bodyfat",
+     "label": "體脂率 (%)",
+     "mean": 14.7,
+     "sd": 6.5,
+     "decimals": 1,
+     "min": 3
+    },
+    {
+     "name": "vo2max",
+     "label": "最大攝氧量 (ml/kg/min)",
+     "mean": 54.9,
+     "sd": 7.2,
+     "decimals": 1,
+     "min": 30
+    },
+    {
+     "name": "cmj",
+     "label": "反向跳高度 (cm)",
+     "mean": 35.7,
+     "sd": 6.8,
+     "decimals": 1,
+     "min": 15
+    },
+    {
+     "name": "legpower",
+     "label": "腿推蹬峰值功率 (W/kg)",
+     "mean": 17.1,
+     "sd": 3.3,
+     "decimals": 1,
+     "min": 5
+    },
+    {
+     "name": "pullups",
+     "label": "引體向上 (次)",
+     "mean": 12.2,
+     "sd": 7.3,
+     "decimals": 0,
+     "min": 0
+    }
+   ]
+  },
+  "assumed": [
+   "min 下限為避免模擬出不合理負值而設定，非論文報告值。",
+   "全體（Total）欄位為男女合併資料；模擬時各變項視為常態且彼此獨立（論文未提供變項間相關）。"
+  ],
+  "notes": "原 caseUrl 僅為官網／首頁（已實際開啟或嘗試開啟），頁面可見文字中找不到原 findings 的任何數字，判定 replace。 論文的 Total 欄為男女混合，分布可能為雙峰；教學上可提醒學生性別差異（論文表 1 亦有分性別數據）。"
+ },
+ {
+  "sport": "martialArts",
+  "method": "correlation",
+  "status": "replaced",
+  "description": "本研究探討菁英空手道對打（kumite）選手背腿胸（BLC）等長肌力與垂直跳躍高度之間的相關。",
+  "case": {
+   "title": "菁英空手道對打選手最大肌力與跳躍、衝刺表現的關係",
+   "explanation": "Cinarli 等人（2025）以 14 名國際級男子空手道對打選手為對象，測量背腿胸等長肌力、衝刺與跳躍表現。背腿胸肌力與跳躍高度呈中度正相關（r = 0.550），與衝刺時間則呈極高負相關（r = −0.930）。",
+   "findings": "n=14；背腿胸肌力 135.0±13.30 kg；跳躍高度 39.89±5.43 cm；r = 0.550 (p < 0.05)",
+   "citation": "Cinarli, F. S., Aydogdu, O., Aydin, Y., Tokgöz, G., Kahraman, A., Beykumül, A., Aygoren, C., Yılmaz, N., & Ramirez-Campillo, R. (2025). Maximal strength, sprint and jump performance in elite kumite karatekas. BMC Sports Science, Medicine and Rehabilitation, 17(1), 8. https://doi.org/10.1186/s13102-024-01051-9",
+   "doi": "10.1186/s13102-024-01051-9",
+   "url": "https://doi.org/10.1186/s13102-024-01051-9"
+  },
+  "evidence": [
+   "Male elite/international level (tier 4) kumite karatekas (n = 14; age, 20.79 ± 1.67 year; height, 1.77 ± 0.06 m; weight, 72.21 ± 5.20 kg) were recruited.",
+   "Back-leg-chest strength (kg) 135.0 ± 13.30",
+   "Jump height (cm) 39.89 ± 5.43",
+   "a moderate correlation between BLC strength and jump height (r = 0.550; p < 0.05, 95% CI = 0.026 to 0.836)"
+  ],
+  "spec": {
+   "n": 14,
+   "x": {
+    "name": "blc",
+    "label": "背腿胸等長肌力 (kg)",
+    "mean": 135.0,
+    "sd": 13.3,
+    "decimals": 1
+   },
+   "y": {
+    "name": "jump",
+    "label": "跳躍高度 (cm)",
+    "mean": 39.89,
+    "sd": 5.43,
+    "decimals": 2
+   },
+   "r": 0.55
+  },
+  "assumed": [],
+  "notes": "原 caseUrl 僅為官網／首頁（已實際開啟或嘗試開啟），頁面可見文字中找不到原 findings 的任何數字，判定 replace。 同篇另報告 BLC 與衝刺時間 r = −0.930，可作延伸練習。"
+ },
+ {
+  "sport": "martialArts",
+  "method": "simpleRegression",
+  "status": "replaced",
+  "description": "本研究以跆拳道選手的反向跳高度預測專項無氧測驗（多組踢擊頻率測驗 FSKT-mult）的總踢擊次數。",
+  "case": {
+   "title": "跆拳道選手身體組成與下肢爆發力對多組踢擊頻率測驗的影響",
+   "explanation": "Apollaro 等人（2024）測量 19 名義大利黑帶跆拳道選手的身體組成、蹲跳／反向跳與 FSKT-mult。簡單線性迴歸顯示反向跳高度可解釋總踢擊次數約 26% 的變異（FSKT_total = 72.38 + 0.42 × CMJ）。",
+   "findings": "N=19；反向跳 31.9±7.3 cm；FSKT 總踢擊次數 86±6 次；r = 0.508；R² = 0.26；迴歸式 72.38 + 0.42 (CMJ_height_cm)，p = 0.026",
+   "citation": "Apollaro, G., Panascì, M., Ouergui, I., Falcó, C., Franchini, E., Ruggeri, P., & Faelli, E. (2024). Influence of body composition and muscle power performance on multiple frequency speed of kick test in taekwondo athletes. Sports, 12(12), 322. https://doi.org/10.3390/sports12120322",
+   "doi": "10.3390/sports12120322",
+   "url": "https://doi.org/10.3390/sports12120322"
+  },
+  "evidence": [
+   "Nineteen black belt taekwondo athletes (mean ± SD age: 17.2 ± 2.4 years) volunteered to participate.",
+   "CMJ_height_ (cm) 31.9 ± 7.3 [28.4–35.4]",
+   "FSKT_total_ (n° kicks) 86 ± 6 [83–89]",
+   "The FSKT_total_ was significantly and positively correlated with SJ (r = 0.520, R^2^ = 0.27, p < 0.05) and CMJ (r = 0.508, R^2^ = 0.26, p < 0.05) performance.",
+   "72.38 + 0.42 (CMJ_height_cm) 0.26 0.22 5.37 0.026"
+  ],
+  "spec": {
+   "n": 19,
+   "x": {
+    "name": "cmj",
+    "label": "反向跳高度 (cm)",
+    "mean": 31.9,
+    "sd": 7.3,
+    "decimals": 1,
+    "min": 10
+   },
+   "y": {
+    "name": "fskt",
+    "label": "FSKT 總踢擊次數 (次)",
+    "mean": 86,
+    "sd": 6,
+    "decimals": 0,
+    "min": 50
+   },
+   "r": 0.508
+  },
+  "assumed": [
+   "min 下限為避免不合理值而設定。"
+  ],
+  "notes": "原 caseUrl 僅為官網／首頁（已實際開啟或嘗試開啟），頁面可見文字中找不到原 findings 的任何數字，判定 replace。 斜率檢核：0.508×6/7.3 ≈ 0.42，與論文迴歸式一致。"
+ },
+ {
+  "sport": "martialArts",
+  "method": "multipleRegression",
+  "status": "replaced",
+  "description": "本研究以教練的自主支持行為、過度個人控制與條件式關注三項知覺教練行為，預測跆拳道品勢選手的自主需求滿足。",
+  "case": {
+   "title": "教練行為對跆拳道品勢選手心理需求與表現的影響",
+   "explanation": "Jeong 等人（2022）調查 474 名韓國國中至大學跆拳道品勢選手的知覺教練行為與基本心理需求。自主支持教練行為與自主感呈正相關（r = 0.44），過度個人控制（r = −0.39）與條件式關注（r = −0.38）則呈負相關。",
+   "findings": "N=474；自主支持 5.20±1.31、過度個人控制 2.39±1.27、條件式關注 2.77±1.38（7 點量表）；自主感 4.03±0.84（5 點量表）；與自主感 r 分別為 0.44、−0.39、−0.38",
+   "citation": "Jeong, J., Shim, Y., & Shin, M. (2022). Exploring the effects of coaching behavior on the mental conditioning process of Taekwondo Poomsae athletes: A moderated mediation effect of psychological needs and gender. International Journal of Environmental Research and Public Health, 19(12), 7016. https://doi.org/10.3390/ijerph19127016",
+   "doi": "10.3390/ijerph19127016",
+   "url": "https://doi.org/10.3390/ijerph19127016"
+  },
+  "evidence": [
+   "Data from 474 participants (male athletes = 285) were used in the study, as 26 responses were excluded due to being incomplete.",
+   "Table 1 Descriptive statistics and correlation analysis.",
+   "4. EPC −0.47 ** 0.43 ** 0.72 ** 1",
+   "5. CR −0.52 ** 0.60 ** 0.78 ** 0.64 ** 1",
+   "6. Autonomy 0.44 ** −0.21 ** −0.38 ** −0.39 ** −0.38 ** 1",
+   "[欄位順序：1. ASCB 2. CUR 3. Intimidation 4. EPC 5. CR 6. Autonomy 7. Competence 8. Relatedness 9. Performance] Mean 5.20 3.07 2.40 2.39 2.77 4.03 3.08 4.09 4.09",
+   "SD 1.31 1.38 1.36 1.27 1.38 0.84 0.99 0.87 3.56",
+   "Each item is measured on a 7-point Likert scale (1 = strongly disagree, 7 = strongly agree).",
+   "Each item was measured on a 5-point Likert scale (1 = strongly disagree, 5 = strongly agree)."
+  ],
+  "spec": {
+   "n": 474,
+   "y": {
+    "name": "autonomy",
+    "label": "自主需求滿足 (1–5 分)",
+    "mean": 4.03,
+    "sd": 0.84,
+    "decimals": 2,
+    "min": 1,
+    "max": 5
+   },
+   "x": [
+    {
+     "name": "ascb",
+     "label": "自主支持教練行為 (1–7 分)",
+     "mean": 5.2,
+     "sd": 1.31,
+     "decimals": 2,
+     "min": 1,
+     "max": 7
+    },
+    {
+     "name": "epc",
+     "label": "過度個人控制 (1–7 分)",
+     "mean": 2.39,
+     "sd": 1.27,
+     "decimals": 2,
+     "min": 1,
+     "max": 7
+    },
+    {
+     "name": "cr",
+     "label": "條件式關注 (1–7 分)",
+     "mean": 2.77,
+     "sd": 1.38,
+     "decimals": 2,
+     "min": 1,
+     "max": 7
+    }
+   ],
+   "corr": [
+    [
+     1,
+     -0.47,
+     -0.52,
+     0.44
+    ],
+    [
+     -0.47,
+     1,
+     0.64,
+     -0.39
+    ],
+    [
+     -0.52,
+     0.64,
+     1,
+     -0.38
+    ],
+    [
+     0.44,
+     -0.39,
+     -0.38,
+     1
+    ]
+   ]
+  },
+  "assumed": [
+   "論文以多重中介調節模型分析（依變項為表現），並未以這三個預測變項對自主感做多元迴歸；本案例改以自主感為結果變項，相關矩陣全部取自論文表 1，屬教學情境改編。",
+   "論文未報告此模型的 R² 或 β；依相關矩陣推算之標準化 β 約為 0.30、−0.18、−0.11，R² 約 0.24（僅供教師核對，不可當作論文結果呈現）。"
+  ],
+  "notes": "原 caseUrl 僅為官網／首頁（已實際開啟或嘗試開啟），頁面可見文字中找不到原 findings 的任何數字，判定 replace。 預測變項間相關達 0.64，可用於講解共線性。min/max 依量表範圍（論文有說明 7 點與 5 點量表）。"
+ },
+ {
+  "sport": "martialArts",
+  "method": "ttest",
+  "status": "replaced",
+  "description": "本研究比較菁英空手道對打（kumite）與型（kata）選手的立定三級跳表現。",
+  "case": {
+   "title": "菁英空手道對打與型選手的身體與體能特徵比較",
+   "explanation": "Koropanovski 等人（2011）比較塞爾維亞國家隊 19 名對打選手與 12 名型選手。對打選手的立定三級跳（7.24 m）顯著優於型選手（6.82 m，p = 0.03），顯示對打項目更需要水平爆發力。",
+   "findings": "對打組 7.24±0.25 m（n=19）；型組 6.82±0.43 m（n=12）；獨立樣本 t 檢定 p = 0.03",
+   "citation": "Koropanovski, N., Berjan, B., Bozic, P. R., Pazin, N., Sanader, A., Jovanovic, S., & Jaric, S. (2011). Anthropometric and physical performance profiles of elite karate kumite and kata competitors. Journal of Human Kinetics, 30, 107–114. https://doi.org/10.2478/v10078-011-0078-x",
+   "doi": "10.2478/v10078-011-0078-x",
+   "url": "https://doi.org/10.2478/v10078-011-0078-x"
+  },
+  "evidence": [
+   "Thirty-one senior male karate competitors of the national karate team (kumite n = 19; kata n = 12) participated in this study.",
+   "The kumite competitors also demonstrated higher acceleration (p = 0.03) and explosive power (standing triple jump; p = 0.03).",
+   "STJ (m) 7.24 0.25 6.82 0.43 0.03*",
+   "Significant statistical differences between the two groups were tested by means of the two-tailed, independent t-test."
+  ],
+  "spec": {
+   "group": {
+    "name": "group",
+    "label": "組別",
+    "levels": [
+     {
+      "code": 1,
+      "label": "對打（kumite）"
+     },
+     {
+      "code": 2,
+      "label": "型（kata）"
+     }
+    ]
+   },
+   "y": {
+    "name": "stj",
+    "label": "立定三級跳 (m)",
+    "decimals": 2,
+    "min": 5
+   },
+   "groups": [
+    {
+     "mean": 7.24,
+     "sd": 0.25,
+     "n": 19
+    },
+    {
+     "mean": 6.82,
+     "sd": 0.43,
+     "n": 12
+    }
+   ]
+  },
+  "assumed": [
+   "min 下限 5 m 為避免不合理值而設定。"
+  ],
+  "notes": "原 caseUrl 僅為官網／首頁（已實際開啟或嘗試開啟），頁面可見文字中找不到原 findings 的任何數字，判定 replace。 注意：以論文的平均數與標準差重算，Welch t ≈ 3.1（p 約 0.006），比論文報告的 p = 0.03 更小；學生用模擬資料得到的 p 值可能與論文不同，可作為討論題。"
+ },
+ {
+  "sport": "martialArts",
+  "method": "anova",
+  "status": "replaced",
+  "description": "本研究比較不同量級成年男子柔道選手的最大等長握力（右手絕對值）。",
+  "case": {
+   "title": "成年男子柔道選手各量級最大握力比較與常模",
+   "explanation": "Franchini 等人（2018）測量 406 名巴西成年男子柔道選手的最大等長握力，以單因子變異數分析比較七個量級。右手絕對握力隨量級增加（60 kg 級 43 kgf 至超過 100 kg 級 61 kgf），F(6, 399) = 29.53，p < 0.001，ηp² = 0.308。",
+   "findings": "右手絕對握力（kgf）：60 kg 43±7 (n=69)、66 kg 48±6 (n=73)、73 kg 51±8 (n=83)、81 kg 54±7 (n=70)、90 kg 56±8 (n=52)、100 kg 56±8 (n=29)、+100 kg 61±11 (n=30)；F(6, 399)=29.53，P<0.001，ηp²=0.308",
+   "citation": "Franchini, E., Schwartz, J., & Takito, M. Y. (2018). Maximal isometric handgrip strength: Comparison between weight categories and classificatory table for adult judo athletes. Journal of Exercise Rehabilitation, 14(6), 968–973. https://doi.org/10.12965/jer.1836396.198",
+   "doi": "10.12965/jer.1836396.198",
+   "url": "https://doi.org/10.12965/jer.1836396.198"
+  },
+  "evidence": [
+   "There was an effect of weight category for the right absolute maximal isometric handgrip strength (F[6, 399]=29.53, P<0.001, η_p_^2^=0.308, large)",
+   "60 kg (n=69) 43±7",
+   "66 kg (n=73) 48±6",
+   "73 kg (n=83) 51±8",
+   "81 kg (n=70) 54±7",
+   "90 kg (n=52) 56±8",
+   "100 kg (n=29) 56±8",
+   "Over 100 kg (n=30) 61±11"
+  ],
+  "spec": {
+   "group": {
+    "name": "group",
+    "label": "量級",
+    "levels": [
+     {
+      "code": 1,
+      "label": "60 kg 級"
+     },
+     {
+      "code": 2,
+      "label": "66 kg 級"
+     },
+     {
+      "code": 3,
+      "label": "73 kg 級"
+     },
+     {
+      "code": 4,
+      "label": "81 kg 級"
+     },
+     {
+      "code": 5,
+      "label": "90 kg 級"
+     },
+     {
+      "code": 6,
+      "label": "100 kg 級"
+     },
+     {
+      "code": 7,
+      "label": "超過 100 kg 級"
+     }
+    ]
+   },
+   "y": {
+    "name": "grip_r",
+    "label": "右手最大握力 (kgf)",
+    "decimals": 0,
+    "min": 20
+   },
+   "groups": [
+    {
+     "mean": 43,
+     "sd": 7,
+     "n": 69
+    },
+    {
+     "mean": 48,
+     "sd": 6,
+     "n": 73
+    },
+    {
+     "mean": 51,
+     "sd": 8,
+     "n": 83
+    },
+    {
+     "mean": 54,
+     "sd": 7,
+     "n": 70
+    },
+    {
+     "mean": 56,
+     "sd": 8,
+     "n": 52
+    },
+    {
+     "mean": 56,
+     "sd": 8,
+     "n": 29
+    },
+    {
+     "mean": 61,
+     "sd": 11,
+     "n": 30
+    }
+   ]
+  },
+  "assumed": [
+   "min 下限 20 kgf 為避免不合理值而設定。"
+  ],
+  "notes": "原 caseUrl 僅為官網／首頁（已實際開啟或嘗試開啟），頁面可見文字中找不到原 findings 的任何數字，判定 replace。 論文另報告相對握力（kgf/kg）呈相反趨勢（輕量級較高），可作延伸練習。"
+ },
+ {
+  "sport": "martialArts",
+  "method": "chisquare",
+  "status": "replaced",
+  "description": "本研究分析跆拳道比賽使用電子護具與傳統護具時，選手所使用的踢擊技術類型分布是否不同。",
+  "case": {
+   "title": "跆拳道電子護具與傳統護具比賽的技術動作型態比較",
+   "explanation": "Cho 等人（2020）分析韓國兩場大學跆拳道錦標賽共 110 場比賽的踢擊技術次數。使用電子護具時踢頭比例較高（19.8% 對 10.4%），而傳統護具的得分判定比例（32.2%）約為電子護具（9.5%）的 3.4 倍。",
+   "findings": "電子護具（總計 2483 次）：旋踢 1109、雙旋踢 189、後旋／轉身踢 215、推踢 479、踢頭 491；傳統護具（總計 2433 次）：旋踢 1375、雙旋踢 209、轉身踢 328、推踢 269、踢頭 252。護具 × 技術交互作用 G²(4) = 139.44",
+   "citation": "Cho, E. H., Eom, H. J., & Jang, S. Y. (2020). Comparison of patterns of skill actions between analog and electronic protectors in Taekwondo: A log-linear analysis. International Journal of Environmental Research and Public Health, 17(11), 3927. https://doi.org/10.3390/ijerph17113927",
+   "doi": "10.3390/ijerph17113927",
+   "url": "https://doi.org/10.3390/ijerph17113927"
+  },
+  "evidence": [
+   "To achieve this purpose, 110 matches from two university-level Taekwondo championships were taped and analyzed.",
+   "Table 5 Observed frequencies for attempt and point (%) and odd ratios for protector by skill contingency table.",
+   "R-kick 990 119 10.7 1109 0.869 833 542 39.4 1375 0.79",
+   "DR-kick 174 15 7.9 189 1.22 147 62 30.0 209 0.89",
+   "T-kick 200 15 7.0 215 1.39 257 71 21.6 328 0.64",
+   "P-kick 455 24 5.0 479 1.98 227 42 15.6 269 1.74",
+   "H-kick 429 62 12.6 491 0.72 186 66 26.2 252 1.91",
+   "Total 2248 235 9.5 2483 1650 783 32.2 2433",
+   "the effect of Protector (P) was found to be highly significant (G^2^ (4) + 139.44 for P × S term)",
+   "the proportion of kicks to the head/face was higher for the electronic protector (19.8%) than for the general protector (10.4%)",
+   "the overall proportion of “points” called by the judge for the general protector was 32.2% (783/2433) or 3.4 times greater than that of the electronic protector."
+  ],
+  "spec": {
+   "row": {
+    "name": "protector",
+    "label": "護具類型",
+    "levels": [
+     {
+      "code": 1,
+      "label": "電子護具"
+     },
+     {
+      "code": 2,
+      "label": "傳統護具"
+     }
+    ]
+   },
+   "col": {
+    "name": "skill",
+    "label": "踢擊技術",
+    "levels": [
+     {
+      "code": 1,
+      "label": "旋踢"
+     },
+     {
+      "code": 2,
+      "label": "雙旋踢"
+     },
+     {
+      "code": 3,
+      "label": "轉身踢"
+     },
+     {
+      "code": 4,
+      "label": "推踢"
+     },
+     {
+      "code": 5,
+      "label": "踢頭"
+     }
+    ]
+   },
+   "counts": [
+    [
+     1109,
+     189,
+     215,
+     479,
+     491
+    ],
+    [
+     1375,
+     209,
+     328,
+     269,
+     252
+    ]
+   ]
+  },
+  "assumed": [],
+  "notes": "原 caseUrl 僅為官網／首頁（已實際開啟或嘗試開啟），頁面可見文字中找不到原 findings 的任何數字，判定 replace。 次數單位為「踢擊動作」而非選手，同一選手貢獻多次觀察，嚴格說不符卡方獨立性假設（論文採對數線性模型 G² 統計）；教學時可提醒。表 5 各列前五欄為電子護具（Attempt、Point、P%、Sub Total、Odds Ratio），後五欄為傳統護具；counts 取 Sub Total。另一個 2×2 選擇：護具 × 是否得分（電子 235/2248、傳統 783/1650）。"
+ }
+]

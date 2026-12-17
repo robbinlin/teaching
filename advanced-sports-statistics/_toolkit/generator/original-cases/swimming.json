@@ -1,0 +1,51 @@
+{
+ "descriptive": {
+  "description": "本研究記錄菁英游泳選手的生理指標與競賽成績數據。",
+  "caseTitle": "FINA世界游泳總會菁英選手數據",
+  "caseExplanation": "FINA公布的菁英選手生理數據：平均臂展188cm(身高比1.04)、肺活量5240ml、100m自由式世界紀錄46.86秒(Popovici)。頂尖選手臂展/身高比達1.05+。",
+  "caseUrl": "https://www.worldaquatics.com/",
+  "findings": "臂展188±12cm，肺活量5240±720ml，100m自由式52.4±3.8秒"
+ },
+ "correlation": {
+  "description": "本研究探討游泳選手臂展與100公尺自由式成績的相關性。",
+  "caseTitle": "SwimSwam臂展與成績分析",
+  "caseExplanation": "SwimSwam分析奧運選手數據，發現臂展與100m自由式成績呈顯著負相關(r=-0.68)。臂展每長2cm，成績約快0.3秒。Michael Phelps臂展203cm是其優勢之一。",
+  "caseUrl": "https://swimswam.com/",
+  "findings": "臂展與成績r=-0.68，臂展186cm對應54.2秒，200cm對應47秒"
+ },
+ "simpleRegression": {
+  "description": "本研究以划距預測游泳選手的速度表現。",
+  "caseTitle": "美國游泳隊划距效率分析",
+  "caseExplanation": "美國游泳隊訓練數據顯示划距可解釋速度52%的變異。划距每增加0.1m，速度約增加0.08 m/s。頂尖選手如Ledecky划距達2.4m，效率極高。",
+  "caseUrl": "https://www.usaswimming.org/",
+  "findings": "簡單迴歸R²=0.52，划距2.12m對應速度1.75 m/s"
+ },
+ "multipleRegression": {
+  "description": "本研究建立游泳選手速度表現的多元預測模型。",
+  "caseTitle": "澳洲游泳隊速度預測模型",
+  "caseExplanation": "澳洲游泳隊建立速度預測模型。划距、划頻和推進效率共同解釋速度76%的變異。划距是最重要因子(β=0.52)。訓練重點是在維持划頻下增加划距。",
+  "caseUrl": "https://www.swimming.org.au/",
+  "findings": "多元迴歸R²=0.76，划距β=0.52，划頻β=0.34，效率β=0.22"
+ },
+ "ttest": {
+  "description": "本研究比較早晨訓練與下午訓練對游泳選手成績的影響。",
+  "caseTitle": "英國游泳隊訓練時段效果研究",
+  "caseExplanation": "英國游泳隊比較不同訓練時段效果。下午組100m成績(53.2秒)顯著優於早晨組(55.8秒)。體溫節律和肌肉溫度在下午達到高峰，有利於表現。",
+  "caseUrl": "https://www.britishswimming.org/",
+  "findings": "下午組53.2±3.6秒，早晨組55.8±3.8秒，差異2.6秒，p<0.05"
+ },
+ "anova": {
+  "description": "本研究分析不同泳式專項選手在肌力表現上的差異。",
+  "caseTitle": "NCAA Division I泳式別肌力分析",
+  "caseExplanation": "NCAA Division I數據顯示，不同泳式選手的上肢肌力有顯著差異。蝶式(62.4kg)>自由式(52.6kg)>蛙式(48.2kg)。蝶式需要更強的上肢爆發力。",
+  "caseUrl": "https://www.ncaa.com/sports/swimming-men",
+  "findings": "蝶式62.4±8.2kg，自由式52.6±6.8kg，蛙式48.2±7.4kg，F=18.6"
+ },
+ "chisquare": {
+  "description": "本研究分析游泳選手出發反應時間類型與名次的關聯性。",
+  "caseTitle": "奧運游泳出發反應與獎牌分析",
+  "caseExplanation": "東京奧運游泳數據顯示，出發反應快慢與獲獎有顯著關聯。反應時間<0.65秒的選手獎牌率(42%)遠高於>0.70秒者(28%)。快速反應是短距離項目的關鍵。",
+  "caseUrl": "https://olympics.com/en/olympic-games/tokyo-2020/results/swimming",
+  "findings": "反應類型與獎牌χ²=14.8, p<0.01，快反應獎牌率42%"
+ }
+}

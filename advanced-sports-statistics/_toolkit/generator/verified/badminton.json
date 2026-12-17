@@ -1,0 +1,423 @@
+[
+ {
+  "sport": "badminton",
+  "method": "descriptive",
+  "status": "replaced",
+  "description": "本研究描述波蘭國家級青少年羽球選手（15–22 歲組）的衝刺、跳躍與反應力等神經肌肉體能指標。",
+  "case": {
+   "title": "青少年羽球選手神經肌肉表現與多方向速度的縱貫發展",
+   "explanation": "研究追蹤 30 名國家級青少年羽球選手 16 個月，依年齡分為 8–14 歲與 15–22 歲兩組（各 15 人）。基線時較年長組 5 公尺衝刺 1.127 ± 0.087 秒、反向跳（CMJ）36.73 ± 4.92 cm，整體表現優於較年輕組。",
+   "findings": "較年長組（n = 15）基線：5 m 衝刺 1.127 ± 0.087 s；後退衝刺 1.387 ± 0.078 s；連續反彈跳平均高度 31.17 ± 3.74 cm；CMJ 36.73 ± 4.92 cm；左腳單腳跳 18.39 ± 3.52 cm；反應力指數 3.434 ± 0.521",
+   "citation": "Gepfert, M., Gołaś, A., Maszczyk, A., Zając, A., & Zwierzchowska, A. (2026). Longitudinal development of neuromuscular performance and multidirectional speed in youth badminton players: Evidence for parallel adaptation trajectories. Sensors, 26(11), 3393.",
+   "doi": "10.3390/s26113393",
+   "url": "https://doi.org/10.3390/s26113393"
+  },
+  "evidence": [
+   "The longitudinal investigation included N = 30 elite youth badminton athletes stratified into two developmental cohorts: Older (n = 15; 15–22 years; M = 18.3, SD = 2.1) and Younger (n = 15; 8–14 years; M = 11.6, SD = 1.9).",
+   "In speed and agility tasks, older athletes were faster in the linear 5 m sprint (1.127 ± 0.087 s vs. 1.296 ± 0.067 s; p < 0.001; d ≈ 2.2) and showed superior lateral and multidirectional court-movement performance (slide-step and cross-step tasks; all p < 0.001). Backward sprint performance also favored older athletes (1.387 ± 0.078 s vs. 1.613 ± 0.129 s; p < 0.001).",
+   "Older athletes displayed higher average rebound jump height (31.17 ± 3.74 cm vs. 27.73 ± 2.54 cm; p = 0.002; d ≈ 1.1) and substantially higher CMJ height (36.73 ± 4.92 cm vs. 26.60 ± 2.77 cm; p < 0.001). Unilateral jump performance was similarly higher in the older cohort (e.g., SLJ left: 18.39 ± 3.52 cm vs. 13.87 ± 2.12 cm). The reactivity index was also greater in older athletes (3.434 ± 0.521 vs. 2.951 ± 0.256; p = 0.003)."
+  ],
+  "spec": {
+   "n": 15,
+   "vars": [
+    {
+     "name": "sprint5",
+     "label": "5 公尺直線衝刺 (秒)",
+     "mean": 1.127,
+     "sd": 0.087,
+     "decimals": 3,
+     "min": 0.8
+    },
+    {
+     "name": "backsprint",
+     "label": "後退衝刺 (秒)",
+     "mean": 1.387,
+     "sd": 0.078,
+     "decimals": 3,
+     "min": 1.0
+    },
+    {
+     "name": "rebound",
+     "label": "連續反彈跳平均高度 (cm)",
+     "mean": 31.17,
+     "sd": 3.74,
+     "decimals": 2,
+     "min": 0
+    },
+    {
+     "name": "cmj",
+     "label": "反向跳高度 CMJ (cm)",
+     "mean": 36.73,
+     "sd": 4.92,
+     "decimals": 2,
+     "min": 0
+    },
+    {
+     "name": "slj_left",
+     "label": "左腳單腳跳高度 (cm)",
+     "mean": 18.39,
+     "sd": 3.52,
+     "decimals": 2,
+     "min": 0
+    },
+    {
+     "name": "rsi",
+     "label": "反應力指數",
+     "mean": 3.434,
+     "sd": 0.521,
+     "decimals": 3,
+     "min": 0
+    }
+   ]
+  },
+  "assumed": [
+   "min 下限（0 或合理生理下限）為產生資料時避免不合理值而設定，非論文報告。",
+   "論文未報告變項間相關，產生器若需相關可設為 0；描述統計不受影響。"
+  ],
+  "notes": "原 caseUrl 為組織官網首頁（非研究頁面），頁面不含 findings 中的具體數字與研究設計，故判定 replace。 數值為 16 個月追蹤的基線（T0）值；後退衝刺距離原文此段未註明。"
+ },
+ {
+  "sport": "badminton",
+  "method": "correlation",
+  "status": "replaced",
+  "description": "本研究探討大學羽球選手肩關節外展外轉姿勢下的內旋肌力矩與正手殺球球拍速度之相關。",
+  "case": {
+   "title": "肩關節等長肌力與羽球正手殺球球拍速度的相關",
+   "explanation": "日本研究以 14 名大學羽球選手測量四種肩部等長肌力與正手殺球的球拍速度。只有在外展外轉姿勢（AEP）下的肩內旋力矩與球拍速度達顯著中度正相關（r = 0.652），中立姿勢的肌力則無顯著相關。",
+   "findings": "n = 14；IT-AEP 內旋力矩 26.8 (11.9) Nm；球拍速度 156.2 (18.3) km/h；r = 0.652（95% CI 0.186–0.879，p = 0.046）",
+   "citation": "Awatani, T., Morikita, I., Urata, T., Shinohara, J., & Tatsumi, Y. (2018). Correlation between isometric shoulder strength and racket velocity during badminton forehand smash movements: Study of valid clinical assessment methods. Journal of Physical Therapy Science, 30(6), 850–854.",
+   "doi": "10.1589/jpts.30.850",
+   "url": "https://doi.org/10.1589/jpts.30.850"
+  },
+  "evidence": [
+   "Fourteen collegiate badminton players (5 men, 9 women; mean ± standard deviation [SD]: age, 19.6 ± 1.1 years; height, 164.4 ± 8.9 cm; and body weight, 58.1 ± 6.7 kg) participated in the study.",
+   "Table 1: IT-AEP (Nm) 26.8 (11.9) ... Racket velocity (km/h) 156.2 (18.3)",
+   "The correlation between the IT-AEP and racket velocity for the badminton forehand smash was significant (r=0.652; 95% CI, 0.186 to 0.879; p=0.046; moderate)."
+  ],
+  "spec": {
+   "n": 14,
+   "x": {
+    "name": "ir_torque",
+    "label": "肩內旋力矩（外展外轉姿勢）(Nm)",
+    "mean": 26.8,
+    "sd": 11.9,
+    "decimals": 1,
+    "min": 0
+   },
+   "y": {
+    "name": "racket_vel",
+    "label": "正手殺球球拍速度 (km/h)",
+    "mean": 156.2,
+    "sd": 18.3,
+    "decimals": 1,
+    "min": 0
+   },
+   "r": 0.652
+  },
+  "assumed": [
+   "min 下限為避免負值而設定，非論文報告。"
+  ],
+  "notes": "原 caseUrl 為組織官網首頁（非研究頁面），頁面不含 findings 中的具體數字與研究設計，故判定 replace。 注意：測的是球拍速度（racket velocity，2D 影片分析），不是球速；原案例的『藥球投擲 r=0.76』查無出處。"
+ },
+ {
+  "sport": "badminton",
+  "method": "simpleRegression",
+  "status": "replaced",
+  "description": "本研究以羽球專項間歇耐力測驗（AIR-BT）的持續時間預測羽球選手的最大攝氧量。",
+  "case": {
+   "title": "羽球專項漸進式場地測驗 AIR-BT 預測最大攝氧量",
+   "explanation": "西班牙研究讓 36 名羽球選手完成跑步機漸增測驗與 AIR-BT。AIR-BT 時間與跑步機測得的 VO2max 呈高度相關（r = 0.87），迴歸式 VO2max = 0.023 ×（AIR-BT 秒數）+ 31.334，調整後 R² = 0.76。",
+   "findings": "n = 36；AIR-BT 809 ± 251 s；VO2max 50.2 ± 6.7 ml·kg⁻¹·min⁻¹；r = 0.87；VO2max = 0.023 × AIR-BT(s) + 31.334；adjusted R² = 0.76；SEE = 3.34",
+   "citation": "Abián-Vicén, J., Bravo-Sánchez, A., & Abián, P. (2021). AIR-BT, a new badminton-specific incremental easy-to-use test. PLoS ONE, 16(9), e0257124.",
+   "doi": "10.1371/journal.pone.0257124",
+   "url": "https://doi.org/10.1371/journal.pone.0257124"
+  },
+  "evidence": [
+   "Thirty six Spanish badminton players (age: 24.1±10.3 years) performed, on different days of the same week, four incremental protocols to exhaustion in randomized order",
+   "The badminton players showed a VO_2 max_ = 50.2 ± 6.7 ml·kg^-1^·min^-1^",
+   "Performance in the AIR-BT was 809 ± 251 s which corresponds to a level of 9.9 ± 2.4 and a distance covered of 1050 ± 362 m.",
+   "A significant correlation was found between AIR-BT time and VO2 _max_ measured with the incremental treadmill test (r = 0.87, p<0.001). The regression equation [VO_2 max_ = 0.023 * (AIR-BT time in seconds) + 31.334] showed an adjusted R^2^ of 0.76 and a SEE of 3.34 ml·kg^-1^·min^-1^ (Fig 3)."
+  ],
+  "spec": {
+   "n": 36,
+   "x": {
+    "name": "airbt_time",
+    "label": "AIR-BT 持續時間 (秒)",
+    "mean": 809,
+    "sd": 251,
+    "decimals": 0,
+    "min": 60
+   },
+   "y": {
+    "name": "vo2max",
+    "label": "最大攝氧量 (ml/kg/min)",
+    "mean": 50.2,
+    "sd": 6.7,
+    "decimals": 1,
+    "min": 20
+   },
+   "r": 0.87
+  },
+  "assumed": [
+   "min 下限為避免不合理值而設定，非論文報告。"
+  ],
+  "notes": "原 caseUrl 為組織官網首頁（非研究頁面），頁面不含 findings 中的具體數字與研究設計，故判定 replace。 以 r 與 SD 換算的斜率 0.87×6.7/251 ≈ 0.023，與論文迴歸式一致。樣本含 22 男 14 女、程度不一。"
+ },
+ {
+  "sport": "badminton",
+  "method": "multipleRegression",
+  "status": "replaced",
+  "description": "本研究以加速期時間與後拉末期軀幹扭轉角（X-factor）預測羽球跳殺的擊球後球速。",
+  "case": {
+   "title": "羽球跳殺球速的運動學決定因素",
+   "explanation": "英國研究以 3D 動作捕捉分析 18 名男子羽球選手的正手跳殺。逐步多元迴歸顯示，較短的加速期與較大的骨盆—胸廓分離（X-factor 更負）共同解釋球速 43.7% 的變異。",
+   "findings": "n = 18；球速 89.6 ± 5.3 m/s；加速期 38.1 (5.2) ms，r = −0.543；後拉末期 X-factor −33.3 (5.8)°，r = −0.484；兩變項模型解釋 43.7% 變異（Wherry 調整 R²），SEE = 3.8 m/s",
+   "citation": "King, M., Towler, H., Dillon, R., & McErlain-Naylor, S. (2020). A correlational analysis of shuttlecock speed kinematic determinants in the badminton jump smash. Applied Sciences, 10(4), 1248.",
+   "doi": "10.3390/app10041248",
+   "url": "https://doi.org/10.3390/app10041248"
+  },
+  "evidence": [
+   "Eighteen male badminton players (mean ± SD: age 24.3 ± 7.1 years, height 1.84 ± 0.08 m, mass 79.6 ± 8.8 kg) of regional (n = 9), national (n = 4) and international (n = 5) standards participated in this study",
+   "Maximal shuttlecock speeds for the cohort were 89.6 ± 5.3 m·s−1 (range: 80.1–99.8 m·s−1).",
+   "Table 2: Phase duration (ms) ... AP 38.1 (5.2) −0.543 −0.805, −0.101 0.020 *",
+   "Table 4: X−factor (°) ... ER −33.3 (5.8) −0.484 −0.775, −0.022 0.042 *",
+   "Multiple regression analysis revealed that the duration of AP alone explained 25.0% of the variation in shuttlecock speed, with a standard error of the estimate (SEE) of 4.4 m·s−1. The addition of X-factor at ER explained 43.7% of the variance in post-impact shuttlecock speed (SEE = 3.8 m·s−1)"
+  ],
+  "spec": {
+   "n": 18,
+   "y": {
+    "name": "shuttle_spd",
+    "label": "擊球後球速 (m/s)",
+    "mean": 89.6,
+    "sd": 5.3,
+    "decimals": 1,
+    "min": 60
+   },
+   "x": [
+    {
+     "name": "ap_dur",
+     "label": "加速期時間 (ms)",
+     "mean": 38.1,
+     "sd": 5.2,
+     "decimals": 1,
+     "min": 15
+    },
+    {
+     "name": "xfactor_er",
+     "label": "後拉末期 X-factor (度)",
+     "mean": -33.3,
+     "sd": 5.8,
+     "decimals": 1
+    }
+   ],
+   "corr": [
+    [
+     1,
+     0.05,
+     -0.543
+    ],
+    [
+     0.05,
+     1,
+     -0.484
+    ],
+    [
+     -0.543,
+     -0.484,
+     1
+    ]
+   ]
+  },
+  "assumed": [
+   "兩預測變項間相關 r = 0.05 為推算值：論文未報告；由調整 R² = 0.437（n = 18、k = 2 → 未調整 R² ≈ 0.504）與兩個零階 r 反推，得 r12 ≈ 0.05，並與論文加速期係數（換算 β ≈ −0.50）相符。",
+   "min 下限為避免不合理值而設定。"
+  ],
+  "notes": "原 caseUrl 為組織官網首頁（非研究頁面），頁面不含 findings 中的具體數字與研究設計，故判定 replace。 論文 43.7% 為 Wherry 調整後 R²；學生用 SPSS 跑出的 R² 約 0.50、調整後約 0.44。論文表 5 的加速期係數 −514.0 單位應為每秒，與以 ms 表示的變項換算時需注意。"
+ },
+ {
+  "sport": "badminton",
+  "method": "ttest",
+  "status": "replaced",
+  "description": "本研究比較 U11 男女羽球選手殺球時的羽球速度差異。",
+  "case": {
+   "title": "U11 羽球選手上肢分段等長肌力與殺球球速",
+   "explanation": "土耳其研究測量 24 名 U11 競技羽球選手（男女各 12 人）的上肢肌力與雷達測速的殺球球速。男生殺球球速 82.91 ± 7.63 km/h，顯著高於女生的 62.58 ± 14.45 km/h（p < 0.001，d = 1.76）。",
+   "findings": "男（n = 12）82.91 ± 7.63 km/h；女（n = 12）62.58 ± 14.45 km/h；平均差 20.33；t = 4.309；p < 0.001；d = 1.76",
+   "citation": "Aydin, Y., Tutal, V., Bilgic, F. B., Ceyhan, A., Bayer, E., França, C., & Cinarli, F. S. (2026). Associations between segmental upper-extremity isometric strength and shuttlecock velocity in young badminton players. Journal of Functional Morphology and Kinesiology, 11(3), 360.",
+   "doi": "10.3390/jfmk11030360",
+   "url": "https://doi.org/10.3390/jfmk11030360"
+  },
+  "evidence": [
+   "Twenty-four competitive U11 badminton players (12 males and 12 females; mean age, 10 years) participated in this cross-sectional study.",
+   "In addition, male players achieved significantly higher shuttlecock velocities than female players (p < 0.001, d = 1.76).",
+   "Table 3: Shuttlecock velocity (km·h^−1^) 82.91 ± 7.63 62.58 ± 14.45 20.33 4.309 <0.001 1.76"
+  ],
+  "spec": {
+   "group": {
+    "name": "group",
+    "label": "組別",
+    "levels": [
+     {
+      "code": 1,
+      "label": "男生"
+     },
+     {
+      "code": 2,
+      "label": "女生"
+     }
+    ]
+   },
+   "y": {
+    "name": "shuttle_vel",
+    "label": "殺球球速 (km/h)",
+    "decimals": 2,
+    "min": 20
+   },
+   "groups": [
+    {
+     "mean": 82.91,
+     "sd": 7.63,
+     "n": 12
+    },
+    {
+     "mean": 62.58,
+     "sd": 14.45,
+     "n": 12
+    }
+   ]
+  },
+  "assumed": [
+   "min 下限為避免不合理值而設定。"
+  ],
+  "notes": "原 caseUrl 為組織官網首頁（非研究頁面），頁面不含 findings 中的具體數字與研究設計，故判定 replace。 原案例為增強式訓練實驗組/對照組，查無出處；此替代案例為性別比較（非介入研究）。兩組 SD 差異大，可順便教 Levene 檢定與 Welch t。"
+ },
+ {
+  "sport": "badminton",
+  "method": "anova",
+  "status": "replaced",
+  "description": "本研究比較高水準羽球選手、休閒羽球參與者與無羽球經驗者在顏色—文字配對（一致情境）反應時間的差異。",
+  "case": {
+   "title": "高水準羽球選手是否具有廣泛的執行功能優勢？",
+   "explanation": "中國研究招募 96 人（高水準選手 33、休閒 31、無羽球經驗 32）完成多項執行功能作業。顏色—文字配對作業中，高水準選手在一致與不一致情境的反應都比另兩組快；調整性別、年齡與瑞文分數後，一致情境 RT 組間差異 F(2, 90) = 17.196，p < 0.001。",
+   "findings": "一致情境 RT：高水準 609.78 ± 80.25 ms（n = 33）、休閒 732.64 ± 102.09 ms（n = 31）、無經驗 710.96 ± 117.18 ms（n = 32）；調整後 F(2, 90) = 17.196，p < 0.001",
+   "citation": "Sun, S., & Zhang, Z. (2026). Do high-level badminton players show broad executive-function advantages? Evidence from a multi-task assessment. Frontiers in Psychology, 17, 1960617.",
+   "doi": "10.3389/fpsyg.2026.1960617",
+   "url": "https://doi.org/10.3389/fpsyg.2026.1960617"
+  },
+  "evidence": [
+   "Ninety-six participants (33 high-level players, 31 recreational players and 32 non-badminton participants) completed word-color matching, task switching, 1-back and Raven testing.",
+   "Table 2: Word-color Congruent ... RT, ms 609.78 ± 80.25 732.64 ± 102.09 710.96 ± 117.18",
+   "Values are mean ± SD for all 96 participants: 33 high-level, 31 recreational, and 32 non-badminton.",
+   "Follow-up HC3 models showed RT group differences in both conditions (congruent: F (2, 90) = 17.196, p < 0.001; incongruent: F (2, 90) = 17.843, p < 0.001)."
+  ],
+  "spec": {
+   "group": {
+    "name": "group",
+    "label": "組別",
+    "levels": [
+     {
+      "code": 1,
+      "label": "高水準選手"
+     },
+     {
+      "code": 2,
+      "label": "休閒參與者"
+     },
+     {
+      "code": 3,
+      "label": "無羽球經驗"
+     }
+    ]
+   },
+   "y": {
+    "name": "rt_cong",
+    "label": "顏色—文字配對反應時間（一致）(ms)",
+    "decimals": 2,
+    "min": 200
+   },
+   "groups": [
+    {
+     "mean": 609.78,
+     "sd": 80.25,
+     "n": 33
+    },
+    {
+     "mean": 732.64,
+     "sd": 102.09,
+     "n": 31
+    },
+    {
+     "mean": 710.96,
+     "sd": 117.18,
+     "n": 32
+    }
+   ]
+  },
+  "assumed": [
+   "min 下限為避免不合理值而設定。"
+  ],
+  "notes": "原 caseUrl 為組織官網首頁（非研究頁面），頁面不含 findings 中的具體數字與研究設計，故判定 replace。 論文的 F 值來自調整共變項（性別、年齡、瑞文分數）的 HC3 模型；學生做單因子 ANOVA 時 F 值不會等於 17.196，但組間差異方向相同。原案例『打法類型殺球比例』查無出處。"
+ },
+ {
+  "sport": "badminton",
+  "method": "chisquare",
+  "status": "replaced",
+  "description": "本研究分析世界青少年羽球錦標賽選手的睡眠行為（差／中等至良好）與目前是否有肌肉骨骼症狀的關聯。",
+  "case": {
+   "title": "菁英青少年羽球選手的睡眠行為與肌肉骨骼症狀",
+   "explanation": "研究以 2018 年世界青少年羽球錦標賽 153 名選手填答睡眠與肌肉骨骼健康問卷。28% 睡眠行為差、27% 有目前肌肉骨骼症狀，兩者間無顯著關聯（P = .376）。",
+   "findings": "睡眠差：無症狀 29、有症狀 14；睡眠中等/良好：無症狀 82、有症狀 28；P = .376；crude OR = 1.41（95% CI 0.66–3.05）",
+   "citation": "Skare, K., Viberg, B., Hölmich, P., Kerr, S., & Kaldau, N. C. (2024). Cross-sectional study assessing sleep behavior and musculoskeletal symptoms in elite junior badminton athletes. Medicine, 103(27), e38698.",
+   "doi": "10.1097/MD.0000000000038698",
+   "url": "https://doi.org/10.1097/MD.0000000000038698"
+  },
+  "evidence": [
+   "Of the 153 participants, 28% reported poor sleep scores.",
+   "There were 27% (42/153) who reported current musculoskeletal symptoms (Table 2). Of those with current musculoskeletal symptoms, 33% had poor sleep score compared to 67% with moderate/good sleep score (P = .376).",
+   "Table 2: Poor* n 29 14 0.376 1.41 (0.66; 3.05) 1.23 (0.52; 2.90) ... Moderate/good n 82 28",
+   "Comparison between groups was performed with Person chi-squared test and 95% CI."
+  ],
+  "spec": {
+   "row": {
+    "name": "sleep",
+    "label": "睡眠行為",
+    "levels": [
+     {
+      "code": 1,
+      "label": "差"
+     },
+     {
+      "code": 2,
+      "label": "中等至良好"
+     }
+    ]
+   },
+   "col": {
+    "name": "msk",
+    "label": "目前肌肉骨骼症狀",
+    "levels": [
+     {
+      "code": 0,
+      "label": "無"
+     },
+     {
+      "code": 1,
+      "label": "有"
+     }
+    ]
+   },
+   "counts": [
+    [
+     29,
+     14
+    ],
+    [
+     82,
+     28
+    ]
+   ]
+  },
+  "assumed": [],
+  "notes": "原 caseUrl 為組織官網首頁（非研究頁面），頁面不含 findings 中的具體數字與研究設計，故判定 replace。 次數直接取自論文表 2（非由百分比換算）。結果不顯著，可用來教『不顯著也是結果』。原案例『關鍵分殺球比例 χ²=22.6』查無出處。"
+ }
+]

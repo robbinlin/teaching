@@ -1,0 +1,51 @@
+{
+ "descriptive": {
+  "description": "本研究以肯亞菁英長跑選手為對象，測量其生理與訓練特徵，包括身高、體重、最大攝氧量(VO2max)、乳酸閾值、週平均訓練里程數及競賽成績。",
+  "caseTitle": "Nike Breaking2計畫：Eliud Kipchoge挑戰馬拉松2小時",
+  "caseExplanation": "2017年Nike Breaking2計畫中，肯亞選手Kipchoge在義大利蒙札賽道嘗試打破2小時馬拉松障礙。團隊記錄了選手的VO2max約60 ml/kg/min、體脂率約6%、週訓練量約200公里。最終成績2:00:25，雖未正式破紀錄，但展示了頂尖選手的生理特徵。",
+  "caseUrl": "https://www.runnersworld.com/news/a20865164/full-recap-of-nikes-breaking2-attempt/",
+  "findings": "Kipchoge VO2max約60 ml/kg/min，體重52公斤，身高167公分，週訓練量200+公里，配速2:50/km維持2小時"
+ },
+ "correlation": {
+  "description": "本研究探討長跑選手最大攝氧量與10公里比賽成績的相關性，研究對象為參加全國路跑賽事的業餘跑者。",
+  "caseTitle": "波士頓馬拉松選手體能數據分析",
+  "caseExplanation": "2019年波士頓馬拉松的選手體能測試資料顯示，達到BQ(Boston Qualifying)標準的選手VO2max普遍在50-55 ml/kg/min之間，與完賽時間呈顯著負相關。VO2max越高的選手，10公里成績越佳。",
+  "caseUrl": "https://www.baa.org/races/boston-marathon/qualify",
+  "findings": "BQ達標選手VO2max 50-55 ml/kg/min，10公里成績36-42分鐘，相關係數r≈-0.75"
+ },
+ "simpleRegression": {
+  "description": "本研究以週訓練里程數預測馬拉松完賽時間，研究對象為業餘馬拉松跑者。",
+  "caseTitle": "Strava全球跑者訓練量與成績分析",
+  "caseExplanation": "Strava年度報告分析數百萬馬拉松跑者數據，發現週訓練里程與完賽時間有明顯線性關係。週跑量50公里的跑者平均完賽4:15，週跑量80公里的跑者平均完賽3:30，顯示訓練量對成績的預測效果。",
+  "caseUrl": "https://www.strava.com/running",
+  "findings": "週訓練量每增加10公里，馬拉松成績約進步15-20分鐘，R²≈0.35"
+ },
+ "multipleRegression": {
+  "description": "本研究建立多元預測模型，以VO2max、訓練年資和週訓練量預測馬拉松成績。",
+  "caseTitle": "日本箱根驛傳選手培訓系統數據",
+  "caseExplanation": "日本大學長跑聯盟分析箱根驛傳參賽選手發現，結合VO2max、4年訓練經驗和月跑量等變項，可有效預測半馬成績。東洋、青學等強隊選手普遍具備高VO2max(65+)、長期系統訓練和高訓練量的特徵。",
+  "caseUrl": "https://www.hakone-ekiden.jp/",
+  "findings": "多元預測模型R²≈0.65，VO2max貢獻最大(β≈0.45)，訓練年資和月跑量各佔約20%"
+ },
+ "ttest": {
+  "description": "本研究比較高海拔訓練與平地訓練對長跑選手耐力表現的差異效果，將選手隨機分派至實驗組與對照組進行4週訓練。",
+  "caseTitle": "美國奧運田徑隊Flagstaff高原訓練營",
+  "caseExplanation": "美國田徑隊在亞利桑那州Flagstaff(海拔2100公尺)設立高原訓練中心。2016年里約奧運前，選手經4週高住低練(LHTL)後，5000公尺成績平均進步15-20秒，對照組(平地訓練)僅進步5秒左右。",
+  "caseUrl": "https://www.usatf.org/",
+  "findings": "高原訓練組5000m成績進步18.5±8.2秒，平地組進步4.2±6.5秒，差異顯著(p<0.05)"
+ },
+ "anova": {
+  "description": "本研究分析不同專項田徑選手在有氧能力上的差異，包含短跑、中距離及長跑選手三組。",
+  "caseTitle": "NCAA Division I田徑選手體能測試報告",
+  "caseExplanation": "NCAA公布的Division I田徑選手體能數據顯示，長距離選手(5000m/10000m)VO2max平均68.4，中距離(800m/1500m)平均58.6，短跑(100m/200m)平均48.2，三組間差異極為顯著。",
+  "caseUrl": "https://www.ncaa.com/sports/trackfield-outdoor",
+  "findings": "長跑組VO2max 68.4±4.2，中距離58.6±5.8，短跑48.2±4.6，F值>40, p<0.001"
+ },
+ "chisquare": {
+  "description": "本研究分析不同訓練類型與運動傷害發生率的關聯性，比較高強度訓練組與一般訓練組的傷害比例。",
+  "caseTitle": "RunRepeat全球跑者傷害調查報告",
+  "caseExplanation": "RunRepeat網站調查超過10000名跑者，發現每週進行2次以上高強度間歇訓練的跑者，年度傷害發生率(28%)顯著高於僅做輕鬆跑的跑者(18%)。過度訓練是主要風險因素。",
+  "caseUrl": "https://runrepeat.com/research-running-injuries",
+  "findings": "高強度組傷害率28%，一般組18%，χ²=12.8, p<0.001"
+ }
+}

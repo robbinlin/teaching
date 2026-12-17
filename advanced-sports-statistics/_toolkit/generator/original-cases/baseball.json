@@ -1,0 +1,51 @@
+{
+ "descriptive": {
+  "description": "本研究調查美國職棒大聯盟選手的打擊技術指標與揮棒數據。",
+  "caseTitle": "MLB Statcast揮棒追蹤數據",
+  "caseExplanation": "MLB Statcast系統追蹤每位打者的揮棒數據。2023年數據顯示全聯盟平均擊球初速88.5 mph、打擊仰角12.4度、最佳擊球(Barrel)比例6.8%。大谷翔平等頂尖打者擊球初速超過95 mph。",
+  "caseUrl": "https://baseballsavant.mlb.com/",
+  "findings": "平均擊球初速88.5±4.2 mph，仰角12.4±8.6度，Barrel率6.8±3.2%"
+ },
+ "correlation": {
+  "description": "本研究探討投手快速直球球速與三振率的相關性。",
+  "caseTitle": "Baseball Savant球速與三振分析",
+  "caseExplanation": "Baseball Savant數據顯示，MLB投手四縫線速球均速與三振率呈正相關。Jacob deGrom、Gerrit Cole等速球派投手，球速達98+ mph時三振率超過30%，遠高於聯盟平均22%。",
+  "caseUrl": "https://baseballsavant.mlb.com/statcast_search",
+  "findings": "球速與三振率相關r=0.64，95+ mph投手三振率28.5%，90 mph以下僅18%"
+ },
+ "simpleRegression": {
+  "description": "本研究以打數預測球員安打數，分析線性關係。",
+  "caseTitle": "FanGraphs打擊產出分析",
+  "caseExplanation": "FanGraphs分析顯示，打數是預測安打數最直接的變項。2023年賽季500打數以上的打者，打數可解釋安打數86%的變異，斜率接近聯盟平均打擊率0.248。",
+  "caseUrl": "https://www.fangraphs.com/",
+  "findings": "簡單迴歸R²=0.86，斜率0.248(等於打擊率)，500打數約124安打"
+ },
+ "multipleRegression": {
+  "description": "本研究建立預測球員WAR值的多元迴歸模型，包含多項打擊與守備指標。",
+  "caseTitle": "Baseball-Reference WAR計算解析",
+  "caseExplanation": "Baseball-Reference的bWAR計算整合多項指標。分析顯示wOBA(加權上壘率)、守備得分(dRS)和跑壘得分共同解釋WAR的72%變異。wOBA是最重要的預測因子。",
+  "caseUrl": "https://www.baseball-reference.com/about/war_explained.shtml",
+  "findings": "多元迴歸R²=0.72，wOBA β=0.58，守備β=0.24，跑壘β=0.18"
+ },
+ "ttest": {
+  "description": "本研究比較日間比賽與夜間比賽對棒球選手打擊表現的影響。",
+  "caseTitle": "ESPN棒球分析：日夜場表現差異",
+  "caseExplanation": "ESPN分析MLB數據發現，夜間比賽的全聯盟打擊率(.268)略高於日間(.258)。專家認為這與夜間燈光條件下投手握球點較難辨識、以及日間眩光影響視線有關。",
+  "caseUrl": "https://www.espn.com/mlb/",
+  "findings": "夜間打擊率.268±.042，日間.258±.038，差異.010，p<0.05"
+ },
+ "anova": {
+  "description": "本研究分析不同守備位置球員在打擊能力上的差異。",
+  "caseTitle": "FanGraphs守備位置與打擊力量分析",
+  "caseExplanation": "FanGraphs分析顯示，不同守備位置的打擊能力有顯著差異。2023年數據：外野手平均OPS為.768，內野手.712，捕手.672。這反映球隊對不同位置的打擊期望差異。",
+  "caseUrl": "https://www.fangraphs.com/leaders/positional-power-rankings",
+  "findings": "外野手OPS .768±.086，內野手.712±.078，捕手.672±.092，F=16.8, p<0.001"
+ },
+ "chisquare": {
+  "description": "本研究分析投手慣用手與被打類型的關聯性。",
+  "caseTitle": "Inside Edge左右投手被打分布分析",
+  "caseExplanation": "Inside Edge數據顯示，左投手被拉打(pull)比例(28%)低於右投手(35%)。這與打者比例(右打者佔多數)和左投手的天然優勢有關，影響守備布陣策略。",
+  "caseUrl": "https://www.insideedge.com/",
+  "findings": "左投被拉打28%，右投35%，χ²=18.6, p<0.001"
+ }
+}

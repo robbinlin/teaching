@@ -1,0 +1,474 @@
+[
+ {
+  "sport": "tennis",
+  "method": "descriptive",
+  "status": "replaced",
+  "description": "描述賽普勒斯某網球學院 16 名青少年男子網球選手的身體組成、體能與正拍球速基本特徵。",
+  "case": {
+   "title": "青少年網球選手體能、身體測量與擊球球速的關係",
+   "explanation": "Parpa 等人（2023）測量 27 名青少年網球選手（男 16、女 11）的身體組成、跑步機最大攝氧量、垂直跳與正拍、反拍、發球球速。男子選手身高 177.50±6.06 cm、最大攝氧量 59.55±11.46 mL/kg/min、正拍球速 139.00±13.69 km/h。",
+   "findings": "男子（n=16）：身高 177.50±6.06 cm、體重 71.06±9.35 kg、體脂 15.00±3.41%、VO2max 59.55±11.46 mL/kg/min、CMJ 41.29±5.16 cm、正拍球速 139.00±13.69 km/h",
+   "citation": "Parpa, K., Michaelides, M., Petrov, D., Kyrillou, C., & Paludo, A. C. (2023). Relationship between physical performance, anthropometric measurements and stroke velocity in youth tennis players. Sports, 11(1), 7. https://doi.org/10.3390/sports11010007",
+   "doi": "10.3390/sports11010007",
+   "url": "https://doi.org/10.3390/sports11010007"
+  },
+  "evidence": [
+   "A total of 27 youth tennis players (male = 16, age: 15.69 ± 1.70 years; female = 11, age: 15.82 ± 1.40 years) belonging to the same tennis academy volunteered to participate in the study.",
+   "Height (cm)\t172.30 ± 8.823\t177.50 ± 6.06\t164.73 ± 6.42 *",
+   "Weight (kg)\t67.87 ± 8.95\t71.06 ± 9.35\t63.23 ± 6.11 *",
+   "Body fat (%)\t20.19 ± 7.50\t15.00 ± 3.41\t27.74 ± 4.82 *",
+   "CMJ (cm)\t36.02 ± 8.03\t41.29 ± 5.16\t28.37 ± 4.37*",
+   "VO2max (mL/kg/min)\t54.45 ± 10.94\t59.55 ± 11.46\t47.03 ± 3.45 *",
+   "Forehand (km/h)\t132.96 ± 13.41\t139.00 ± 13.69\t124.18 ± 6.59 *"
+  ],
+  "spec": {
+   "n": 16,
+   "vars": [
+    {
+     "name": "height",
+     "label": "身高 (cm)",
+     "mean": 177.5,
+     "sd": 6.06,
+     "decimals": 1,
+     "min": 160,
+     "max": 195
+    },
+    {
+     "name": "weight",
+     "label": "體重 (kg)",
+     "mean": 71.06,
+     "sd": 9.35,
+     "decimals": 1,
+     "min": 50,
+     "max": 95
+    },
+    {
+     "name": "bodyfat",
+     "label": "體脂率 (%)",
+     "mean": 15.0,
+     "sd": 3.41,
+     "decimals": 1,
+     "min": 6,
+     "max": 26
+    },
+    {
+     "name": "vo2max",
+     "label": "最大攝氧量 (mL/kg/min)",
+     "mean": 59.55,
+     "sd": 11.46,
+     "decimals": 1,
+     "min": 35,
+     "max": 85
+    },
+    {
+     "name": "cmj",
+     "label": "反向動作跳 (cm)",
+     "mean": 41.29,
+     "sd": 5.16,
+     "decimals": 1,
+     "min": 28,
+     "max": 55
+    },
+    {
+     "name": "forehand",
+     "label": "正拍球速 (km/h)",
+     "mean": 139.0,
+     "sd": 13.69,
+     "decimals": 1,
+     "min": 105,
+     "max": 170
+    }
+   ]
+  },
+  "assumed": [
+   "min/max 為依平均±約3SD 設定的合理範圍，論文未報告各變項全距。"
+  ],
+  "notes": "原案例連結（https://www.atptour.com/en/stats）是網站首頁或統計索引頁，不是特定研究或報告；抓取頁面後找不到 findings 中的具體數字（部分網站阻擋自動抓取，但連結本身即非可查證的出處），判定無法查證，替換為同儕審查文獻。 未採用論文中男子發球球速（174.69 ± 1.92 km/h），因其 SD 與全體 SD（17.62）明顯不一致，疑為表格誤植。"
+ },
+ {
+  "sport": "tennis",
+  "method": "correlation",
+  "status": "replaced",
+  "description": "探討青少年男子網球選手的身高與正拍擊球球速之間的相關。",
+  "case": {
+   "title": "青少年男子網球選手身高與正拍球速的相關",
+   "explanation": "Parpa 等人（2023）以 Pearson 相關分析 16 名青少年男子選手，發現身高與正拍球速呈顯著正相關（r = 0.58），握力與正拍球速的相關更高（r = 0.70）。",
+   "findings": "男子 n=16；身高 177.50±6.06 cm；正拍球速 139.00±13.69 km/h；身高與正拍球速 r = 0.58（p<0.05）",
+   "citation": "Parpa, K., Michaelides, M., Petrov, D., Kyrillou, C., & Paludo, A. C. (2023). Relationship between physical performance, anthropometric measurements and stroke velocity in youth tennis players. Sports, 11(1), 7. https://doi.org/10.3390/sports11010007",
+   "doi": "10.3390/sports11010007",
+   "url": "https://doi.org/10.3390/sports11010007"
+  },
+  "evidence": [
+   "Pearson's correlation coefficient revealed that forehand velocity was significantly correlated with height (r = 0.58) and handgrip strength (right hand: r = 0.68; left hand: r = 0.57)",
+   "Height (cm)\t0.60 *\t0.46\t0.58 *\t0.19\t0.30\t0.29",
+   "Height (cm)\t172.30 ± 8.823\t177.50 ± 6.06\t164.73 ± 6.42 *",
+   "Forehand (km/h)\t132.96 ± 13.41\t139.00 ± 13.69\t124.18 ± 6.59 *"
+  ],
+  "spec": {
+   "n": 16,
+   "x": {
+    "name": "height",
+    "label": "身高 (cm)",
+    "mean": 177.5,
+    "sd": 6.06,
+    "decimals": 1,
+    "min": 160,
+    "max": 195
+   },
+   "y": {
+    "name": "forehand",
+    "label": "正拍球速 (km/h)",
+    "mean": 139.0,
+    "sd": 13.69,
+    "decimals": 1,
+    "min": 105,
+    "max": 170
+   },
+   "r": 0.58
+  },
+  "assumed": [
+   "min/max 為合理範圍設定，非論文報告值。"
+  ],
+  "notes": "原案例連結（https://www.tennisabstract.com/）是網站首頁或統計索引頁，不是特定研究或報告；抓取頁面後找不到 findings 中的具體數字（部分網站阻擋自動抓取，但連結本身即非可查證的出處），判定無法查證，替換為同儕審查文獻。 摘要中握力相關為 0.68，但 Table 4 相對握力（kg/BMI）為 0.70；本案例只使用身高–正拍 r = 0.58（摘要與表格一致）。"
+ },
+ {
+  "sport": "tennis",
+  "method": "simpleRegression",
+  "status": "replaced",
+  "description": "以藥球推擲（shot put）距離預測男子網球選手的平均發球速度。",
+  "case": {
+   "title": "藥球推擲距離預測網球發球速度",
+   "explanation": "Sánchez-Pay 等人（2021）測試 15 名西班牙全國級與職業級男子選手，藥球推擲距離與平均發球速度相關 r = 0.932，單一預測模型可解釋 87% 的發球速度變異（R² = 0.869）。",
+   "findings": "n=15；藥球推擲與平均發球速度 r = 0.932，R² = 0.869，F = 85.640，p<0.001",
+   "citation": "Sánchez-Pay, A., Ramón-Llin, J., Martínez-Gallego, R., Sanz-Rivas, D., Sánchez-Alcaraz, B. J., & Frutos, S. (2021). Fitness testing in tennis: Influence of anthropometric characteristics, physical performance, and functional test on serve velocity in professional players. PLoS ONE, 16(11), e0259497. https://doi.org/10.1371/journal.pone.0259497",
+   "doi": "10.1371/journal.pone.0259497",
+   "url": "https://doi.org/10.1371/journal.pone.0259497"
+  },
+  "evidence": [
+   "In the main model for all players, MBT shot put explained 87% of service velocity (r = 0.932, r^2^ = 0.869, p < 0.001).",
+   "Model 1\t0.932\t0.869\t0.858\t85.640\t< 0.001",
+   "Players were classified according to their level of competition in two groups: professional level (PL) (n = 7; ranking = 300–900 ATP Ranking) and national level (NL) (n = 8; ranking = 400–900 Spanish National Ranking).",
+   "MBT Shot put (m)\t12.19 (3.03)\t12 (1.14)",
+   "Avg. Service velocity (km·h-1)\t169.63 (20.95)\t172.84 (12.91)"
+  ],
+  "spec": {
+   "n": 15,
+   "x": {
+    "name": "mbt_shot",
+    "label": "藥球推擲距離 (m)",
+    "mean": 12.1,
+    "sd": 2.27,
+    "decimals": 2,
+    "min": 6,
+    "max": 18
+   },
+   "y": {
+    "name": "serve_vel",
+    "label": "平均發球速度 (km/h)",
+    "mean": 171.13,
+    "sd": 17.14,
+    "decimals": 1,
+    "min": 120,
+    "max": 220
+   },
+   "r": 0.932
+  },
+  "assumed": [
+   "論文只分組報告平均數與標準差（全國級 n=8、職業級 n=7），全體 n=15 的平均數與標準差（藥球 12.10±2.27 m；發球 171.13±17.14 km/h）是依兩組數據合併計算而得，非論文直接報告。",
+   "min/max 為合理範圍設定。"
+  ],
+  "notes": "原案例連結（https://www.espn.com/tennis/）是網站首頁或統計索引頁，不是特定研究或報告；抓取頁面後找不到 findings 中的具體數字（部分網站阻擋自動抓取，但連結本身即非可查證的出處），判定無法查證，替換為同儕審查文獻。 原文摘要寫 sixteen players，但方法與表格均為 15 人（8+7），本案例採 n=15。"
+ },
+ {
+  "sport": "tennis",
+  "method": "multipleRegression",
+  "status": "replaced",
+  "description": "以藥球推擲距離與前臂長度共同預測男子網球選手的平均發球速度。",
+  "case": {
+   "title": "藥球推擲與前臂長度預測發球速度的多元迴歸",
+   "explanation": "Sánchez-Pay 等人（2021）以逐步多元迴歸分析 15 名男子選手，藥球推擲（β = 0.733）與前臂長度（β = 0.312）共同解釋 92.5% 的發球速度變異（R² = 0.925）。",
+   "findings": "n=15；R = 0.962，R² = 0.925，調整後 R² = 0.913，F = 74.861；藥球推擲 β = 0.733，前臂 β = 0.312；與發球速度相關：藥球 r = 0.932、前臂 r = 0.780",
+   "citation": "Sánchez-Pay, A., Ramón-Llin, J., Martínez-Gallego, R., Sanz-Rivas, D., Sánchez-Alcaraz, B. J., & Frutos, S. (2021). Fitness testing in tennis: Influence of anthropometric characteristics, physical performance, and functional test on serve velocity in professional players. PLoS ONE, 16(11), e0259497. https://doi.org/10.1371/journal.pone.0259497",
+   "doi": "10.1371/journal.pone.0259497",
+   "url": "https://doi.org/10.1371/journal.pone.0259497"
+  },
+  "evidence": [
+   "In addition, a second model with MBT shot put and forearm parameter explained 93% of service velocity for all players (r = 0.962, r^2^ = 0.925, p < 0.001).",
+   "Model 2\t0.962\t0.925\t0.913\t74.861\t< 0.001",
+   "MBT shot put\t\t\t0.733\t7.170\t< 0.001",
+   "Forearm\t\t\t0.312\t3.052\t0.010",
+   "Forearm (cm)\t0.858\t0.006\t0.607\t0.148\t0.780\t0.001",
+   "MBT Shot put (m)\t0.983\t<0.001\t0.825\t0.022\t0.932\t<0.001",
+   "Forearm (cm)\t27.79 (1.81)\t28.4 (1.43)"
+  ],
+  "spec": {
+   "n": 15,
+   "y": {
+    "name": "serve_vel",
+    "label": "平均發球速度 (km/h)",
+    "mean": 171.13,
+    "sd": 17.14,
+    "decimals": 1,
+    "min": 120,
+    "max": 220
+   },
+   "x": [
+    {
+     "name": "mbt_shot",
+     "label": "藥球推擲距離 (m)",
+     "mean": 12.1,
+     "sd": 2.27,
+     "decimals": 2,
+     "min": 6,
+     "max": 18
+    },
+    {
+     "name": "forearm",
+     "label": "前臂長度 (cm)",
+     "mean": 28.07,
+     "sd": 1.62,
+     "decimals": 1,
+     "min": 24,
+     "max": 32
+    }
+   ],
+   "corr": [
+    [
+     1,
+     0.64,
+     0.932
+    ],
+    [
+     0.64,
+     1,
+     0.78
+    ],
+    [
+     0.932,
+     0.78,
+     1
+    ]
+   ]
+  },
+  "assumed": [
+   "藥球推擲與前臂長度之間的相關（0.64）論文未報告；是由論文報告的兩個標準化 β（0.733、0.312）與兩者對發球速度的相關（0.932、0.780）反推而得，代入後隱含 R² ≈ 0.926，與報告值 0.925 一致。",
+   "三個變項的全體平均數與標準差由兩組（n=8、n=7）數據合併計算。",
+   "min/max 為合理範圍設定。"
+  ],
+  "notes": "原案例連結（https://www.tennis-data.co.uk/）是網站首頁或統計索引頁，不是特定研究或報告；抓取頁面後找不到 findings 中的具體數字（部分網站阻擋自動抓取，但連結本身即非可查證的出處），判定無法查證，替換為同儕審查文獻。 樣本僅 15 人，教學時可提醒學生小樣本多元迴歸的過度配適風險。"
+ },
+ {
+  "sport": "tennis",
+  "method": "ttest",
+  "status": "replaced",
+  "description": "比較青少年男子與女子網球選手的正拍擊球球速差異。",
+  "case": {
+   "title": "青少年網球選手正拍球速的性別差異",
+   "explanation": "Parpa 等人（2023）以獨立樣本 t 檢定比較 16 名男子與 11 名女子青少年選手，男子正拍球速（139.00±13.69 km/h）顯著高於女子（124.18±6.59 km/h），t(25) = 3.75，d = 1.38。",
+   "findings": "男 139.00±13.69 km/h（n=16）vs 女 124.18±6.59 km/h（n=11）；t(25) = 3.75，d = 1.38，p<0.05",
+   "citation": "Parpa, K., Michaelides, M., Petrov, D., Kyrillou, C., & Paludo, A. C. (2023). Relationship between physical performance, anthropometric measurements and stroke velocity in youth tennis players. Sports, 11(1), 7. https://doi.org/10.3390/sports11010007",
+   "doi": "10.3390/sports11010007",
+   "url": "https://doi.org/10.3390/sports11010007"
+  },
+  "evidence": [
+   "For court tests, significant differences were demonstrated in the male and female tennis players' forehand (t(25)= 3.75, d = 1.38, p < 0.05)",
+   "Forehand (km/h)\t132.96 ± 13.41\t139.00 ± 13.69\t124.18 ± 6.59 *",
+   "Male and female players were compared using the independent samples t-test."
+  ],
+  "spec": {
+   "group": {
+    "name": "group",
+    "label": "性別",
+    "levels": [
+     {
+      "code": 1,
+      "label": "男子"
+     },
+     {
+      "code": 2,
+      "label": "女子"
+     }
+    ]
+   },
+   "y": {
+    "name": "forehand",
+    "label": "正拍球速 (km/h)",
+    "decimals": 1,
+    "min": 95,
+    "max": 175
+   },
+   "groups": [
+    {
+     "mean": 139.0,
+     "sd": 13.69,
+     "n": 16
+    },
+    {
+     "mean": 124.18,
+     "sd": 6.59,
+     "n": 11
+    }
+   ]
+  },
+  "assumed": [
+   "min/max 為合理範圍設定。"
+  ],
+  "notes": "原案例連結（https://www.wimbledon.com/）是網站首頁或統計索引頁，不是特定研究或報告；抓取頁面後找不到 findings 中的具體數字（部分網站阻擋自動抓取，但連結本身即非可查證的出處），判定無法查證，替換為同儕審查文獻。 兩組 SD 差異大，可讓學生練習看 Levene 檢定與 Welch 校正。"
+ },
+ {
+  "sport": "tennis",
+  "method": "anova",
+  "status": "replaced",
+  "description": "比較匈牙利菁英青少年網球選手四個組別（U14 女、U14 男、U18 女、U18 男）的發球速度差異。",
+  "case": {
+   "title": "菁英青少年網球選手不同年齡性別組的發球速度",
+   "explanation": "Dobos 等人（2021）以 10 項場地測驗評估 160 名匈牙利菁英青少年選手（四組各 40 人）。發球速度由 U14 女子 128.62 km/h 到 U18 男子 174.60 km/h 遞增。",
+   "findings": "U14 女 128.62±18.42、U14 男 140.52±17.07、U18 女 152.00±10.31、U18 男 174.60±13.8 km/h；各組 n=40",
+   "citation": "Dobos, K., Novak, D., & Barbaros, P. (2021). Neuromuscular fitness is associated with success in sport for elite female, but not male tennis players. International Journal of Environmental Research and Public Health, 18(12), 6512. https://doi.org/10.3390/ijerph18126512",
+   "doi": "10.3390/ijerph18126512",
+   "url": "https://doi.org/10.3390/ijerph18126512"
+  },
+  "evidence": [
+   "The 160 participants, who were elite Hungarian junior tennis players (aged 11-17), were separated into four groups within this study, and 10 different types of field tests were used.",
+   "mean ± SD = 12.44 + 1.35 years (boys U14, n = 40); mean ± SD = 12.50 + 1.37 years (girls U14, n = 40); mean ± SD = 16.16 + 1.57 years (boys U18, n = 40); and mean ± SD = 16.24 + 1.67 years (girls U18, n = 40).",
+   "S (km/h)\t128.62 ± 18.42\t87.00–176.00\t140.52 ± 17.07\t110.00–175.00\t152.00 ± 10.31\t133.00–169.00\t174.60 ± 13.8\t144.00–211"
+  ],
+  "spec": {
+   "group": {
+    "name": "group",
+    "label": "組別",
+    "levels": [
+     {
+      "code": 1,
+      "label": "U14 女子"
+     },
+     {
+      "code": 2,
+      "label": "U14 男子"
+     },
+     {
+      "code": 3,
+      "label": "U18 女子"
+     },
+     {
+      "code": 4,
+      "label": "U18 男子"
+     }
+    ]
+   },
+   "y": {
+    "name": "serve_vel",
+    "label": "發球速度 (km/h)",
+    "decimals": 1,
+    "min": 87,
+    "max": 211
+   },
+   "groups": [
+    {
+     "mean": 128.62,
+     "sd": 18.42,
+     "n": 40
+    },
+    {
+     "mean": 140.52,
+     "sd": 17.07,
+     "n": 40
+    },
+    {
+     "mean": 152.0,
+     "sd": 10.31,
+     "n": 40
+    },
+    {
+     "mean": 174.6,
+     "sd": 13.8,
+     "n": 40
+    }
+   ]
+  },
+  "assumed": [
+   "min/max 取自論文 Table 2 各組全距的最小值（87.00）與最大值（211）。"
+  ],
+  "notes": "原案例連結（https://www.atptour.com/）是網站首頁或統計索引頁，不是特定研究或報告；抓取頁面後找不到 findings 中的具體數字（部分網站阻擋自動抓取，但連結本身即非可查證的出處），判定無法查證，替換為同儕審查文獻。 論文本身只報告各組描述統計與 Spearman 相關，並未執行 ANOVA；本案例借用其四組資料作為單因子 ANOVA 練習情境，F 值需由學生自行計算，不可宣稱為論文結果。四組同時混合年齡與性別，可延伸為二因子 ANOVA。"
+ },
+ {
+  "sport": "tennis",
+  "method": "chisquare",
+  "status": "replaced",
+  "description": "分析大滿貫男子單打四強前後賽事中，場地類型（紅土、草地、硬地）與來回球數長度（短、中、長）的關聯。",
+  "case": {
+   "title": "大滿貫男單場地類型與回合長度的關聯",
+   "explanation": "Prieto-Lage 等人（2023）分析 2021 年法網、溫網、美網八強後共 4,669 分。短回合（0–4 拍）在三種場地都佔多數（64.9%、77.4%、68.8%），紅土的中、長回合比例較高，場地與回合長度關聯顯著（χ² = 74.200，p < .001）。",
+   "findings": "紅土 短1078/中359/長223；草地 1257/254/112；硬地 954/250/182；χ² = 74.200，p = .000",
+   "citation": "Prieto-Lage, I., Paramés-González, A., Torres-Santos, D., Argibay-González, J. C., Reguera-López-de-la-Osa, X., & Gutiérrez-Santiago, A. (2023). Match analysis and probability of winning a point in elite men's singles tennis. PLoS ONE, 18(9), e0286076. https://doi.org/10.1371/journal.pone.0286076",
+   "doi": "10.1371/journal.pone.0286076",
+   "url": "https://doi.org/10.1371/journal.pone.0286076"
+  },
+  "evidence": [
+   "A total of 4,669 points were analysed on three different court surfaces from the final rounds (from the quarter-finals onwards) of three of the four Grand Slam tournaments in the 2021 season.",
+   "RALLY LENGHT\tLN\t223\t13,4\t112\t6,9\t182\t13,1\tχ2 = 74,200",
+   "\tMD\t359\t21,6\t254\t15,7\t250\t18,0\tp = .000",
+   "\tSH\t1078\t64,9\t1257\t77,4\t954\t68,8\t",
+   "Short rally (0–4 shots).",
+   "Medium rally (5–8 shots).",
+   "Long rally (9+ shots)."
+  ],
+  "spec": {
+   "row": {
+    "name": "surface",
+    "label": "場地類型",
+    "levels": [
+     {
+      "code": 1,
+      "label": "紅土（法網）"
+     },
+     {
+      "code": 2,
+      "label": "草地（溫網）"
+     },
+     {
+      "code": 3,
+      "label": "硬地（美網）"
+     }
+    ]
+   },
+   "col": {
+    "name": "rally",
+    "label": "回合長度",
+    "levels": [
+     {
+      "code": 1,
+      "label": "短（0–4 拍）"
+     },
+     {
+      "code": 2,
+      "label": "中（5–8 拍）"
+     },
+     {
+      "code": 3,
+      "label": "長（9 拍以上）"
+     }
+    ]
+   },
+   "counts": [
+    [
+     1078,
+     359,
+     223
+    ],
+    [
+     1257,
+     254,
+     112
+    ],
+    [
+     954,
+     250,
+     182
+    ]
+   ]
+  },
+  "assumed": [],
+  "notes": "原案例連結（https://www.hawkeyeinnovations.com/）是網站首頁或統計索引頁，不是特定研究或報告；抓取頁面後找不到 findings 中的具體數字（部分網站阻擋自動抓取，但連結本身即非可查證的出處），判定無法查證，替換為同儕審查文獻。 次數為論文 Table 2 原始計數，三列合計 1660、1623、1386 與原文各賽事分數一致。注意：同一場比賽的分數並非完全獨立，可在課堂討論卡方獨立性假設。"
+ }
+]

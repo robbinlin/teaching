@@ -1,0 +1,51 @@
+{
+ "descriptive": {
+  "description": "本研究測量菁英羽球選手的專項體能與技術表現數據。",
+  "caseTitle": "BWF世界羽聯菁英選手體能報告",
+  "caseExplanation": "BWF世界羽聯公布頂尖選手數據。平均殺球速度男子400+ km/h，移位時間0.42秒(4公尺)，VO2max約55 ml/kg/min。Viktor Axelsen殺球速度曾達426 km/h創世界紀錄。",
+  "caseUrl": "https://bwfbadminton.com/",
+  "findings": "殺球速度332±28 km/h，移位0.42±0.06秒，VO2max 52.4±4.8"
+ },
+ "correlation": {
+  "description": "本研究探討羽球選手上肢爆發力與殺球速度的相關性。",
+  "caseTitle": "羽球科學：藥球投擲與殺球速度",
+  "caseExplanation": "馬來西亞羽球學院研究發現，藥球投擲距離與殺球速度呈強正相關(r=0.76)。投擲距離每增加1公尺，殺球速度約提升18 km/h。上肢爆發力訓練是提升殺球的關鍵。",
+  "caseUrl": "https://www.badmintonmalaysia.org.my/",
+  "findings": "藥球投擲與殺球速度r=0.76，投擲12.4m對應殺球328 km/h"
+ },
+ "simpleRegression": {
+  "description": "本研究以握力預測羽球選手的殺球速度。",
+  "caseTitle": "中國羽球隊握力與殺球分析",
+  "caseExplanation": "中國羽球隊體能數據顯示握力可預測殺球速度。簡單迴歸R²=0.38，握力每增加1kg，殺球速度約提升4.2 km/h。頂尖選手握力普遍達45kg以上。",
+  "caseUrl": "http://www.badminton.org.cn/",
+  "findings": "簡單迴歸R²=0.38，握力1kg≈殺球4.2 km/h，40kg握力約336 km/h"
+ },
+ "multipleRegression": {
+  "description": "本研究建立羽球選手比賽表現的多元預測模型。",
+  "caseTitle": "BWF世界巡迴賽勝率預測模型",
+  "caseExplanation": "BWF分析世界巡迴賽數據，建立勝率預測模型。移位速度、殺球準確率和失誤率共同解釋勝率58%的變異。失誤率是最重要因子(β=-0.42)。",
+  "caseUrl": "https://bwfbadminton.com/results-ranking/",
+  "findings": "多元迴歸R²=0.58，失誤率β=-0.42，殺球準確率β=0.34"
+ },
+ "ttest": {
+  "description": "本研究比較增強式訓練對羽球選手殺球速度的影響。",
+  "caseTitle": "丹麥羽球隊增強訓練效果研究",
+  "caseExplanation": "丹麥羽球隊實施8週增強式訓練。實驗組殺球速度(342 km/h)顯著高於對照組(318 km/h)，進步7.5%。增強式訓練有效提升上肢爆發力和殺球速度。",
+  "caseUrl": "https://www.badmintondenmark.com/",
+  "findings": "實驗組342±26 km/h，對照組318±28 km/h，差異7.5%，p<0.01"
+ },
+ "anova": {
+  "description": "本研究分析羽球不同打法類型選手在技術特徵上的差異。",
+  "caseTitle": "BWF打法風格技術分析",
+  "caseExplanation": "BWF技術分析顯示，不同打法選手的殺球比例有顯著差異。進攻型選手殺球比例(42%)顯著高於防守型(28%)和控制型(32%)。進攻型選手多採用主動壓制策略。",
+  "caseUrl": "https://bwfbadminton.com/",
+  "findings": "進攻型殺球42±8%，控制型32±7%，防守型28±6%，F=16.8"
+ },
+ "chisquare": {
+  "description": "本研究分析羽球得分類型與比賽階段的關聯性。",
+  "caseTitle": "世錦賽關鍵分得分類型分析",
+  "caseExplanation": "BWF世錦賽數據顯示，得分類型與比賽階段有顯著關聯。關鍵分(19-19以後)時殺球得分比例(48%)高於一般分(38%)。頂尖選手在關鍵時刻更敢於進攻。",
+  "caseUrl": "https://bwfbadminton.com/bwf-world-championships/",
+  "findings": "得分類型與階段χ²=22.6, p<0.001，關鍵分殺球48%"
+ }
+}

@@ -1,0 +1,443 @@
+[
+ {
+  "sport": "boxing",
+  "method": "descriptive",
+  "status": "replaced",
+  "description": "本研究描述中國國家隊女子拳擊選手（備戰巴黎奧運）的基礎體能，包含最大肌力、垂直跳、30 公尺衝刺與六角跳敏捷測驗。",
+  "case": {
+   "title": "中國女子拳擊國家隊選手體能特徵（整合式神經肌肉訓練前測）",
+   "explanation": "Niu 等人（2024）以 37 名中國女子拳擊國家隊選手為對象，進行 3 週整合式神經肌肉訓練。訓練前的基礎體能為臥推 1RM 57.89±7.65 kg、深蹲 1RM 77.70±7.94 kg、垂直跳 32.23±5.19 cm。",
+   "findings": "N=37（前測）：臥推 1RM 57.89±7.65 kg；深蹲 1RM 77.70±7.94 kg；垂直跳 32.23±5.19 cm；30 m 衝刺 4.80±0.23 s；1 分鐘六角跳 64.75±7.39 次",
+   "citation": "Niu, Z., Huang, Z., Zhao, G., & Chen, C. (2024). Impact of three weeks of integrative neuromuscular training on the athletic performance of elite female boxers. PeerJ, 12, e18311. https://doi.org/10.7717/peerj.18311",
+   "doi": "10.7717/peerj.18311",
+   "url": "https://doi.org/10.7717/peerj.18311"
+  },
+  "evidence": [
+   "Thirty-seven female boxers (Age: 26.00 ± 3.11 years; mean height 171 ± 7 cm; mean weight 62.86 ± 9.08 kg; training experience 9.37 ± 2.31 years) from the Chinese women’s boxing team who were preparing for the Paris Olympic Games volunteered to participate in the study.",
+   "Test Indicator Pre-test Post-test ES Change/%",
+   "Bench press (kg) 57.89 ± 7.65 66.91 ± 10.55",
+   "Squat (kg) 77.70 ± 7.94 100.97 ± 12.39",
+   "Vertical jump (cm) 32.23 ± 5.19 36.99 ± 5.82",
+   "30 m sprint (s) 4.80 ± 0.23 4.70 ± 0.20",
+   "1-minute hexagonal jump 64.75 ± 7.39 78.40 ± 6.25"
+  ],
+  "spec": {
+   "n": 37,
+   "vars": [
+    {
+     "name": "bench",
+     "label": "臥推 1RM (kg)",
+     "mean": 57.89,
+     "sd": 7.65,
+     "decimals": 1,
+     "min": 30
+    },
+    {
+     "name": "squat",
+     "label": "深蹲 1RM (kg)",
+     "mean": 77.7,
+     "sd": 7.94,
+     "decimals": 1,
+     "min": 40
+    },
+    {
+     "name": "vjump",
+     "label": "垂直跳 (cm)",
+     "mean": 32.23,
+     "sd": 5.19,
+     "decimals": 1,
+     "min": 15
+    },
+    {
+     "name": "sprint30",
+     "label": "30 公尺衝刺 (秒)",
+     "mean": 4.8,
+     "sd": 0.23,
+     "decimals": 2,
+     "min": 4
+    },
+    {
+     "name": "hexjump",
+     "label": "1 分鐘六角跳 (次)",
+     "mean": 64.75,
+     "sd": 7.39,
+     "decimals": 0,
+     "min": 30
+    }
+   ]
+  },
+  "assumed": [
+   "min 下限為避免不合理值而設定；變項間相關論文未報告，模擬時視為獨立。"
+  ],
+  "notes": "原 caseUrl 僅為官網／首頁（已實際開啟或嘗試開啟），頁面可見文字中找不到原 findings 的任何數字，判定 replace。 數據取自訓練前測（Pre-test）欄位。"
+ },
+ {
+  "sport": "boxing",
+  "method": "correlation",
+  "status": "replaced",
+  "description": "本研究探討菁英業餘拳擊選手下肢（腿部溫蓋特）與上肢（手臂曲柄溫蓋特）無氧平均功率之間的相關。",
+  "case": {
+   "title": "菁英業餘拳擊選手無氧能力剖析",
+   "explanation": "Venckunas 等人（2024）讓 12 名立陶宛菁英業餘拳擊選手完成跑步、上肢與下肢溫蓋特、打沙包等全力測驗。下肢溫蓋特絕對平均功率與上肢溫蓋特絕對平均功率呈高度正相關（r = 0.782）。",
+   "findings": "n=12；腿部溫蓋特平均功率 719.9±107.5 W；手臂曲柄溫蓋特平均功率 404.7±90.7 W；r = 0.782 (p < 0.01)",
+   "citation": "Venckunas, T., Bruzas, V., Snieckus, A., Stasiule, L., Kniubaite, A., Mickevicius, M., Kamandulis, S., & Stasiulis, A. (2024). Anaerobic performance profiling in elite amateur boxers. Sports, 12(9), 231. https://doi.org/10.3390/sports12090231",
+   "doi": "10.3390/sports12090231",
+   "url": "https://doi.org/10.3390/sports12090231"
+  },
+  "evidence": [
+   "Twelve male amateur boxers (mean ± SD, range: age, 21.9 ± 4.1, 18–30 years; height, 185.1 ± 7.7, 171–197 cm; body mass, 84.2 ± 14.8, 67.0–109.2 kg)",
+   "[表1 WA 列] Mean power, W 404.7 ** 90.7 285.9–570.8",
+   "[表1 WL 列] Mean power, W 719.9 107.5 595.0–889.5",
+   "Table 4 Correlations between variables of Wingate arm crank test and Wingate cycling test (* p < 0.05; ** p < 0.01).",
+   "[表4 Wingate Cycling test 列；第三欄為 Wingate Arm Crank Test 的 Absolute MP] Absolute MP 0.613 * 0.277 0.782 ** 0.477 0.395 0.033",
+   "Absolute mean power during Wingate leg test was significantly correlated with the absolute PP and absolute MP during WA, while the other parameters were not related (Table 4)."
+  ],
+  "spec": {
+   "n": 12,
+   "x": {
+    "name": "leg_mp",
+    "label": "腿部溫蓋特平均功率 (W)",
+    "mean": 719.9,
+    "sd": 107.5,
+    "decimals": 1,
+    "min": 400
+   },
+   "y": {
+    "name": "arm_mp",
+    "label": "手臂溫蓋特平均功率 (W)",
+    "mean": 404.7,
+    "sd": 90.7,
+    "decimals": 1,
+    "min": 200
+   },
+   "r": 0.782
+  },
+  "assumed": [
+   "min 下限為避免不合理值而設定。"
+  ],
+  "notes": "原 caseUrl 僅為官網／首頁（已實際開啟或嘗試開啟），頁面可見文字中找不到原 findings 的任何數字，判定 replace。 論文報告的實際範圍：腿 595.0–889.5 W、手臂 285.9–570.8 W；樣本僅 12 人。"
+ },
+ {
+  "sport": "boxing",
+  "method": "simpleRegression",
+  "status": "replaced",
+  "description": "本研究以菁英男子拳擊選手慣用腿膝伸肌在 240°/s 的相對峰值力矩，預測反向跳高度。",
+  "case": {
+   "title": "菁英拳擊選手膝關節等速肌力與反向跳表現的關係",
+   "explanation": "Chen 等人（2023）以 13 名菁英男子拳擊選手進行等速膝關節測試與反向跳。慣用腿膝伸肌 240°/s 相對峰值力矩可解釋反向跳高度 42.8% 的變異（R² = 0.428，p = 0.015）。",
+   "findings": "N=13；慣用腿膝伸肌 240°/s 相對峰值力矩 1.56±0.25 Nm/kg；反向跳 37.67±4.51 cm；r = 0.654；R² = 0.428；F = 8.217；p = 0.015",
+   "citation": "Chen, C., Ali, Z., Rehman Rashid, M. A., Samethanovna, M. U., Wu, G., Mukhametkali, S., & Dilnur, T. (2023). Relationship between isokinetic strength of the knee joint and countermovement jump performance in elite boxers. PeerJ, 11, e16521. https://doi.org/10.7717/peerj.16521",
+   "doi": "10.7717/peerj.16521",
+   "url": "https://doi.org/10.7717/peerj.16521"
+  },
+  "evidence": [
+   "Thirteen elite male boxers (25.15 ± 3.98 years; mean height 1.72 ± 0.04 m; mean weight 61.82 ± 10.46 kg; training years 11.56 ± 2.67 years) volunteered to participate in the present study.",
+   "[表1 欄位：Knee extensors D, ND; Knee flexors D, ND] 240°/s (Nm/kg) 1.56 ± 0.25^a^ 1.60 ± 0.32^a^ 1.30 ± 0.16 1.22 ± 0.24",
+   "CMJ (cm) 37.67 ± 4.51",
+   "RPTextensorD240 0.654 0.015",
+   "The peak torque of knee extensors at 240°/s in the dominant leg (R^2^ = 0.428, F = 8.217, p = 0.015) accounted for 42.8% of CMJ height."
+  ],
+  "spec": {
+   "n": 13,
+   "x": {
+    "name": "rpt240",
+    "label": "膝伸肌相對峰值力矩 240°/s (Nm/kg)",
+    "mean": 1.56,
+    "sd": 0.25,
+    "decimals": 2,
+    "min": 0.8
+   },
+   "y": {
+    "name": "cmj",
+    "label": "反向跳高度 (cm)",
+    "mean": 37.67,
+    "sd": 4.51,
+    "decimals": 1,
+    "min": 20
+   },
+   "r": 0.654
+  },
+  "assumed": [
+   "min 下限為避免不合理值而設定。"
+  ],
+  "notes": "原 caseUrl 僅為官網／首頁（已實際開啟或嘗試開啟），頁面可見文字中找不到原 findings 的任何數字，判定 replace。 注意：該論文摘要寫「r = 0.73」，但內文表 4 與迴歸結果為 r = 0.654／R² = 0.428（0.654² ≈ 0.428），本案例採表 4 數值。論文方法段寫以力矩為依變項，但結果段以力矩解釋 CMJ 變異，本案例以 CMJ 為結果變項。"
+ },
+ {
+  "sport": "boxing",
+  "method": "multipleRegression",
+  "status": "replaced",
+  "description": "本研究以訓練年資、自我效能與自我控制預測中國拳擊選手的攻擊行為。",
+  "case": {
+   "title": "拳擊選手自我效能與攻擊行為：自我控制的中介角色",
+   "explanation": "Chen 等人（2019）調查 414 名中國專業拳擊選手。自我效能與攻擊行為呈負相關（r = −0.313），自我控制與攻擊行為的負相關更強（r = −0.602），結構方程模型顯示自我控制完全中介自我效能對攻擊行為的影響。",
+   "findings": "N=414；訓練年資 3.89±2.73 年；自我效能 3.47±0.62；自我控制 3.69±0.46；攻擊行為 2.23±0.57；與攻擊行為 r：年資 −0.089、自我效能 −0.313、自我控制 −0.602",
+   "citation": "Chen, X., Zhang, G., Yin, X., Li, Y., Cao, G., Gutiérrez-García, C., & Guo, L. (2019). The relationship between self-efficacy and aggressive behavior in boxers: The mediating role of self-control. Frontiers in Psychology, 10, 212. https://doi.org/10.3389/fpsyg.2019.00212",
+   "doi": "10.3389/fpsyg.2019.00212",
+   "url": "https://doi.org/10.3389/fpsyg.2019.00212"
+  },
+  "evidence": [
+   "This relationship is explored through self-reported measures from N = 414 Chinese professional boxers, n = 243 were male and n = 171 were female",
+   "2. Number of years of exercise 3.89 2.73 0.836***",
+   "4. Self-efficacy 3.47 0.62 0.224*** 0.230*** 0.245***",
+   "5. Self-control 3.69 0.46 0.188*** 0.202*** 0.216*** 0.618***",
+   "6. Aggressive behavior 2.23 0.57 -0.119* -0.089 -0.101* -0.313*** -0.602***",
+   "Self-control had a full mediating effect on the relationship between self-efficacy and aggressive behavior."
+  ],
+  "spec": {
+   "n": 414,
+   "y": {
+    "name": "aggression",
+    "label": "攻擊行為 (平均分)",
+    "mean": 2.23,
+    "sd": 0.57,
+    "decimals": 2,
+    "min": 1,
+    "max": 5
+   },
+   "x": [
+    {
+     "name": "train_yrs",
+     "label": "訓練年資 (年)",
+     "mean": 3.89,
+     "sd": 2.73,
+     "decimals": 1,
+     "min": 0
+    },
+    {
+     "name": "self_eff",
+     "label": "自我效能 (1–5 分)",
+     "mean": 3.47,
+     "sd": 0.62,
+     "decimals": 2,
+     "min": 1,
+     "max": 5
+    },
+    {
+     "name": "self_ctrl",
+     "label": "自我控制 (1–5 分)",
+     "mean": 3.69,
+     "sd": 0.46,
+     "decimals": 2,
+     "min": 1,
+     "max": 5
+    }
+   ],
+   "corr": [
+    [
+     1,
+     0.23,
+     0.202,
+     -0.089
+    ],
+    [
+     0.23,
+     1,
+     0.618,
+     -0.313
+    ],
+    [
+     0.202,
+     0.618,
+     1,
+     -0.602
+    ],
+    [
+     -0.089,
+     -0.313,
+     -0.602,
+     1
+    ]
+   ]
+  },
+  "assumed": [
+   "論文以結構方程模型分析，未報告此三預測變項的多元迴歸；相關矩陣全部取自論文表 3，屬教學情境改編。依矩陣推算之標準化 β 約為 0.02、0.09、−0.66，R² 約 0.37（僅供教師核對，非論文結果）。",
+   "攻擊行為量表上下限（1–5）論文未明確說明，為設定值；自我效能與自我控制論文說明為 5 點量表。"
+  ],
+  "notes": "原 caseUrl 僅為官網／首頁（已實際開啟或嘗試開啟），頁面可見文字中找不到原 findings 的任何數字，判定 replace。 自我控制 SD：論文表 3 為 0.46，內文寫 0.62，本案例採表 3。自我效能在控制自我控制後幾乎無獨立效果，正好對應論文的「完全中介」結論。"
+ },
+ {
+  "sport": "boxing",
+  "method": "ttest",
+  "status": "replaced",
+  "description": "本研究比較職業等級與業餘等級大學男子拳擊選手刺拳（jab）的水平加速度。",
+  "case": {
+   "title": "穿戴式感測器分析拳擊出拳加速度與足底壓力分布",
+   "explanation": "Sha 與 Chiu（2026）以手套慣性感測器與壓力鞋墊比較 12 名職業等級與 12 名業餘等級大學拳擊選手。職業組刺拳平均水平加速度顯著高於業餘組（t = 2.97，p = 0.007，Cohen's d = 1.23）。",
+   "findings": "刺拳平均水平加速度：職業組 1.96±0.81 m/s²（n=12），業餘組 1.22±0.30 m/s²（n=12）；t = 2.97，p = 0.007，d = 1.23",
+   "citation": "Sha, L., & Chiu, W. H. (2026). Wearable sensor-based analysis of punch acceleration and plantar pressure distribution in boxing. Sensors, 26(9), 2707. https://doi.org/10.3390/s26092707",
+   "doi": "10.3390/s26092707",
+   "url": "https://doi.org/10.3390/s26092707"
+  },
+  "evidence": [
+   "A total of 24 male collegiate boxers were recruited for this study. Based on competitive level and training background, the participants were assigned to a professional group and an amateur group, with 12 athletes in each group.",
+   "Table 2 Mean horizontal acceleration (x-axis) during punching (m/s^2^).",
+   "Jab 1.96 ± 0.81 1.22 ± 0.30 2.97 0.007 ** 1.23 [0.25, 2.18]",
+   "The professional group demonstrated significantly greater acceleration during jab punching (t = 2.97, p = 0.007), with a large effect size (Cohen’s d = 1.23, 95% CI [0.25, 2.18])."
+  ],
+  "spec": {
+   "group": {
+    "name": "group",
+    "label": "組別",
+    "levels": [
+     {
+      "code": 1,
+      "label": "職業等級"
+     },
+     {
+      "code": 2,
+      "label": "業餘等級"
+     }
+    ]
+   },
+   "y": {
+    "name": "jab_acc",
+    "label": "刺拳平均水平加速度 (m/s²)",
+    "decimals": 2,
+    "min": 0
+   },
+   "groups": [
+    {
+     "mean": 1.96,
+     "sd": 0.81,
+     "n": 12
+    },
+    {
+     "mean": 1.22,
+     "sd": 0.3,
+     "n": 12
+    }
+   ]
+  },
+  "assumed": [
+   "min 下限 0 為避免負值而設定。"
+  ],
+  "notes": "原 caseUrl 僅為官網／首頁（已實際開啟或嘗試開啟），頁面可見文字中找不到原 findings 的任何數字，判定 replace。 兩組變異數差異大（0.81 vs 0.30），可用於講解 Levene 檢定與 Welch 校正。本研究在國立清華大學（台灣）通過倫理審查。"
+ },
+ {
+  "sport": "boxing",
+  "method": "anova",
+  "status": "replaced",
+  "description": "本研究比較線性導向肌力體能訓練、旋轉導向肌力體能訓練與一般拳擊訓練三組，8 週後後手鉤拳衝擊功率進步量的差異。",
+  "case": {
+   "title": "專項肌力體能訓練對拳擊出拳衝擊功率的影響",
+   "explanation": "Pinto 等人（2026）將拳擊練習者分為線性導向、旋轉導向與對照三組進行 8 週介入（完成者 31 人）。後手鉤拳進步量以旋轉導向組最大（9097 W），單因子變異數分析 F(2, 28) = 13.73，p < 0.001。",
+   "findings": "後手鉤拳衝擊功率變化量（後測−前測）：線性導向組 3532±2930 W (n=8)、旋轉導向組 9097±4971 W (n=12)、對照組 774±2978 W (n=11)；F(2, 28) = 13.73，p < 0.001，ω² = 0.45",
+   "citation": "Pinto, M., Crisóstomo, J., Kirk, C., Abián-Vicén, J., & Monteiro, L. (2026). Effects of specific training programs on punch performance. Sports, 14(5), 194. https://doi.org/10.3390/sports14050194",
+   "doi": "10.3390/sports14050194",
+   "url": "https://doi.org/10.3390/sports14050194"
+  },
+  "evidence": [
+   "The final sample consisted of 8 participants in the LOTG, 12 participants in the ROTG, and 11 participants in the CG (Figure 2).",
+   "Table 6 Between-group differences in punch performance improvements (Δ values) identified via one-way ANOVA.",
+   "Rear Hook (W) 3532 ± 2930 ^b^ 9097 ± 4971 ^a^ 774 ± 2978 ^b^ F_(2, 28)_ = 13.73 <0.001 *** 0.45",
+   "In the between-group analyses of punch impact power improvements (post–pre), one-way ANOVA revealed a significant group effect for the Jab (p = 0.049), Cross (p = 0.039), Lead Hook (p = 0.005), and Rear Hook (p < 0.001) (Table 6)."
+  ],
+  "spec": {
+   "group": {
+    "name": "group",
+    "label": "訓練組別",
+    "levels": [
+     {
+      "code": 1,
+      "label": "線性導向訓練組"
+     },
+     {
+      "code": 2,
+      "label": "旋轉導向訓練組"
+     },
+     {
+      "code": 3,
+      "label": "對照組"
+     }
+    ]
+   },
+   "y": {
+    "name": "rhook_gain",
+    "label": "後手鉤拳衝擊功率進步量 (W)",
+    "decimals": 0
+   },
+   "groups": [
+    {
+     "mean": 3532,
+     "sd": 2930,
+     "n": 8
+    },
+    {
+     "mean": 9097,
+     "sd": 4971,
+     "n": 12
+    },
+    {
+     "mean": 774,
+     "sd": 2978,
+     "n": 11
+    }
+   ]
+  },
+  "assumed": [],
+  "notes": "原 caseUrl 僅為官網／首頁（已實際開啟或嘗試開啟），頁面可見文字中找不到原 findings 的任何數字，判定 replace。 結果變項為進步量（可為負值），不設下限。論文討論段將後手鉤拳 ω² 寫為 0.47，表 6 為 0.45，本案例採表 6。受試者為一般拳館的男性拳擊練習者（非菁英）。"
+ },
+ {
+  "sport": "boxing",
+  "method": "chisquare",
+  "status": "replaced",
+  "description": "本研究分析職業拳擊與綜合格鬥（MMA）比賽中發生眼部傷害後，是否需要醫師許可才能再出賽的比例差異。",
+  "case": {
+   "title": "綜合格鬥與拳擊比賽的眼部與臉部創傷比較",
+   "explanation": "Chang 等人（2024）分析美國內華達州運動委員會 2000–2020 年的拳擊與 MMA 比賽紀錄。拳擊的 733 件眼傷中 227 件（30.97%）需醫師許可才能再出賽，MMA 的 369 件中有 166 件（44.99%），差異達顯著（p < 0.0001）。",
+   "findings": "拳擊眼傷 733 件，需醫師許可 227 件（30.97%）；MMA 眼傷 369 件，需醫師許可 166 件（44.99%）；p < 0.0001；MMA 相對拳擊 OR = 1.823",
+   "citation": "Chang, C. C., Saifee, M., Ton, L., Ashraf, D., Winn, B. J., Kersten, R., Vagefi, M. R., Deiner, M., & Grob, S. R. (2024). Eye trauma in mixed martial arts and boxing. Ophthalmic Plastic and Reconstructive Surgery, 40(1), 75–87. https://doi.org/10.1097/IOP.0000000000002510",
+   "doi": "10.1097/IOP.0000000000002510",
+   "url": "https://doi.org/10.1097/IOP.0000000000002510"
+  },
+  "evidence": [
+   "During the study period from 2000–2020, there were a total of 4313 boxing contests and 2704 MMA contests.",
+   "For boxing contestants, 227 of 733 eye injuries (30.97%) required physician clearance before the next fight, while in MMA, 166 of 369 eye injuries (44.99%) warranted physician clearance (p<0.0001).",
+   "MMA contestants had an OR 1.823 (95% CI 1.408–2.359) for requiring physician evaluation following an eye injury compared to boxing contestants."
+  ],
+  "spec": {
+   "row": {
+    "name": "sport",
+    "label": "運動項目",
+    "levels": [
+     {
+      "code": 1,
+      "label": "拳擊"
+     },
+     {
+      "code": 2,
+      "label": "綜合格鬥 (MMA)"
+     }
+    ]
+   },
+   "col": {
+    "name": "clearance",
+    "label": "需醫師許可再出賽",
+    "levels": [
+     {
+      "code": 1,
+      "label": "需要"
+     },
+     {
+      "code": 2,
+      "label": "不需要"
+     }
+    ]
+   },
+   "counts": [
+    [
+     227,
+     506
+    ],
+    [
+     166,
+     203
+    ]
+   ]
+  },
+  "assumed": [
+   "「不需要」欄由總數減去需要者算得（733−227=506；369−166=203），屬直接換算。"
+  ],
+  "notes": "原 caseUrl 僅為官網／首頁（已實際開啟或嘗試開啟），頁面可見文字中找不到原 findings 的任何數字，判定 replace。 觀察單位為眼傷事件而非選手。原案例的「種子選手 × KO 率」無法查證；本案例改為拳擊 vs. MMA 的比較，若只要拳擊內部比較，可用同篇表 1 的勝負方式次數（KO 392、TKO 1599 等）。"
+ }
+]

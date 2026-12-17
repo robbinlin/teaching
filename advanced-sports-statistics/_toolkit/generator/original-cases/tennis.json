@@ -1,0 +1,51 @@
+{
+ "descriptive": {
+  "description": "本研究分析職業網球選手的發球與比賽表現數據。",
+  "caseTitle": "ATP/WTA官方統計數據庫",
+  "caseExplanation": "ATP官方數據顯示，男子選手平均一發速度215 km/h、一發得分率72%、破發點挽救率62%。Djokovic一發得分率達78%創歷史紀錄。女子平均一發速度175 km/h。",
+  "caseUrl": "https://www.atptour.com/en/stats",
+  "findings": "男子一發速度215±18 km/h，一發得分率72±6%，破發挽救62±12%"
+ },
+ "correlation": {
+  "description": "本研究探討網球選手發球速度與ACE數的相關性。",
+  "caseTitle": "Tennis Abstract發球與ACE分析",
+  "caseExplanation": "Tennis Abstract分析ATP數據，發現一發速度與ACE數呈強正相關(r=0.78)。發球速度每快5 km/h，場均ACE數約增加1.2個。大砲型發球是現代男網的重要武器。",
+  "caseUrl": "https://www.tennisabstract.com/",
+  "findings": "一發速度與ACE數r=0.78，220 km/h發球對應場均8.5個ACE"
+ },
+ "simpleRegression": {
+  "description": "本研究以非受迫性失誤數預測比賽勝負。",
+  "caseTitle": "ESPN網球失誤分析",
+  "caseExplanation": "ESPN分析大滿貫數據，發現非受迫性失誤數可解釋勝負32%的變異。失誤數越少，獲勝機率越高。費德勒生涯非受迫失誤率僅18%，是歷史最低之一。",
+  "caseUrl": "https://www.espn.com/tennis/",
+  "findings": "簡單迴歸R²=0.32，失誤每減少5個，勝率提升約8%"
+ },
+ "multipleRegression": {
+  "description": "本研究建立網球選手比賽表現的多元預測模型。",
+  "caseTitle": "Tennis Insight勝率預測模型",
+  "caseExplanation": "Tennis Insight建立勝率預測模型。一發得分率、二發得分率和接發回球得分率共同解釋勝率68%的變異。一發得分率是最重要因子(β=0.48)。",
+  "caseUrl": "https://www.tennis-data.co.uk/",
+  "findings": "多元迴歸R²=0.68，一發得分率β=0.48，接發β=0.32"
+ },
+ "ttest": {
+  "description": "本研究比較不同場地對網球選手發球表現的影響。",
+  "caseTitle": "溫網vs法網發球差異分析",
+  "caseExplanation": "比較草地(溫網)與紅土(法網)發球數據，發現溫網一發速度(218 km/h)顯著高於法網(208 km/h)。草地彈跳低促使選手採用更積極的發球策略。",
+  "caseUrl": "https://www.wimbledon.com/",
+  "findings": "溫網一發218±16 km/h，法網208±14 km/h，差異10 km/h，p<0.001"
+ },
+ "anova": {
+  "description": "本研究分析網球不同場地類型對選手移位模式的影響。",
+  "caseTitle": "ATP三種場地移位距離比較",
+  "caseExplanation": "ATP數據顯示，不同場地的移位距離有顯著差異。紅土場(3420m/場)>硬地(2986m)>草地(2648m)。紅土回合時間長導致移位距離增加。",
+  "caseUrl": "https://www.atptour.com/",
+  "findings": "紅土3420±386m，硬地2986±342m，草地2648±298m，F=28.6"
+ },
+ "chisquare": {
+  "description": "本研究分析網球得分類型與比賽結果的關聯性。",
+  "caseTitle": "Hawk-Eye得分類型分析",
+  "caseExplanation": "Hawk-Eye數據顯示，得分類型與勝負有顯著關聯。制勝分比例高的選手勝率(72%)遠高於主要靠對手失誤得分者(48%)。主動得分能力是致勝關鍵。",
+  "caseUrl": "https://www.hawkeyeinnovations.com/",
+  "findings": "得分類型與勝負χ²=24.6, p<0.001，高制勝分勝率72%"
+ }
+}

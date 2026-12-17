@@ -1,0 +1,424 @@
+[
+ {
+  "sport": "running",
+  "method": "descriptive",
+  "status": "replaced",
+  "description": "本研究以參與 Nike「Breaking2」計畫的世界級男子長跑選手為對象，描述其年齡、身高、體重、最大攝氧峰值及乳酸閾值速度等生理特徵。",
+  "case": {
+   "title": "以兩小時馬拉松配速跑步的生理需求（Nike Breaking2 計畫選手）",
+   "explanation": "研究團隊在 Nike「Breaking 2」計畫中，對 16 名世界級男子長跑選手進行實驗室跑步機漸增負荷測驗與 21.1 km/h 的場地測驗。選手 VO2peak 為 71.0 ± 5.7 mL/kg/min，乳酸閾值與乳酸轉折點分別出現在 18.9 ± 0.4 與 20.2 ± 0.6 km/h。研究推估，59 公斤的跑者要跑進兩小時，需維持約 4.0 L/min（67 mL/kg/min）的攝氧量。",
+   "findings": "n = 16；年齡 29 ± 4 歲；身高 1.72 ± 0.04 m；體重 58.9 ± 3.3 kg；VO2peak 71.0 ± 5.7 mL/kg/min；乳酸閾值速度 18.9 ± 0.4 km/h；乳酸轉折點速度 20.2 ± 0.6 km/h",
+   "citation": "Jones, A. M., Kirby, B. S., Clark, I. E., Rice, H. M., Fulkerson, E., Wylie, L. J., Wilkerson, D. P., Vanhatalo, A., & Wilkins, B. W. (2021). Physiological demands of running at 2-hour marathon race pace. Journal of Applied Physiology, 130(2), 369–379.",
+   "doi": "10.1152/japplphysiol.00647.2020",
+   "url": "https://doi.org/10.1152/japplphysiol.00647.2020"
+  },
+  "evidence": [
+   "On separate days, 16 world-class male distance runners (age, 29 ± 4 yr; height, 1.72 ± 0.04 m; mass, 58.9 ± 3.3 kg) completed an incremental treadmill test for the assessment of V̇O2peak, O2 cost of submaximal running, lactate threshold and lactate turn-point, and a track test during which they ran continuously at 21.1 km/h.",
+   "The laboratory-determined V̇O2peak was 71.0 ± 5.7 mL/kg/min with lactate threshold and lactate turn-point occurring at 18.9 ± 0.4 and 20.2 ± 0.6 km/h, corresponding to 83 ± 5% and 92 ± 3% V̇O2peak, respectively.",
+   "Using the value for O2 cost measured in this study, a sub 2-h marathon would require a 59 kg runner to sustain a V̇O2 of approximately 4.0 L/min or 67 mL/kg/min."
+  ],
+  "spec": {
+   "n": 16,
+   "vars": [
+    {
+     "name": "age",
+     "label": "年齡 (歲)",
+     "mean": 29,
+     "sd": 4,
+     "decimals": 0,
+     "min": 18
+    },
+    {
+     "name": "height",
+     "label": "身高 (m)",
+     "mean": 1.72,
+     "sd": 0.04,
+     "decimals": 2
+    },
+    {
+     "name": "mass",
+     "label": "體重 (kg)",
+     "mean": 58.9,
+     "sd": 3.3,
+     "decimals": 1
+    },
+    {
+     "name": "vo2peak",
+     "label": "最大攝氧峰值 VO2peak (mL/kg/min)",
+     "mean": 71.0,
+     "sd": 5.7,
+     "decimals": 1
+    },
+    {
+     "name": "lt_speed",
+     "label": "乳酸閾值速度 (km/h)",
+     "mean": 18.9,
+     "sd": 0.4,
+     "decimals": 1
+    },
+    {
+     "name": "ltp_speed",
+     "label": "乳酸轉折點速度 (km/h)",
+     "mean": 20.2,
+     "sd": 0.6,
+     "decimals": 1
+    }
+   ]
+  },
+  "assumed": [
+   "年齡下限 min=18 為產生資料時的合理限制，論文未報告範圍。"
+  ],
+  "notes": "原案例連結（Runner's World Breaking2 回顧文）已 404；原 findings 中 Kipchoge VO2max 約 60、體重 52 kg、身高 167 cm、週跑量 200+ km 等數字無法查證，已全部移除。數字取自 PubMed 摘要（PMID 33151776）。論文為 VO2peak（非 VO2max）。"
+ },
+ {
+  "sport": "running",
+  "method": "correlation",
+  "status": "replaced",
+  "description": "本研究探討女性長跑選手的最大攝氧量（VO2max）與馬拉松完賽時間的相關性。",
+  "case": {
+   "title": "女性長跑選手的最大攝氧量與馬拉松成績之關係",
+   "explanation": "研究追蹤 35 名女性長跑選手賽前 12 週的訓練日誌，並在賽前測量 VO2max。VO2max 為 56.5 ± 6.2 ml/kg/min，馬拉松完賽時間平均 227.0 ± 31.6 分鐘，兩者呈負相關（r = -0.65）：VO2max 越高，完賽時間越短。",
+   "findings": "n = 35；VO2max 56.5 ± 6.2 ml/kg/min；馬拉松完賽時間 227.0 ± 31.6 min；r = -0.65",
+   "citation": "Hagan, R. D., Upton, S. J., Duncan, J. J., & Gettman, L. R. (1987). Marathon performance in relation to maximal aerobic power and training indices in female distance runners. British Journal of Sports Medicine, 21(1), 3–7.",
+   "doi": "10.1136/bjsm.21.1.3",
+   "url": "https://doi.org/10.1136/bjsm.21.1.3"
+  },
+  "evidence": [
+   "The purpose of this study was to examine the relationships of marathon performance time (MPT) to maximal aerobic power (VO2 max), physical characteristics, and training indices recorded for 12 weeks prior to a race in 35 female distance runners.",
+   "Physical and aerobic power characteristics (mean +/- S.D.) were: age, 35.7 +/- 8.5 yr; height, 166.4 +/- 5.7 cm; weight, 55.1 +/- 5.7 kg; body fat, 15.7 +/- 5.0%; VO2 max, 56.5 +/- 6.2 ml . kg-1 . min-1. Marathon time for this race averaged 227.0 +/- 31.6 min.",
+   "MPT was positively correlated to body mass index (r = 0.52), and body fat (r = 0.52) but negatively related to VO2 max (r = -0.65)."
+  ],
+  "spec": {
+   "n": 35,
+   "x": {
+    "name": "vo2max",
+    "label": "最大攝氧量 VO2max (ml/kg/min)",
+    "mean": 56.5,
+    "sd": 6.2,
+    "decimals": 1
+   },
+   "y": {
+    "name": "mpt",
+    "label": "馬拉松完賽時間 (分鐘)",
+    "mean": 227.0,
+    "sd": 31.6,
+    "decimals": 1,
+    "min": 140
+   },
+   "r": -0.65
+  },
+  "assumed": [
+   "完賽時間下限 min=140 分鐘為產生資料時的合理限制，論文未報告範圍。"
+  ],
+  "notes": "原案例（BAA 報名資格頁）只是賽事資格說明頁，不含 VO2max、10 公里成績或 r≈-0.75 等數字，判定 replace。替換研究的結果變項是馬拉松完賽時間，非 10 公里成績。數字取自 PMC1478599 / PubMed 摘要。本研究同時用於 multipleRegression 案例。"
+ },
+ {
+  "sport": "running",
+  "method": "simpleRegression",
+  "status": "replaced",
+  "description": "本研究以業餘男性跑者的每週跑量（公里）預測半程馬拉松最佳成績（分鐘）。",
+  "case": {
+   "title": "業餘男性跑者半程馬拉松成績的預測因子",
+   "explanation": "研究對 134 名業餘男性跑者進行體能測驗並調查訓練習慣。每週跑量平均 53.1 ± 21.1 公里，半馬最佳成績平均 104.6 ± 16.2 分鐘；每週跑量與半馬成績呈負相關（r = -0.53），跑量越大，完賽時間越短。",
+   "findings": "n = 134；每週跑量 53.1 ± 21.1 km；半馬最佳成績 104.6 ± 16.2 min；r = -0.53（p < 0.001）",
+   "citation": "Nikolaidis, P. T., & Knechtle, B. (2023). Predictors of half-marathon performance in male recreational athletes. EXCLI Journal, 22, 559–566.",
+   "doi": "10.17179/excli2023-6198",
+   "url": "https://doi.org/10.17179/excli2023-6198"
+  },
+  "evidence": [
+   "Participants were male recreational runners (n=134; best HM race time 104.6±16.2 min, number of finished HM races 13.5±18.1, 4.4±1.2 training days per week, training distance 53.1±21.1 km per week, age 44.2±8.7 years, height 176.3±5.8 cm, weight 77.0±9.4 kg, BMI 24.7±2.6 kg.m-2 and BF 17.7±4.1 %)",
+   "HM race time was related largely with the number of weekly training days (r=-0.50, p<0.001) and weekly running distance (r=-0.53, p<0.001)",
+   "Race time (min) in EXP might be calculated (R2=0.63, standard error of the estimate=9.9) using the formula '80.056+2.498×BMI-0.594×VO2max-0.191×weekly training distance in km'"
+  ],
+  "spec": {
+   "n": 134,
+   "x": {
+    "name": "weekly_km",
+    "label": "每週跑量 (km)",
+    "mean": 53.1,
+    "sd": 21.1,
+    "decimals": 1,
+    "min": 5
+   },
+   "y": {
+    "name": "hm_time",
+    "label": "半程馬拉松最佳成績 (分鐘)",
+    "mean": 104.6,
+    "sd": 16.2,
+    "decimals": 1,
+    "min": 70
+   },
+   "r": -0.53
+  },
+  "assumed": [
+   "每週跑量下限 5 km、半馬成績下限 70 分鐘為產生資料時的合理限制（論文分組範圍最快為 73 分鐘），避免出現負值或不合理值。"
+  ],
+  "notes": "原案例（Strava 跑步首頁）沒有任何「週跑量每增加 10 公里進步 15–20 分鐘、R²≈0.35」的數據，判定 replace。替換研究的結果是半程馬拉松（非全馬）。全文另報告 VO2max r=0.59、BMI r=-0.55，正負號與其迴歸係數方向不一致，故本案例只採用週跑量這一組（方向一致）。數字取自 PMC10390894 全文。"
+ },
+ {
+  "sport": "running",
+  "method": "multipleRegression",
+  "status": "replaced",
+  "description": "本研究以 VO2max、每日平均跑量與訓練配速三個變項預測女性長跑選手的馬拉松完賽時間。",
+  "case": {
+   "title": "女性長跑選手馬拉松成績的多元預測：有氧能力與訓練指標",
+   "explanation": "研究收集 35 名女性長跑選手賽前 12 週訓練日誌與 VO2max。馬拉松時間與 VO2max（r = -0.65）、每日平均跑量（r = -0.77）、訓練配速（r = -0.66）皆呈負相關；以每日跑量與訓練配速建立的預測方程式 R² = 0.68。",
+   "findings": "n = 35；完賽時間 227.0 ± 31.6 min；VO2max 56.5 ± 6.2 ml/kg/min（r = -0.65）；每日平均跑量 13.8 ± 2.4 km（r = -0.77）；訓練配速 187.0 ± 18.0 m/min（r = -0.66）；預測模型 r = 0.82、R² = 0.68、SEE = ±18.4 min",
+   "citation": "Hagan, R. D., Upton, S. J., Duncan, J. J., & Gettman, L. R. (1987). Marathon performance in relation to maximal aerobic power and training indices in female distance runners. British Journal of Sports Medicine, 21(1), 3–7.",
+   "doi": "10.1136/bjsm.21.1.3",
+   "url": "https://doi.org/10.1136/bjsm.21.1.3"
+  },
+  "evidence": [
+   "Physical and aerobic power characteristics (mean +/- S.D.) were: age, 35.7 +/- 8.5 yr; height, 166.4 +/- 5.7 cm; weight, 55.1 +/- 5.7 kg; body fat, 15.7 +/- 5.0%; VO2 max, 56.5 +/- 6.2 ml . kg-1 . min-1. Marathon time for this race averaged 227.0 +/- 31.6 min.",
+   "Records from individual training diaries indicated the runners averaged ... 187.0 +/- 18.0 m . min-1 training pace, 112.2 +/- 32.1 max km . wk-1, 83.1 +/- 23.4 mean km . wk-1, 998.8 +/- 282.6 km . 12 wk-1 and 13.8 +/- 2.4 mean km . day-1.",
+   "MPT was positively correlated to body mass index (r = 0.52), and body fat (r = 0.52) but negatively related to VO2 max (r = -0.65). MPT was also negatively related to ... m . min-1, training pace (r = -0.66), max km . wk-1 (r = -0.70), mean km . wk-1 (r = -0.74), km . 12 wk-1 (r = -0.74), and mean km . day-1 (r = -0.77).",
+   "MPT for our population of runners may be predicted (r = 0.82, R2 = 0.68) by the following equation: MPT, (min) = 449.88 - 7.61 (-/x km.day-1 run) - 0.63 (m.min-1, training pace); SEE = +/- 18.4 min."
+  ],
+  "spec": {
+   "n": 35,
+   "y": {
+    "name": "mpt",
+    "label": "馬拉松完賽時間 (分鐘)",
+    "mean": 227.0,
+    "sd": 31.6,
+    "decimals": 1,
+    "min": 140
+   },
+   "x": [
+    {
+     "name": "vo2max",
+     "label": "最大攝氧量 VO2max (ml/kg/min)",
+     "mean": 56.5,
+     "sd": 6.2,
+     "decimals": 1
+    },
+    {
+     "name": "km_day",
+     "label": "每日平均跑量 (km)",
+     "mean": 13.8,
+     "sd": 2.4,
+     "decimals": 1,
+     "min": 3
+    },
+    {
+     "name": "pace",
+     "label": "訓練配速 (m/min)",
+     "mean": 187.0,
+     "sd": 18.0,
+     "decimals": 1
+    }
+   ],
+   "corr": [
+    [
+     1,
+     0.45,
+     0.6,
+     -0.65
+    ],
+    [
+     0.45,
+     1,
+     0.5,
+     -0.77
+    ],
+    [
+     0.6,
+     0.5,
+     1,
+     -0.66
+    ],
+    [
+     -0.65,
+     -0.77,
+     -0.66,
+     1
+    ]
+   ]
+  },
+  "assumed": [
+   "預測變項之間的相關（VO2max–每日跑量 0.45、VO2max–訓練配速 0.60、每日跑量–訓練配速 0.50）論文摘要未報告，為設定值；其中每日跑量–配速設 0.50，使這兩個變項預測完賽時間的 R² 約 0.69，接近論文報告的 R² = 0.68。矩陣已確認為正定。以此矩陣三個預測變項合計的理論 R² 約 0.74（非論文數字）。",
+   "完賽時間下限 140 分鐘、每日跑量下限 3 km 為產生資料時的合理限制。"
+  ],
+  "notes": "原案例（箱根驛傳官網首頁）沒有 R²≈0.65、β≈0.45 等數字，判定 replace。論文最終方程式只含每日跑量與訓練配速；本案例另加入 VO2max 作為第三個預測變項（其與完賽時間的 r 為論文報告值）。與 correlation 案例為同一篇研究。"
+ },
+ {
+  "sport": "running",
+  "method": "ttest",
+  "status": "replaced",
+  "description": "本研究比較國際級中距離跑者與長距離跑者的最大攝氧量（VO2max，相對體重）差異。",
+  "case": {
+   "title": "菁英中距離與長距離跑者專項的生理決定因素",
+   "explanation": "研究對 40 名中距離與 32 名長距離國際級跑者進行漸增負荷跑步測驗。長距離跑者 VO2max（71.6 ± 5.0 ml/kg/min）顯著高於中距離跑者（65.9 ± 4.5 ml/kg/min），P < 0.001，效果量 d = 1.18。",
+   "findings": "中距離組 n = 40，VO2max 65.9 ± 4.5 ml/kg/min；長距離組 n = 32，VO2max 71.6 ± 5.0 ml/kg/min；P < 0.001，d = 1.18（95% CI 0.68–1.68）",
+   "citation": "Rabadán, M., Díaz, V., Calderón, F. J., Benito, P. J., Peinado, A. B., & Maffulli, N. (2011). Physiological determinants of speciality of elite middle- and long-distance runners. Journal of Sports Sciences, 29(9), 975–982.",
+   "doi": "10.1080/02640414.2011.571271",
+   "url": "https://doi.org/10.1080/02640414.2011.571271"
+  },
+  "evidence": [
+   "Forty middle-distance runners (age 23 ± 4 years, body mass 67.2 ± 5.9 kg, stature 1.80 ± 0.05 m, VO(2max) 65.9 ± 4.5 ml · kg(-1) · min(-1)) and 32 long-distance runners (age 25 ± 4 years, body mass 59.8 ± 5.1 kg, stature 1.73 ± 0.06 m, VO(2max) 71.6 ± 5.0 ml · kg(-1) · min(-1)) competing at international standard performed an incremental running test to exhaustion.",
+   "Long-distance runners presented a higher VO(2max) than middle-distance runners when expressed relative to body mass (P < 0.001, d = 1.18, 95% CI [0.68, 1.68])."
+  ],
+  "spec": {
+   "group": {
+    "name": "group",
+    "label": "組別",
+    "levels": [
+     {
+      "code": 1,
+      "label": "中距離跑者"
+     },
+     {
+      "code": 2,
+      "label": "長距離跑者"
+     }
+    ]
+   },
+   "y": {
+    "name": "vo2max",
+    "label": "最大攝氧量 VO2max (ml/kg/min)",
+    "decimals": 1
+   },
+   "groups": [
+    {
+     "mean": 65.9,
+     "sd": 4.5,
+     "n": 40
+    },
+    {
+     "mean": 71.6,
+     "sd": 5.0,
+     "n": 32
+    }
+   ]
+  },
+  "assumed": [],
+  "notes": "原案例（USATF 首頁）沒有高原訓練 5000 m 進步 18.5±8.2 秒等數字，且找不到對應研究，判定 replace。原情境為「高原 vs 平地訓練」，替換為「中距離 vs 長距離跑者」的獨立樣本比較；若要保留高原訓練情境，需另找含兩組平均、SD、n 的開放研究。數字取自 PubMed 摘要（PMID 21604227），全文非開放取用。"
+ },
+ {
+  "sport": "running",
+  "method": "anova",
+  "status": "replaced",
+  "description": "本研究比較短跑（100 m）、中距離（800 m）與長距離（10,000 m）專項跑者的最大攝氧量差異。",
+  "case": {
+   "title": "從短跑到馬拉松：不同專項跑者在 VO2max 的停留時間",
+   "explanation": "研究以蒙特婁大學場地測驗（UMTT）測量 78 名訓練有素男性跑者的 VO2max，再讓他們跑自己專項的距離。100 m 組 VO2max 為 53.1 ± 5.5、800 m 組 64.6 ± 3.4、10,000 m 組 67.0 ± 6.5 mL/kg/min；10 km 組顯著高於短跑組（p < 0.0001），800 m 組也顯著高於短跑組。",
+   "findings": "100 m 組 n = 13，53.1 ± 5.5；800 m 組 n = 8，64.6 ± 3.4；10,000 m 組 n = 7，67.0 ± 6.5（VO2max, mL/kg/min）；10 km vs 短跑 p < 0.0001",
+   "citation": "Molinari, C. A., Edwards, J., & Billat, V. (2020). Maximal time spent at VO2max from sprint to the marathon. International Journal of Environmental Research and Public Health, 17(24), 9250.",
+   "doi": "10.3390/ijerph17249250",
+   "url": "https://doi.org/10.3390/ijerph17249250"
+  },
+  "evidence": [
+   "The participants’ preferred racing distances were as follows: 100 m (n = 13), 200 m (n = 13), 800 m (n = 8), 1500 m (n = 16), 3000 m (n = 9), 10 km (n = 7), and the marathon (n = 12).",
+   "Table 1 Descriptive physiological responses in UMTT. ... 100 m 13 15.4 ± 1.6 53.1 ± 5.5 ... 800 m 8 19.3 ± 0.7 64.6 ± 3.4 ... 10,000 m 7 19.1 ± 1.8 67.0 ± 6.5 ...",
+   "VO2max was significantly higher in the participants who ran the 10 km than in the sprinters and the 3000 m runners (p < 0.0001 and p < 0.0001, respectively)."
+  ],
+  "spec": {
+   "group": {
+    "name": "group",
+    "label": "專項",
+    "levels": [
+     {
+      "code": 1,
+      "label": "短跑 (100 m)"
+     },
+     {
+      "code": 2,
+      "label": "中距離 (800 m)"
+     },
+     {
+      "code": 3,
+      "label": "長距離 (10,000 m)"
+     }
+    ]
+   },
+   "y": {
+    "name": "vo2max",
+    "label": "最大攝氧量 VO2max (mL/kg/min)",
+    "decimals": 1
+   },
+   "groups": [
+    {
+     "mean": 53.1,
+     "sd": 5.5,
+     "n": 13
+    },
+    {
+     "mean": 64.6,
+     "sd": 3.4,
+     "n": 8
+    },
+    {
+     "mean": 67.0,
+     "sd": 6.5,
+     "n": 7
+    }
+   ]
+  },
+  "assumed": [],
+  "notes": "原案例（NCAA 田徑首頁）沒有長跑 68.4、中距離 58.6、短跑 48.2、F>40 等數字，判定 replace。論文 Table 1 有 7 個距離組，本案例只取 100 m、800 m、10,000 m 三組；Table 1 的 100 m 與 200 m 兩列數值完全相同，且 3000 m 組 VO2max（51.1）反而低於短跑組，教學時可提醒學生原始報告的限制。論文未報告此三組的整體 F 值。數字取自 PMC7763525 全文。"
+ },
+ {
+  "sport": "running",
+  "method": "chisquare",
+  "status": "replaced",
+  "description": "本研究分析初學跑者參加八個月跑步學校期間，性別與下肢運動傷害發生與否的關聯。",
+  "case": {
+   "title": "初學跑者的下肢傷害：發生率、類型與危險因子（前瞻性世代研究）",
+   "explanation": "研究追蹤 349 名參加八個月跑步學校的初學跑者，每三個月篩檢下肢傷害，約半數（173 人，49.9%）發生傷害。受傷組中女性 127 人（74.3%）、未受傷組中女性 142 人（84.5%），女性受傷比例低於男性（p = 0.023）。",
+   "findings": "受傷組 n = 171，女性 127（74.30%）；未受傷組 n = 168，女性 142（84.50%）；p = 0.023（χ² 檢定）；女性 46.70% vs 男性 62.90% 受傷",
+   "citation": "Vlahek, P., & Matijević, V. (2018). Lower extremity injuries in novice runners: Incidence, types, time patterns, sociodemographic and motivational risk factors in a prospective cohort study. Acta Clinica Croatica, 57(1), 31–38.",
+   "doi": "10.20471/acc.2018.57.01.04",
+   "url": "https://doi.org/10.20471/acc.2018.57.01.04"
+  },
+  "evidence": [
+   "When comparing injured and not injured participants, there were significant differences in: ... (ii) proportion of women (74.30% injured vs. 84.50% not injured, p=0.023)",
+   "Table 2 ... Sex (female) 171 127 74.30 168 142 84.50 0.023*",
+   "Also, there was a significant difference in the proportion of injured participants (women 46.70% vs. men 62.90%, relative risk 0.88, 95.00% CI 0.79-0.98)",
+   "Dichotomous variables were summarized as absolute (relative) frequency, and differences were assessed using χ2-test."
+  ],
+  "spec": {
+   "row": {
+    "name": "sex",
+    "label": "性別",
+    "levels": [
+     {
+      "code": 1,
+      "label": "女性"
+     },
+     {
+      "code": 2,
+      "label": "男性"
+     }
+    ]
+   },
+   "col": {
+    "name": "injury",
+    "label": "是否受傷",
+    "levels": [
+     {
+      "code": 1,
+      "label": "受傷"
+     },
+     {
+      "code": 2,
+      "label": "未受傷"
+     }
+    ]
+   },
+   "counts": [
+    [
+     127,
+     142
+    ],
+    [
+     44,
+     26
+    ]
+   ]
+  },
+  "assumed": [
+   "男性人數由表 2 推算：受傷組 171 − 127 女性 = 44 男性；未受傷組 168 − 142 女性 = 26 男性。合計 339 人（總樣本 349 人中 10 人此項無資料）。"
+  ],
+  "notes": "原案例（RunRepeat 傷害調查頁）已 404，原 28% vs 18%、χ²=12.8 無法查證，判定 replace。替換情境由「訓練類型 × 受傷」改為「性別 × 受傷」。論文內百分比有不一致：摘要寫女性 42.9% vs 男性 62.7%，結果段寫 46.70% vs 62.90%；由表 2 次數換算為 127/269 = 47.2% vs 44/70 = 62.9%。spec 採表 2 次數。數字取自 PMC6400356 全文。"
+ }
+]

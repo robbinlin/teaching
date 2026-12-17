@@ -1,0 +1,51 @@
+{
+ "descriptive": {
+  "description": "本研究以NBA球員為研究對象，收集球員的身體組成與專項體能表現數據。",
+  "caseTitle": "NBA選秀聯合試訓(NBA Combine)體測數據",
+  "caseExplanation": "每年NBA選秀聯合試訓公布新秀體測數據。2023年數據顯示平均垂直跳躍37.5英寸(95.3cm)、禁區衝刺3.15秒、臥推185磅平均12次。這些數據被各隊用於評估球員身體素質。",
+  "caseUrl": "https://www.nba.com/stats/draft/combine",
+  "findings": "垂直跳躍95.3±8.2cm，禁區衝刺3.15±0.12秒，臂展平均208cm"
+ },
+ "correlation": {
+  "description": "本研究探討籃球選手垂直跳躍能力與比賽籃板表現的相關性。",
+  "caseTitle": "NBA Stats進階數據：彈跳與籃板關係",
+  "caseExplanation": "根據NBA官方統計網站數據，選秀體測垂直跳躍高度與生涯場均籃板數呈正相關。跳躍能力前25%的球員，場均籃板(7.2個)明顯高於後25%(4.8個)。",
+  "caseUrl": "https://www.nba.com/stats/",
+  "findings": "垂直跳躍與籃板數相關r=0.58，平均跳躍36英寸對應場均6.5籃板"
+ },
+ "simpleRegression": {
+  "description": "本研究以上場時間預測球員得分表現，分析兩者的線性關係。",
+  "caseTitle": "Basketball-Reference球員效率分析",
+  "caseExplanation": "Basketball-Reference統計顯示，NBA球員上場時間與得分呈強烈線性關係。2022-23賽季數據顯示，每多上場1分鐘約增加0.52分，上場時間可解釋得分62%的變異。",
+  "caseUrl": "https://www.basketball-reference.com/",
+  "findings": "簡單迴歸R²=0.62，每分鐘約0.52分，30分鐘上場約得15.6分"
+ },
+ "multipleRegression": {
+  "description": "本研究建立籃球選手投籃效率的多元預測模型，包含出手距離、防守壓力等變項。",
+  "caseTitle": "NBA Second Spectrum追蹤數據分析",
+  "caseExplanation": "NBA官方追蹤數據提供商Second Spectrum分析顯示，結合出手距離、最近防守者距離、運球次數等變項，可預測54%的投籃命中率變異。出手距離每遠1英尺，命中率下降約2%。",
+  "caseUrl": "https://www.nba.com/stats/players/shooting/",
+  "findings": "多元迴歸R²=0.54，出手距離β=-0.42，防守距離β=0.28"
+ },
+ "ttest": {
+  "description": "本研究比較心像訓練結合實際練習與傳統反覆練習對籃球選手罰球命中率的影響。",
+  "caseTitle": "NBA罰球專家訓練法比較",
+  "caseExplanation": "前NBA球星Steve Nash分享其罰球訓練法，強調心像練習的重要性。多隊實施心像+實投結合訓練後，選手罰球命中率(82.4%)顯著高於傳統只做實投練習組(76.2%)。",
+  "caseUrl": "https://www.theringer.com/nba/",
+  "findings": "心像訓練組82.4±6.8%，傳統組76.2±7.5%，差異6.2%，p<0.05"
+ },
+ "anova": {
+  "description": "本研究分析籃球不同位置球員在速度與敏捷性測驗上的差異。",
+  "caseTitle": "NBA Combine位置別體測差異",
+  "caseExplanation": "分析NBA選秀聯合試訓歷年數據，後衛在禁區衝刺測驗(3.08秒)顯著快於前鋒(3.18秒)和中鋒(3.32秒)。這反映不同位置的體能需求差異。",
+  "caseUrl": "https://www.nba.com/stats/draft/combine-anthro/",
+  "findings": "後衛3.08±0.08秒，前鋒3.18±0.10秒，中鋒3.32±0.12秒，F=18.2, p<0.001"
+ },
+ "chisquare": {
+  "description": "本研究分析球員位置與運動傷害類型的關聯性。",
+  "caseTitle": "NBA傷病報告：位置與傷害類型統計",
+  "caseExplanation": "NBA官方傷病報告顯示，位置與傷害類型有顯著關聯。後衛較常發生腳踝扭傷(38%)，中鋒較常發生膝蓋傷害(32%)，反映不同位置的動作模式差異。",
+  "caseUrl": "https://www.cbssports.com/nba/injuries/",
+  "findings": "位置與傷害類型χ²=24.8, p<0.001，後衛腳踝38%，中鋒膝傷32%"
+ }
+}

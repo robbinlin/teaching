@@ -1,0 +1,425 @@
+[
+ {
+  "sport": "baseball",
+  "method": "descriptive",
+  "status": "replaced",
+  "description": "描述台灣職棒球隊選秀測試會（tryout）中64名成年男性投手的身體組成、肩關節活動度與衝刺能力。",
+  "case": {
+   "title": "台灣職棒選秀測試會成年投手的身體與場地測驗特徵",
+   "explanation": "研究在2019年台灣某職棒球隊的選秀測試會中，對64名成年男性投手進行身高、體重、肩關節內外旋活動度、10公尺與30公尺衝刺、蹲跳等測驗，並以逐步多元迴歸預測球速；身高、CMJ比值與衝刺比值等變項可解釋約23%的球速變異（adjusted R²=0.230）。",
+   "findings": "n=64；年齡23.9±2.8歲，身高180.3±5.9 cm，體重81.4±10.9 kg，肩外旋ROM 107.7±7.8°，肩內旋ROM 52.5±11.3°，10 m衝刺1.82±0.08 s，30 m衝刺4.05±0.17 s；迴歸adjusted R²=0.230",
+   "citation": "Huang, J. H., Chen, S.-H., & Chiu, C. H. (2022). Correlation of pitching velocity with anthropometric measurements for adult male baseball pitchers in tryout settings. PLoS ONE, 17(3), e0265525.",
+   "doi": "10.1371/journal.pone.0265525",
+   "url": "https://doi.org/10.1371/journal.pone.0265525"
+  },
+  "evidence": [
+   "A total of 64 Asian adult male pitchers (age: 23.9 ± 2.8 years; height: 180.3 ± 5.9 cm, weight: 81.4 ± 10.9 kg) were recruited during a tryout event in 2019 for a professional baseball team.",
+   "Table 1 Anthropometric, physical parameters and field test results. ... ER_ROM (°) 107.7 7.8; IR_ROM (°) 52.5 11.3; Sprint_10 (sec) 1.82 0.08; Sprint_30 (sec) 4.05 0.17",
+   "Multiple regression indicated a moderate correlation between these tests and pitching velocity (adjusted R2 = 0.230, p = 0.0003)."
+  ],
+  "spec": {
+   "n": 64,
+   "vars": [
+    {
+     "name": "height",
+     "label": "身高 (cm)",
+     "mean": 180.3,
+     "sd": 5.9,
+     "decimals": 1
+    },
+    {
+     "name": "weight",
+     "label": "體重 (kg)",
+     "mean": 81.4,
+     "sd": 10.9,
+     "decimals": 1
+    },
+    {
+     "name": "er_rom",
+     "label": "肩外旋活動度 (度)",
+     "mean": 107.7,
+     "sd": 7.8,
+     "decimals": 1
+    },
+    {
+     "name": "ir_rom",
+     "label": "肩內旋活動度 (度)",
+     "mean": 52.5,
+     "sd": 11.3,
+     "decimals": 1,
+     "min": 0
+    },
+    {
+     "name": "sprint10",
+     "label": "10公尺衝刺 (秒)",
+     "mean": 1.82,
+     "sd": 0.08,
+     "decimals": 2
+    },
+    {
+     "name": "sprint30",
+     "label": "30公尺衝刺 (秒)",
+     "mean": 4.05,
+     "sd": 0.17,
+     "decimals": 2
+    }
+   ]
+  },
+  "assumed": [
+   "min 下限（內旋ROM ≥0）為避免模擬出不合理值而設定，論文未報告。"
+  ],
+  "notes": "原案例連結為 Baseball Savant 首頁，查無 88.5±4.2 mph 等數字，判定 replace。論文 Table 1 有兩列都標成 CMJ_loaded（35.49±5.29 與 42.97±2.83，後者依 CMJ_ratio 0.83 推測應為 unloaded），故未納入 CMJ。論文另述 9 名球速 <130 km/h 者被排除，但迴歸自由度 F(4,59) 與 n=64 相符，表 1 樣本數以 64 計。"
+ },
+ {
+  "sport": "baseball",
+  "method": "correlation",
+  "status": "replaced",
+  "description": "探討高中棒球投手的投球球速與手肘外翻力矩（elbow valgus torque）之間的相關。",
+  "case": {
+   "title": "高中投手球速與手肘外翻力矩的相關",
+   "explanation": "研究評估19名15–18歲男性高中投手，以二維影像分析軀幹側傾並測量球速與手肘最大外翻力矩。球速（33.6±1.8 m/s）與手肘外翻力矩（43.2±8.3 Nm）呈強正相關（r=0.69, p<0.001），顯示球速越快手肘負荷越大。",
+   "findings": "n=19；球速33.6±1.8 m/s，手肘最大外翻力矩43.2±8.3 Nm；r=0.69, p<0.001",
+   "citation": "Tanaka, H., & Kagaya, Y. (2026). Contralateral trunk tilt in high school baseball pitchers: Comparison and relationship with trunk rotational mobility, compensatory lateral flexion, and performance. International Journal of Sports Physical Therapy, 21(8), 746–755.",
+   "doi": "10.26603/001c.165035",
+   "url": "https://doi.org/10.26603/001c.165035"
+  },
+  "evidence": [
+   "This study evaluated 19 male adolescent pitchers (aged 15-18 years) with ≥1 year of experience and no pain or surgical history.",
+   "Performance\tBall velocity (m/s)\t33.6 ± 1.8 ... Elbow peak valgus torque (Nm)\t43.2 ± 8.3",
+   "A statistically significant, strongly positive correlation was observed between ball velocity and elbow valgus torque (r = 0.69, p < 0.001)."
+  ],
+  "spec": {
+   "n": 19,
+   "x": {
+    "name": "velocity",
+    "label": "球速 (m/s)",
+    "mean": 33.6,
+    "sd": 1.8,
+    "decimals": 1
+   },
+   "y": {
+    "name": "valgus",
+    "label": "手肘最大外翻力矩 (Nm)",
+    "mean": 43.2,
+    "sd": 8.3,
+    "decimals": 1,
+    "min": 0
+   },
+   "r": 0.69
+  },
+  "assumed": [],
+  "notes": "原案例連結為 Statcast 搜尋頁，無 r=0.64 等數字，判定 replace。樣本僅 19 人，可提醒學生小樣本相關的不穩定性。同文中 CLT 平均（21.7±20.3°）與分組資料不一致，故未使用該變項。"
+ },
+ {
+  "sport": "baseball",
+  "method": "simpleRegression",
+  "status": "replaced",
+  "description": "以國中投手反向跳（CMJ）的煞車期力量預測其快速球球速。",
+  "case": {
+   "title": "以反向跳煞車力量預測青少年投手球速",
+   "explanation": "研究以測力板測量32名國中男性投手的反向跳，並以雷達槍測快速球球速。絕對煞車力量與球速相關最高（r=0.618），單獨即可解釋38.2%的球速變異，迴歸式為 y = 0.024x + 92.78。",
+   "findings": "n=32；煞車力量763.54±202.94 N，快速球球速111±7.8 km/h；r=0.618，R²=38.2%（adj. 36.1%），y=0.024x+92.78",
+   "citation": "Hsiao, H.-W., & Lee, H.-J. (2026). Countermovement jump analysis as a predictor of overhead pitching velocity in adolescent baseball pitchers. Journal of Human Kinetics, 102, 23–34.",
+   "doi": "10.5114/jhk/211720",
+   "url": "https://doi.org/10.5114/jhk/211720"
+  },
+  "evidence": [
+   "The average fastball velocity was 111 ± 7.8 km/h, ranging from 88 to 122.8 km/h.",
+   "Braking force (N)\t763.54 ± 202.94\t1.18 ± 0.25",
+   "Braking force (N) (x_1_)\t0.618\t38.2 (36.1)\t< 0.001\ty = 0.024x_1_ + 92.78"
+  ],
+  "spec": {
+   "n": 32,
+   "x": {
+    "name": "brake_f",
+    "label": "CMJ煞車力量 (N)",
+    "mean": 763.54,
+    "sd": 202.94,
+    "decimals": 1,
+    "min": 0
+   },
+   "y": {
+    "name": "velocity",
+    "label": "快速球球速 (km/h)",
+    "mean": 111,
+    "sd": 7.8,
+    "decimals": 1,
+    "min": 0
+   },
+   "r": 0.618
+  },
+  "assumed": [],
+  "notes": "原案例連結為 FanGraphs 首頁，查無 R²=0.86 等數字，判定 replace。與 multipleRegression 案例取自同一篇論文（簡單迴歸＝模型1，多元迴歸＝模型2），教學上可前後對照。斜率 r×SDy/SDx=0.618×7.8/202.94≈0.024，與論文迴歸式一致。研究於台灣師大審查（國中投手）。"
+ },
+ {
+  "sport": "baseball",
+  "method": "multipleRegression",
+  "status": "replaced",
+  "description": "以反向跳煞車力量與身高兩個變項共同預測國中投手的快速球球速。",
+  "case": {
+   "title": "煞車力量與身高共同預測青少年投手球速",
+   "explanation": "同一研究以逐步迴歸找出最佳預測組合：CMJ絕對煞車力量加上身高，共可解釋47.0%（adjusted 43.4%）的球速變異，迴歸式為 y = 0.018x₁ + 50.2x₂ + 10.03。兩者與球速的相關分別為 r=0.618 與 r=0.539。",
+   "findings": "n=32；球速111±7.8 km/h，煞車力量763.54±202.94 N（r=0.618），身高1.73±0.05 m（r=0.539）；R²=47.0%（adj. 43.4%）",
+   "citation": "Hsiao, H.-W., & Lee, H.-J. (2026). Countermovement jump analysis as a predictor of overhead pitching velocity in adolescent baseball pitchers. Journal of Human Kinetics, 102, 23–34.",
+   "doi": "10.5114/jhk/211720",
+   "url": "https://doi.org/10.5114/jhk/211720"
+  },
+  "evidence": [
+   "Their mean age was 14.1 ± 0.5 years, with an average body height of 1.73 ± 0.05 m and body mass of 66.1 ± 12.5 kg.",
+   "Braking force (N)\t0.618\t<0.001† ... Body height (m)\t0.539\t0.001†",
+   "Braking force (N) (x_1_) + body height (m) (x_2_)\t0.686\t47.0 (43.4)\t< 0.001\ty = 0.018x_1_ + 50.2x_2_ + 10.03",
+   "The regression analysis revealed that absolute braking force and body height explained 43.3% of the variance in velocity."
+  ],
+  "spec": {
+   "n": 32,
+   "y": {
+    "name": "velocity",
+    "label": "快速球球速 (km/h)",
+    "mean": 111,
+    "sd": 7.8,
+    "decimals": 1,
+    "min": 0
+   },
+   "x": [
+    {
+     "name": "brake_f",
+     "label": "CMJ煞車力量 (N)",
+     "mean": 763.54,
+     "sd": 202.94,
+     "decimals": 1,
+     "min": 0
+    },
+    {
+     "name": "height",
+     "label": "身高 (m)",
+     "mean": 1.73,
+     "sd": 0.05,
+     "decimals": 2
+    }
+   ],
+   "corr": [
+    [
+     1,
+     0.441,
+     0.618
+    ],
+    [
+     0.441,
+     1,
+     0.539
+    ],
+    [
+     0.618,
+     0.539,
+     1
+    ]
+   ]
+  },
+  "assumed": [
+   "煞車力量與身高的相關 r=0.441 論文未報告；由報告的 r(煞車力量,球速)=0.618、r(身高,球速)=0.539 與 R²=0.470，代入兩預測變項 R² 公式反推得到。"
+  ],
+  "notes": "原案例連結 Baseball-Reference WAR 說明頁已開啟確認，頁面無 R²=0.72、β 值或任何迴歸數字，判定 replace。摘要寫 43.3%、表 4 寫 adjusted R²=43.4，兩者為論文本身的小差異。"
+ },
+ {
+  "sport": "baseball",
+  "method": "ttest",
+  "status": "replaced",
+  "description": "比較有與無內側手肘疼痛病史的高中棒球選手，其投球時肩最大外旋角與被動外旋活動度的比值（MER/ER）。",
+  "case": {
+   "title": "手肘內側疼痛史與投球肩外旋比值（MER/ER）",
+   "explanation": "研究比較20名近一個月內曾有內側手肘疼痛的高中棒球選手與20名從未疼痛的選手。疼痛組的 MER/ER 比值（1.52±0.19）顯著高於對照組（1.33±0.23, p=0.008），而 MER 與 ER 各自無顯著差異。",
+   "findings": "疼痛組 MER/ER 1.52±0.19（n=20），對照組 1.33±0.23（n=20），p=0.008",
+   "citation": "Miyashita, K., Urabe, Y., Kobayashi, H., Yokoe, K., Koshida, S., Kawamura, M., & Ida, K. (2008). The role of shoulder maximum external rotation during throwing for elbow injury prevention in baseball players. Journal of Sports Science & Medicine, 7(2), 223–228.",
+   "doi": "",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3761461/"
+  },
+  "evidence": [
+   "Twenty high school baseball players who had experienced the medial elbow pain within the previous month but who were not experiencing the pain on the day of the experiment were recruited (elbow-injured group). Another twenty baseball players who had never experienced the medial elbow pain were also used for testing (control group).",
+   "The ratio of MER to ER was significantly greater in the elbow-injured group (1.52 ± 0.19) than that in the control group (1.33 ± 0.23) (p = 0.008)."
+  ],
+  "spec": {
+   "group": {
+    "name": "group",
+    "label": "組別",
+    "levels": [
+     {
+      "code": 1,
+      "label": "手肘疼痛史組"
+     },
+     {
+      "code": 2,
+      "label": "對照組"
+     }
+    ]
+   },
+   "y": {
+    "name": "mer_er",
+    "label": "MER/ER 比值",
+    "decimals": 2,
+    "min": 0.5
+   },
+   "groups": [
+    {
+     "mean": 1.52,
+     "sd": 0.19,
+     "n": 20
+    },
+    {
+     "mean": 1.33,
+     "sd": 0.23,
+     "n": 20
+    }
+   ]
+  },
+  "assumed": [
+   "y 下限 0.5 為避免模擬出不合理比值而設定。"
+  ],
+  "notes": "原案例連結為 ESPN MLB 首頁，查無日夜場打擊率數字，判定 replace。原論文用 Mann-Whitney 檢定（非 t 檢定），課堂可順帶討論常態假設與無母數替代方法。該期刊 2008 年文章無 DOI，以 PMC 網址（PMID 24149453）作為連結。"
+ },
+ {
+  "sport": "baseball",
+  "method": "anova",
+  "status": "replaced",
+  "description": "比較加拿大魁北克不同年齡層（11U、13U、15U、18U、21U）男性棒球選手的投球速度差異。",
+  "case": {
+   "title": "不同年齡層青少年投手的球速差異",
+   "explanation": "研究測量150名10–22歲男性棒球選手的身體與運動能力，並以 Rapsodo 測快速球球速。單因子變異數分析顯示各年齡層球速差異顯著（F=102.958, p<0.001），由 11U 的 52.60 mph 增加到 21U 的 78.10 mph。",
+   "findings": "11U 52.60±3.15 mph (n=11)；13U 55.40±6.79 (n=53)；15U 66.96±4.45 (n=34)；18U 73.36±4.31 (n=35)；21U 78.10±3.69 (n=14)；F(4,142)=102.958, p<0.001",
+   "citation": "Tremblay, M., Tétreau, C., Corbin-Berrigan, L.-A., & Descarreaux, M. (2022). Anthropometrics, athletic abilities and perceptual-cognitive skills associated with baseball pitching velocity in young athletes aged between 10 and 22 years old. Frontiers in Sports and Active Living, 4, 822454.",
+   "doi": "10.3389/fspor.2022.822454",
+   "url": "https://doi.org/10.3389/fspor.2022.822454"
+  },
+  "evidence": [
+   "Pitching velocity (MPH)\t11U\t11\t52.60\t3.15\n\t13U\t53\t55.40\t6.79\n\t15U\t34\t66.96\t4.45\n\t18U\t35\t73.36\t4.31\n\t21U\t14\t78.10\t3.69\n\tTotal\t147\t64.30\t10.28",
+   "Pitching velocity (MPH)\tBetween groups\t11478.350\t4\t2869.588\t102.958\t<0.001",
+   "The 1-way ANOVA for male athletes showed significant differences across age categories (p < 0.05) for all studied variables."
+  ],
+  "spec": {
+   "group": {
+    "name": "group",
+    "label": "年齡組",
+    "levels": [
+     {
+      "code": 1,
+      "label": "11U"
+     },
+     {
+      "code": 2,
+      "label": "13U"
+     },
+     {
+      "code": 3,
+      "label": "15U"
+     },
+     {
+      "code": 4,
+      "label": "18U"
+     },
+     {
+      "code": 5,
+      "label": "21U"
+     }
+    ]
+   },
+   "y": {
+    "name": "velocity",
+    "label": "快速球球速 (mph)",
+    "decimals": 1,
+    "min": 30
+   },
+   "groups": [
+    {
+     "mean": 52.6,
+     "sd": 3.15,
+     "n": 11
+    },
+    {
+     "mean": 55.4,
+     "sd": 6.79,
+     "n": 53
+    },
+    {
+     "mean": 66.96,
+     "sd": 4.45,
+     "n": 34
+    },
+    {
+     "mean": 73.36,
+     "sd": 4.31,
+     "n": 35
+    },
+    {
+     "mean": 78.1,
+     "sd": 3.69,
+     "n": 14
+    }
+   ]
+  },
+  "assumed": [
+   "y 下限 30 mph 為避免模擬出不合理值而設定。"
+  ],
+  "notes": "原案例連結為 FanGraphs 位置排行頁（嘗試開啟失敗），且所列 OPS±SD 與 F=16.8 為球員層級統計、不像該排行頁會提供的格式，查無出處，判定 replace。各組 SD 差異大（13U 為 6.79），可藉此討論變異數同質性檢定（Levene）與 Welch/Games-Howell。"
+ },
+ {
+  "sport": "baseball",
+  "method": "chisquare",
+  "status": "replaced",
+  "description": "分析大聯盟球員接受肩關節鏡手術後，投手與野手能否重返大聯盟的比例是否不同。",
+  "case": {
+   "title": "大聯盟投手與野手肩關節鏡術後重返大聯盟比例",
+   "explanation": "研究整理1998–2018年接受肩關節鏡手術的134名大聯盟球員。89名投手中54人（60.7%）重返大聯盟，45名野手中35人（77.8%）重返，兩者差異達顯著（P=.048）。",
+   "findings": "投手 54/89（60.7%）重返；野手 35/45（77.8%）重返；P=.048",
+   "citation": "Biagini, E. K., Peebles, L. A., Higgins, M., Stamm, M., Lefante, J. J., & Mulcahey, M. K. (2023). Return to play after shoulder arthroscopy in Major League Baseball pitchers vs position players. Orthopaedic Journal of Sports Medicine, 11(2), 23259671221150782.",
+   "doi": "10.1177/23259671221150782",
+   "url": "https://doi.org/10.1177/23259671221150782"
+  },
+  "evidence": [
+   "Of 134 players, 89 (66.4%) returned to MLB. Fifty-four of 89 pitchers (60.7%) and 35 of 45 position players (77.8%) returned to MLB (P = .048).",
+   "Of 89 pitchers, 54 (60.7%) returned to MLB, while 35 of 45 position players returned (77.8%; P = .0477)."
+  ],
+  "spec": {
+   "row": {
+    "name": "position",
+    "label": "球員類型",
+    "levels": [
+     {
+      "code": 1,
+      "label": "投手"
+     },
+     {
+      "code": 2,
+      "label": "野手"
+     }
+    ]
+   },
+   "col": {
+    "name": "rtp",
+    "label": "重返大聯盟",
+    "levels": [
+     {
+      "code": 1,
+      "label": "是"
+     },
+     {
+      "code": 2,
+      "label": "否"
+     }
+    ]
+   },
+   "counts": [
+    [
+     54,
+     35
+    ],
+    [
+     35,
+     10
+    ]
+   ]
+  },
+  "assumed": [
+   "「否」的次數由總數減去重返人數得到（89−54=35；45−35=10）。"
+  ],
+  "notes": "原案例連結為 Inside Edge 首頁，查無左右投被拉打比例數字，判定 replace。論文正文 P 值為 .0477、摘要為 .048；論文未說明所用檢定（可能為卡方或 Fisher），學生以 Pearson 卡方重算時結果可能略有差異。"
+ }
+]

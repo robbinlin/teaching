@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>練習資料產生器｜高等體育統計</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}
+/*__BASE_CSS__*/
+/*__AUTH_CSS__*/
+.gen-hero{padding-top:22px;padding-bottom:26px}
+.gen-hero h1{font-family:var(--display);font-size:clamp(26px,4vw,38px);margin:8px 0 8px}
+.gen-hero p{color:var(--band-muted);max-width:62ch;margin:0;line-height:1.75}
+.gen-grid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px;align-items:start;padding:24px 0 60px}
+@media (max-width:900px){.gen-grid{grid-template-columns:minmax(0,1fr)}}
+.gen-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.gen-card h2{font-size:16px;margin:0 0 14px}
+.fld{display:grid;gap:6px;margin-bottom:14px}
+.fld label{font-size:13px;color:var(--muted)}
+.fld select,.fld input{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);width:100%;box-sizing:border-box}
+.fld .hint{font-size:12px;color:var(--muted);line-height:1.6}
+.code-row{display:flex;gap:6px}.code-row .btn{white-space:nowrap;flex:none}.code-row input{font-family:var(--mono);font-size:13px;letter-spacing:0;min-width:0}
+.gen-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.scn h3{font-size:15px;margin:0 0 6px}
+.scn p{margin:0 0 10px;line-height:1.8}
+.case{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.case .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--accent);margin-bottom:8px}
+.case .find{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.7;margin:8px 0}
+.case .cite{font-size:13px;color:var(--muted);line-height:1.7;word-break:break-word}
+.case .cite a{color:var(--accent)}
+.sim-note{font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:10px}
+.dict td,.dict th,.prev td,.prev th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;white-space:nowrap}
+.dict th,.prev th{color:var(--muted);font-weight:500;background:var(--soft)}
+.prev td.n{font-family:var(--mono)}.prev th,.prev td{text-align:left}
+.tblx{overflow:auto;border:1px solid var(--line);border-radius:8px;max-height:360px}
+.tblx table{border-collapse:collapse;width:100%}
+.spss-tip{font-size:13px;line-height:1.8}
+.spss-tip code{font-family:var(--mono);background:var(--soft);padding:1px 6px;border-radius:5px}
+.muted{color:var(--muted)}
+.stack>*+*{margin-top:16px}
+</style>
+</head><body>
+<div class="band">
+  <div class="wrap top">
+    <div class="brand"><span class="brand-mark">Advanced Statistics</span><span><strong>高等體育統計</strong><small>國立體育大學 競技與教練科學研究所・林彥光 老師</small></span></div>
+    <a class="top-link" href="../" style="color:var(--band-muted);margin-left:auto">回課程首頁</a>
+  </div>
+  <div class="wrap gen-hero">
+    <span class="label" style="color:var(--band-muted)">練習資料產生器</span>
+    <h1>換一份資料，再練一次</h1>
+    <p>選運動項目與統計方法，就能下載一份可以直接用 SPSS 開啟的 .sav 練習資料。每份資料都依一篇已發表研究報告的平均數、標準差、相關或次數產生，下方附上研究出處。資料為模擬資料，僅供練習。</p>
+  </div>
+</div>
+
+<main class="wrap">
+ <div class="gen-grid">
+  <aside class="gen-card">
+    <h2>資料設定</h2>
+    <div class="fld"><label for="gMethod">統計方法</label><select id="gMethod"></select></div>
+    <div class="fld"><label for="gSport">運動項目</label><select id="gSport"></select></div>
+    <div class="fld"><label for="gN">樣本數</label><input id="gN" type="number" min="10" max="500" step="1"><span class="hint" id="gNHint"></span></div>
+    <div class="fld"><label for="gCode">資料代碼</label>
+      <div class="code-row"><input id="gCode" spellcheck="false" autocomplete="off"><button class="btn" id="gNew" type="button" title="換一份資料">換一份</button></div>
+      <span class="hint">同一個代碼一定產生同一份資料。交作業時請一併寫上代碼，老師貼上代碼就能還原你的資料核對答案。登入後，代碼會跟著你的帳號固定。</span></div>
+    <div class="gen-actions"><button class="btn primary" id="gSav" type="button">下載 .sav</button><button class="btn" id="gCsv" type="button">下載 CSV</button></div>
+  </aside>
+
+  <div class="stack">
+    <section class="gen-card scn" id="scn"></section>
+    <section class="gen-card"><h2>變數說明</h2><div class="tblx" style="max-height:none"><table class="dict" id="dict"></table></div></section>
+    <section class="gen-card"><h2>資料預覽 <span class="muted" id="prevN" style="font-weight:400;font-size:13px"></span></h2><div class="tblx"><table class="prev" id="prev"></table></div></section>
+    <section class="gen-card spss-tip" id="tip"></section>
+  </div>
+ </div>
+</main>
+<script>/*__CASES__*/</script>
+<script>/*__ENGINE__*/</script>
+<script>/*__UI__*/</script>
+<!--__AUTH__-->
+</body></html>

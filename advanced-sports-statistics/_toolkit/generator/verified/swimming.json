@@ -1,0 +1,466 @@
+[
+ {
+  "sport": "swimming",
+  "method": "descriptive",
+  "status": "replaced",
+  "description": "描述葡萄牙國家青少年代表隊 22 名男子短距離自由式選手的身體測量與划水運動學特徵。",
+  "case": {
+   "title": "青少年短距離自由式選手的身體與划水特徵",
+   "explanation": "Morais 等人（2022）測量 38 名國家隊青少年短距離選手（男 22、女 16）的身高、臂展與 25 m 全力自由式的速度、划頻、划距。男子選手臂展 182.81±8.24 cm，第一個划水週期速度 1.63±0.07 m/s、划距 1.91±0.14 m。",
+   "findings": "男子 n=22：體重 68.93±6.99 kg、身高 176.91±5.57 cm、臂展 182.81±8.24 cm、速度 1.63±0.07 m/s、划頻 0.86±0.06 Hz、划距 1.91±0.14 m",
+   "citation": "Morais, J. E., Barbosa, T. M., Nevill, A. M., Cobley, S., & Marinho, D. A. (2022). Understanding the role of propulsion in the prediction of front-crawl swimming velocity and in the relationship between stroke frequency and stroke length. Frontiers in Physiology, 13, 876838. https://doi.org/10.3389/fphys.2022.876838",
+   "doi": "10.3389/fphys.2022.876838",
+   "url": "https://doi.org/10.3389/fphys.2022.876838"
+  },
+  "evidence": [
+   "The participants were 38 swimmers (22 males: 15.92 ± 0.75 years-old, FINA points: 566.77 ± 56.82 in the 100 m freestyle event–short course meter swimming pool; 16 females: 14.99 ± 1.06 years-old",
+   "BM [kg]\t68.93 ± 6.99\t\t\t56.66 ± 5.94",
+   "H [cm]\t176.91 ± 5.57\t\t\t162.63 ± 6.80",
+   "AS [cm]\t182.81 ± 8.24\t\t\t167.56 ± 6.96",
+   "v [m·s^−1^]\t1.63 ± 0.07\t1.63 ± 0.10\t1.62 ± 0.08\t1.43 ± 0.08\t1.43 ± 0.08\t1.41 ± 0.08",
+   "SF [Hz]\t0.86 ± 0.06\t0.86 ± 0.08\t0.86 ± 0.08\t0.81 ± 0.05\t0.81 ± 0.05\t0.82 ± 0.04",
+   "SL [m]\t1.91 ± 0.14\t1.91 ± 0.13\t1.89 ± 0.16\t1.76 ± 0.10\t1.77 ± 0.09\t1.73 ± 0.09"
+  ],
+  "spec": {
+   "n": 22,
+   "vars": [
+    {
+     "name": "mass",
+     "label": "體重 (kg)",
+     "mean": 68.93,
+     "sd": 6.99,
+     "decimals": 1,
+     "min": 50,
+     "max": 90
+    },
+    {
+     "name": "height",
+     "label": "身高 (cm)",
+     "mean": 176.91,
+     "sd": 5.57,
+     "decimals": 1,
+     "min": 160,
+     "max": 195
+    },
+    {
+     "name": "armspan",
+     "label": "臂展 (cm)",
+     "mean": 182.81,
+     "sd": 8.24,
+     "decimals": 1,
+     "min": 160,
+     "max": 205
+    },
+    {
+     "name": "velocity",
+     "label": "游速 (m/s)",
+     "mean": 1.63,
+     "sd": 0.07,
+     "decimals": 2,
+     "min": 1.4,
+     "max": 1.85
+    },
+    {
+     "name": "sf",
+     "label": "划頻 (Hz)",
+     "mean": 0.86,
+     "sd": 0.06,
+     "decimals": 2,
+     "min": 0.68,
+     "max": 1.04
+    },
+    {
+     "name": "sl",
+     "label": "划距 (m)",
+     "mean": 1.91,
+     "sd": 0.14,
+     "decimals": 2,
+     "min": 1.5,
+     "max": 2.35
+    }
+   ]
+  },
+  "assumed": [
+   "速度、划頻、划距採 Table 1 第一個划水週期的數值（論文分三個週期分別報告）。",
+   "min/max 為合理範圍設定。"
+  ],
+  "notes": "原案例連結（https://www.worldaquatics.com/）是網站首頁或統計索引頁，不是特定研究或報告；抓取頁面後找不到 findings 中的具體數字（部分網站阻擋自動抓取，但連結本身即非可查證的出處），判定無法查證，替換為同儕審查文獻。 速度量測為 25 m 全力游中段 15 m 的三個划水週期，不是比賽成績。"
+ },
+ {
+  "sport": "swimming",
+  "method": "correlation",
+  "status": "replaced",
+  "description": "探討國際級女子游泳選手反向動作跳的起跳速度與出發至 5 公尺時間的相關。",
+  "case": {
+   "title": "陸上垂直跳表現與游泳出發 5 公尺時間的相關",
+   "explanation": "García-Ramos 等人（2016）測試 20 名國際級女子選手的陸上跳躍與自由式出發表現。反向動作跳起跳速度（2.344±0.17 m/s）與 5 公尺出發時間（1.77±0.12 s）呈顯著負相關（r = -0.62），即跳得越快、出發越快。",
+   "findings": "n=20；CMJ 起跳速度 2.344±0.17 m/s；5 m 出發時間 1.77±0.12 s；r = -0.62（p<0.01）",
+   "citation": "García-Ramos, A., Tomazin, K., Feriche, B., Strojnik, V., de la Fuente, B., Argüelles-Cienfuegos, J., Strumbelj, B., & Štirn, I. (2016). The relationship between the lower-body muscular profile and swimming start performance. Journal of Human Kinetics, 50, 157–165. https://doi.org/10.1515/hukin-2015-0152",
+   "doi": "10.1515/hukin-2015-0152",
+   "url": "https://doi.org/10.1515/hukin-2015-0152"
+  },
+  "evidence": [
+   "Twenty international level female swimmers (age 15.3 ± 1.6 years, FINA point score 709.6 ± 71.1) performed the track freestyle start.",
+   "The average swim start times were 1.77 ± 0.12 s, 4.83 ± 0.23 s and 8.10 ± 0.37 s at 5 (T5), 10 (T10) and 15 (T15) m, respectively.",
+   "\tTOV (m·s^-1^)\t2.344 ± 0.17\t-0.62^**^\t-0.49^*^\t-0.36"
+  ],
+  "spec": {
+   "n": 20,
+   "x": {
+    "name": "cmj_tov",
+    "label": "反向動作跳起跳速度 (m/s)",
+    "mean": 2.344,
+    "sd": 0.17,
+    "decimals": 3,
+    "min": 1.9,
+    "max": 2.8
+   },
+   "y": {
+    "name": "t5",
+    "label": "出發至 5 m 時間 (s)",
+    "mean": 1.77,
+    "sd": 0.12,
+    "decimals": 2,
+    "min": 1.45,
+    "max": 2.1
+   },
+   "r": -0.62
+  },
+  "assumed": [
+   "min/max 為合理範圍設定。"
+  ],
+  "notes": "原案例連結（https://swimswam.com/）是網站首頁或統計索引頁，不是特定研究或報告；抓取頁面後找不到 findings 中的具體數字（部分網站阻擋自動抓取，但連結本身即非可查證的出處），判定無法查證，替換為同儕審查文獻。 時間越短代表表現越好，負相關代表跳躍能力越好出發越快，教學時可特別說明方向解讀。"
+ },
+ {
+  "sport": "swimming",
+  "method": "simpleRegression",
+  "status": "replaced",
+  "description": "以深蹲一次最大反覆重量（1RM）預測青少年女子游泳選手 50 公尺自由式平均速度。",
+  "case": {
+   "title": "深蹲最大肌力預測 50 公尺自由式速度",
+   "explanation": "Keller 與 Wahl（2025）分析 24 名德國國家級青少年女子選手，逐步迴歸中 50 m 速度只保留深蹲 1RM 一個預測變項（標準化 β = 0.551），解釋 30% 的變異（R² = 0.30）。",
+   "findings": "50 m 模型 n=16；深蹲 1RM 61.9±13.3 kg；50 m 速度 1.84±0.07 m/s；標準化 β = 0.551，R² = 0.30，F = 6.098，p = 0.03",
+   "citation": "Keller, S., & Wahl, P. (2025). Higher relevance of mechanical determinants for short-distance performance and metabolic determinants for middle-distance performance in female adolescent swimmers at national level. Scientific Reports, 15(1), 7132. https://doi.org/10.1038/s41598-025-92056-y",
+   "doi": "10.1038/s41598-025-92056-y",
+   "url": "https://doi.org/10.1038/s41598-025-92056-y"
+  },
+  "evidence": [
+   "50 m (n = 16)\t(Intercept)\t1.657\t0.079\t–\t21.057\t< 0.001\t0.30\t0.25\t6.098\t0.03",
+   "\t1RM_SQ_\t0.003\t0.001\t0.551\t2.469\t0.03\t\t\t\t",
+   "1RM_SQ_ (61.9 ± 13.3 kg) and MPP_BP_ (207 ± 45 W) correlated significantly with 50 (1.84 ± 0.07 m∙s^−1^) and 100 m performance (1.68 ± 0.06 m∙s^−1^) (r ≥ 0.45)"
+  ],
+  "spec": {
+   "n": 16,
+   "x": {
+    "name": "squat_1rm",
+    "label": "深蹲 1RM (kg)",
+    "mean": 61.9,
+    "sd": 13.3,
+    "decimals": 1,
+    "min": 35,
+    "max": 95
+   },
+   "y": {
+    "name": "speed50",
+    "label": "50 m 自由式平均速度 (m/s)",
+    "mean": 1.84,
+    "sd": 0.07,
+    "decimals": 2,
+    "min": 1.65,
+    "max": 2.02
+   },
+   "r": 0.551
+  },
+  "assumed": [
+   "單一預測變項模型的標準化 β 等於 Pearson r，故 r 取 0.551（√0.30 ≈ 0.55，一致）。",
+   "深蹲 1RM（n=20）與 50 m 速度（n=21）的平均±SD 來自 Table 1 描述統計，樣本數與迴歸模型的 n=16 略有不同。",
+   "min/max 為合理範圍設定（Table 1 全距：1RM 37.0–87.5 kg）。"
+  ],
+  "notes": "原案例連結（https://www.usaswimming.org/）是網站首頁或統計索引頁，不是特定研究或報告；抓取頁面後找不到 findings 中的具體數字（部分網站阻擋自動抓取，但連結本身即非可查證的出處），判定無法查證，替換為同儕審查文獻。"
+ },
+ {
+  "sport": "swimming",
+  "method": "multipleRegression",
+  "status": "replaced",
+  "description": "以深蹲 1RM 與臂展共同預測青少年女子游泳選手 100 公尺自由式平均速度。",
+  "case": {
+   "title": "深蹲肌力與臂展預測 100 公尺自由式速度",
+   "explanation": "Keller 與 Wahl（2025）的逐步多元迴歸中，100 m 速度保留深蹲 1RM（β = 0.489）與臂展（β = 0.315）兩個預測變項，共解釋 35% 的變異（R² = 0.35）；中距離則以乳酸閾值等代謝指標為主。",
+   "findings": "100 m 模型 n=18；R² = 0.35，調整後 R² = 0.27，F = 4.104，p = 0.04；深蹲 1RM β = 0.489（p = 0.03），臂展 β = 0.315（p = 0.15）",
+   "citation": "Keller, S., & Wahl, P. (2025). Higher relevance of mechanical determinants for short-distance performance and metabolic determinants for middle-distance performance in female adolescent swimmers at national level. Scientific Reports, 15(1), 7132. https://doi.org/10.1038/s41598-025-92056-y",
+   "doi": "10.1038/s41598-025-92056-y",
+   "url": "https://doi.org/10.1038/s41598-025-92056-y"
+  },
+  "evidence": [
+   "100 m (n = 18)\t(Intercept)\t1.197\t0.235\t–\t5.100\t< 0.001\t0.35\t0.27\t4.104\t0.04",
+   "\t1RM_SQ_\t0.002\t0.001\t0.489\t2.354\t0.03\t\t\t\t",
+   "\tArm span\t0.002\t0.001\t0.315\t1.514\t0.15\t\t\t\t",
+   "Arm span [cm]\t20\t176 ± 9\t164–200\t5.0",
+   "1RM_SQ_ [kg]\t20\t61.9 ± 13.3\t37.0–87.5\t21.5",
+   "Multiple regression explained 33–35% and 61–86% of the variance in short- and middle-distance performance based on 1RM_SQ_ and arm span and LT1, C, and fat percentage, respectively."
+  ],
+  "spec": {
+   "n": 18,
+   "y": {
+    "name": "speed100",
+    "label": "100 m 自由式平均速度 (m/s)",
+    "mean": 1.68,
+    "sd": 0.06,
+    "decimals": 2,
+    "min": 1.52,
+    "max": 1.84
+   },
+   "x": [
+    {
+     "name": "squat_1rm",
+     "label": "深蹲 1RM (kg)",
+     "mean": 61.9,
+     "sd": 13.3,
+     "decimals": 1,
+     "min": 37,
+     "max": 88
+    },
+    {
+     "name": "armspan",
+     "label": "臂展 (cm)",
+     "mean": 176,
+     "sd": 9,
+     "decimals": 1,
+     "min": 164,
+     "max": 200
+    }
+   ],
+   "corr": [
+    [
+     1,
+     0.04,
+     0.5
+    ],
+    [
+     0.04,
+     1,
+     0.33
+    ],
+    [
+     0.5,
+     0.33,
+     1
+    ]
+   ]
+  },
+  "assumed": [
+   "論文的兩兩相關只以圖呈現（Fig. 2–4），沒有文字數值。相關矩陣是由報告的標準化 β（0.489、0.315）與 R²（0.35）反推：預測變項間 r ≈ 0.04，各自與速度的 r ≈ 0.50、0.33；這與文中『1RM_SQ … r ≥ 0.45』及『arm span … r ≥ 0.26』相符，但不是論文直接報告的數字。",
+   "平均±SD 取自 Table 1 描述統計（n=20–24），與迴歸 n=18 不完全相同。",
+   "min/max 取自 Table 1 全距或合理範圍。"
+  ],
+  "notes": "原案例連結（https://www.swimming.org.au/）是網站首頁或統計索引頁，不是特定研究或報告；抓取頁面後找不到 findings 中的具體數字（部分網站阻擋自動抓取，但連結本身即非可查證的出處），判定無法查證，替換為同儕審查文獻。 臂展在模型中不顯著（p = 0.15），可作為『逐步迴歸保留但不顯著』的討論素材。"
+ },
+ {
+  "sport": "swimming",
+  "method": "ttest",
+  "status": "replaced",
+  "description": "比較中國短中距離自由式菁英選手與非菁英選手的身高差異。",
+  "case": {
+   "title": "菁英與非菁英自由式選手的身體測量比較",
+   "explanation": "Pan 等人（2023）測量 254 名短中距離自由式選手（菁英 89、非菁英 165）的 71 項身體測量指標，以 Welch t 檢定比較，菁英選手身高（179±8 cm）高於非菁英選手（176±7 cm），p < 0.001。",
+   "findings": "菁英 179±8 cm（n=89）vs 非菁英 176±7 cm（n=165），Welch t 檢定 p<0.001",
+   "citation": "Pan, Q., Zhu, R., Qiu, J., & Cai, G. (2023). Construction of an anthropometric discriminant model for identification of elite swimmers: An adaptive lasso approach. PeerJ, 11, e14635. https://doi.org/10.7717/peerj.14635",
+   "doi": "10.7717/peerj.14635",
+   "url": "https://doi.org/10.7717/peerj.14635"
+  },
+  "evidence": [
+   "Variables\tElite swimmers (n = 89)\tNon-elite swimmers (n = 165)\tP",
+   "Stature (cm)\t179 ± 8\t176 ± 7\t<0.001",
+   "Data were presented as mean ± SD or n (%). The P-values were calculated by Welch two sample t-test and Pearson's Chi-squared test."
+  ],
+  "spec": {
+   "group": {
+    "name": "group",
+    "label": "運動等級",
+    "levels": [
+     {
+      "code": 1,
+      "label": "菁英"
+     },
+     {
+      "code": 2,
+      "label": "非菁英"
+     }
+    ]
+   },
+   "y": {
+    "name": "stature",
+    "label": "身高 (cm)",
+    "decimals": 1,
+    "min": 155,
+    "max": 205
+   },
+   "groups": [
+    {
+     "mean": 179,
+     "sd": 8,
+     "n": 89
+    },
+    {
+     "mean": 176,
+     "sd": 7,
+     "n": 165
+    }
+   ]
+  },
+  "assumed": [
+   "min/max 為合理範圍設定。"
+  ],
+  "notes": "原案例連結（https://www.britishswimming.org/）是網站首頁或統計索引頁，不是特定研究或報告；抓取頁面後找不到 findings 中的具體數字（部分網站阻擋自動抓取，但連結本身即非可查證的出處），判定無法查證，替換為同儕審查文獻。 論文平均數只報告到整數，以 179±8 vs 176±7 模擬時 p 約落在 .002–.005，可能與原文 <0.001 不同（原始值四捨五入所致）。樣本男女混合（女性 菁英 46%、非菁英 41%）。"
+ },
+ {
+  "sport": "swimming",
+  "method": "anova",
+  "status": "replaced",
+  "description": "比較不同主項（自由式、仰式、蝶式、蛙式、混合式）游泳選手的腰圍差異。",
+  "case": {
+   "title": "不同泳式專項選手的身體特徵差異",
+   "explanation": "Rejman 等人（2023）測量波蘭、挪威、葡萄牙 130 名選手的身體特徵，依主項分為五組比較，只有軀幹高度（p = 0.037）與腰圍（p = 0.032）在泳式間有顯著差異；蝶式選手腰圍最大（79.3 cm），蛙式最小（74.9 cm）。",
+   "findings": "腰圍：自由式 78.6±5.8（n=58）、仰式 76.1±6.1（n=15）、蝶式 79.3±3.1（n=14）、蛙式 74.9±6.3（n=33）、混合式 76.5±5.4（n=10）cm；p = 0.032",
+   "citation": "Rejman, M., Nevill, A. M., Garrido, N. D., Rudnik, D., & Morais, J. E. (2023). Identification of key somatic features that are common and the ones that differ between swim strokes through allometric modeling. Frontiers in Sports and Active Living, 5, 1308033. https://doi.org/10.3389/fspor.2023.1308033",
+   "doi": "10.3389/fspor.2023.1308033",
+   "url": "https://doi.org/10.3389/fspor.2023.1308033"
+  },
+  "evidence": [
+   "The sample was composed of 130 swimmers (95 males aged 19.5 ± 2.9 years and 35 females aged 18.4 ± 2.8 years).",
+   "\tFreestyle N = 58\t\tBackstroke N = 15\t\tButterfly N = 14\t\tBreaststroke N = 33\t\tMedley N = 10\t\tp-value",
+   "WC (cm)\t78.6\t5.8\t76.1\t6.1\t79.3\t3.1\t74.9\t6.3\t76.5\t5.4\t0.032",
+   "The TH (0.037) and WC (0.032) were the only variables presenting a significant stroke effect, i.e., differences between strokes."
+  ],
+  "spec": {
+   "group": {
+    "name": "group",
+    "label": "主項泳式",
+    "levels": [
+     {
+      "code": 1,
+      "label": "自由式"
+     },
+     {
+      "code": 2,
+      "label": "仰式"
+     },
+     {
+      "code": 3,
+      "label": "蝶式"
+     },
+     {
+      "code": 4,
+      "label": "蛙式"
+     },
+     {
+      "code": 5,
+      "label": "混合式"
+     }
+    ]
+   },
+   "y": {
+    "name": "waist",
+    "label": "腰圍 (cm)",
+    "decimals": 1,
+    "min": 62,
+    "max": 95
+   },
+   "groups": [
+    {
+     "mean": 78.6,
+     "sd": 5.8,
+     "n": 58
+    },
+    {
+     "mean": 76.1,
+     "sd": 6.1,
+     "n": 15
+    },
+    {
+     "mean": 79.3,
+     "sd": 3.1,
+     "n": 14
+    },
+    {
+     "mean": 74.9,
+     "sd": 6.3,
+     "n": 33
+    },
+    {
+     "mean": 76.5,
+     "sd": 5.4,
+     "n": 10
+    }
+   ]
+  },
+  "assumed": [
+   "min/max 為合理範圍設定。"
+  ],
+  "notes": "原案例連結（https://www.ncaa.com/sports/swimming-men）是網站首頁或統計索引頁，不是特定研究或報告；抓取頁面後找不到 findings 中的具體數字（部分網站阻擋自動抓取，但連結本身即非可查證的出處），判定無法查證，替換為同儕審查文獻。 原文未明確寫出 p 值使用的檢定名稱（推測為單因子變異數分析），且男女合併呈現；各組人數不等，適合練習事後比較（如 Games-Howell）。"
+ },
+ {
+  "sport": "swimming",
+  "method": "chisquare",
+  "status": "replaced",
+  "description": "分析自由式選手運動等級（菁英、非菁英）與性別的關聯。",
+  "case": {
+   "title": "菁英與非菁英自由式選手的性別組成",
+   "explanation": "Pan 等人（2023）的 254 名選手中，菁英組女性 41 人（46%）、非菁英組女性 68 人（41%），以 Pearson 卡方檢定比較，性別比例在兩組間沒有顯著差異（p = 0.5）。",
+   "findings": "菁英：男 48、女 41；非菁英：男 97、女 68；Pearson χ² 檢定 p = 0.5",
+   "citation": "Pan, Q., Zhu, R., Qiu, J., & Cai, G. (2023). Construction of an anthropometric discriminant model for identification of elite swimmers: An adaptive lasso approach. PeerJ, 11, e14635. https://doi.org/10.7717/peerj.14635",
+   "doi": "10.7717/peerj.14635",
+   "url": "https://doi.org/10.7717/peerj.14635"
+  },
+  "evidence": [
+   "The study recruited 254 swimmers (145 males and 109 females)",
+   "Variables\tElite swimmers (n = 89)\tNon-elite swimmers (n = 165)\tP",
+   "Gender, female (n, %)\t41 (46%)\t68 (41%)\t0.5",
+   "The P-values were calculated by Welch two sample t-test and Pearson's Chi-squared test."
+  ],
+  "spec": {
+   "row": {
+    "name": "level",
+    "label": "運動等級",
+    "levels": [
+     {
+      "code": 1,
+      "label": "菁英"
+     },
+     {
+      "code": 2,
+      "label": "非菁英"
+     }
+    ]
+   },
+   "col": {
+    "name": "sex",
+    "label": "性別",
+    "levels": [
+     {
+      "code": 1,
+      "label": "男"
+     },
+     {
+      "code": 2,
+      "label": "女"
+     }
+    ]
+   },
+   "counts": [
+    [
+     48,
+     41
+    ],
+    [
+     97,
+     68
+    ]
+   ]
+  },
+  "assumed": [
+   "男性人數由組別人數減去女性人數得出（89−41=48；165−68=97），合計男 145、女 109 與摘要一致。"
+  ],
+  "notes": "原案例連結（https://olympics.com/en/olympic-games/tokyo-2020/results/swimming）是網站首頁或統計索引頁，不是特定研究或報告；抓取頁面後找不到 findings 中的具體數字（部分網站阻擋自動抓取，但連結本身即非可查證的出處），判定無法查證，替換為同儕審查文獻。 這是不顯著的卡方案例（p = 0.5），可用來教學生解讀『無關聯』結果。若需要顯著案例，可另找文獻。"
+ }
+]

@@ -1,0 +1,51 @@
+{
+ "descriptive": {
+  "description": "本研究使用GPS追蹤系統分析職業足球選手的比賽活動量與技術表現。",
+  "caseTitle": "英超聯賽GPS追蹤數據報告",
+  "caseExplanation": "英超官方數據顯示，2022-23賽季球員平均每場跑動10.8公里，高強度跑動(時速21km+)佔1.3公里，衝刺次數35次。曼城的De Bruyne場均跑動達12.1公里，創聯盟紀錄。",
+  "caseUrl": "https://www.premierleague.com/stats",
+  "findings": "總跑動10.8±0.9km，高強度1.3±0.4km，衝刺35±12次，傳球成功率82±6%"
+ },
+ "correlation": {
+  "description": "本研究探討足球選手有氧耐力與比賽跑動距離的關係。",
+  "caseTitle": "FIFA高績效中心體能報告",
+  "caseExplanation": "FIFA高績效中心分析世界盃參賽球員數據，發現VO2max與比賽跑動距離呈顯著正相關(r=0.62)。VO2max達65+的中場球員，場均跑動超過12公里。",
+  "caseUrl": "https://www.fifa.com/technical/football-technology",
+  "findings": "VO2max與跑動距離r=0.62，平均VO2max 59.2±3.8對應11.2km跑動"
+ },
+ "simpleRegression": {
+  "description": "本研究以控球率預測球隊積分表現。",
+  "caseTitle": "Opta西甲控球率與積分分析",
+  "caseExplanation": "Opta數據分析西甲近5季數據，發現控球率可解釋球隊積分約28%的變異。巴塞隆納控球率66%對應85分，但馬德里競技控球率僅46%仍達78分，顯示效率同樣重要。",
+  "caseUrl": "https://www.optasports.com/",
+  "findings": "簡單迴歸R²=0.28，控球率每增加1%約增加0.82積分"
+ },
+ "multipleRegression": {
+  "description": "本研究建立預測球隊進球數的多元模型，包含射門、控球等變項。",
+  "caseTitle": "StatsBomb預期進球(xG)模型",
+  "caseExplanation": "StatsBomb開發的xG模型整合射門位置、射門角度、身體姿勢等變項預測進球機率。模型顯示射門次數、射門品質(xG/shot)和傳球成功率共同解釋進球數58%的變異。",
+  "caseUrl": "https://statsbomb.com/",
+  "findings": "多元迴歸R²=0.58，射門次數β=0.48，xG/shot β=0.32"
+ },
+ "ttest": {
+  "description": "本研究比較主場與客場比賽對球隊控球率的影響。",
+  "caseTitle": "Transfermarkt主場優勢數據分析",
+  "caseExplanation": "Transfermarkt分析五大聯賽數據，發現主場控球率(54.2%)顯著高於客場(48.6%)。主場優勢反映在球迷支持、熟悉場地和減少舟車勞頓等因素。",
+  "caseUrl": "https://www.transfermarkt.com/",
+  "findings": "主場控球率54.2±8.4%，客場48.6±7.8%，差異5.6%，p<0.001"
+ },
+ "anova": {
+  "description": "本研究分析足球不同位置球員在跑動距離上的差異。",
+  "caseTitle": "UEFA歐冠位置別體能需求分析",
+  "caseExplanation": "UEFA歐冠數據顯示，不同位置跑動距離有顯著差異。中場球員(12.0km)顯著高於前鋒(10.5km)和後衛(10.2km)。這反映中場需要攻守轉換的全場覆蓋能力。",
+  "caseUrl": "https://www.uefa.com/uefachampionsleague/",
+  "findings": "中場12.0±0.8km，前鋒10.5±0.9km，後衛10.2±0.6km，F=48.6, p<0.001"
+ },
+ "chisquare": {
+  "description": "本研究分析比賽進球時段與比賽結果的關聯性。",
+  "caseTitle": "WhoScored進球時段與勝負分析",
+  "caseExplanation": "WhoScored分析歐冠數據，發現進球時段與比賽結果顯著相關。76-90分鐘進球的球隊勝率(78%)遠高於0-15分鐘進球者(62%)。關鍵時刻進球對結果影響更大。",
+  "caseUrl": "https://www.whoscored.com/",
+  "findings": "進球時段與勝率χ²=28.4, p<0.001，76-90min進球勝率78%"
+ }
+}

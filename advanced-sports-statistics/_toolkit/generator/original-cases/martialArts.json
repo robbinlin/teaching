@@ -1,0 +1,51 @@
+{
+ "descriptive": {
+  "description": "本研究測量跆拳道選手的身體素質與專項技能表現數據。",
+  "caseTitle": "世界跆拳道(WT)菁英選手體能標準",
+  "caseExplanation": "世界跆拳道總會公布的菁英選手體能測試標準：男子坐姿體前彎35+cm、閉眼單腳站立60+秒、反應時間<200ms。2020東京奧運金牌選手普遍超越這些標準20%以上。",
+  "caseUrl": "https://worldtaekwondo.org/",
+  "findings": "柔軟度32.4±6.8cm，平衡58.2±14.6秒，反應時間186±24ms"
+ },
+ "correlation": {
+  "description": "本研究探討跆拳道選手柔軟度與踢擊表現的相關性。",
+  "caseTitle": "韓國體育大學跆拳道研究中心報告",
+  "caseExplanation": "韓國體育大學跆拳道研究中心發現，髖關節柔軟度與上端回旋踢高度呈強正相關(r=0.72)。世界冠軍選手髖關節外展角度普遍達180度以上，能輕鬆踢擊頭部。",
+  "caseUrl": "https://www.knsu.ac.kr/",
+  "findings": "髖關節柔軟度與踢擊高度r=0.72，柔軟度168±12度對應踢擊高度186±16cm"
+ },
+ "simpleRegression": {
+  "description": "本研究以訓練年資預測競技武術套路評分。",
+  "caseTitle": "國際武術聯合會套路評分分析",
+  "caseExplanation": "國際武術聯合會(IWUF)分析世界錦標賽評分，發現訓練年資可解釋套路評分42%的變異。每增加1年專業訓練，評分約提升0.12分(滿分10分)。8年以上訓練者通常達8.5分以上。",
+  "caseUrl": "https://www.iwuf.org/",
+  "findings": "簡單迴歸R²=0.42，訓練1年提升0.12分，8年訓練者平均8.5分"
+ },
+ "multipleRegression": {
+  "description": "本研究建立跆拳道得分能力的多元預測模型。",
+  "caseTitle": "奧運跆拳道技術分析報告",
+  "caseExplanation": "東京奧運跆拳道技術分析報告顯示，反應時間、踢擊速度和戰術變化度三項指標共同解釋得分能力52%的變異。反應時間是最重要預測因子，每快10ms約增加0.5得分。",
+  "caseUrl": "https://olympics.com/en/sports/taekwondo/",
+  "findings": "多元迴歸R²=0.52，反應時間β=-0.38，踢擊速度β=0.32"
+ },
+ "ttest": {
+  "description": "本研究比較增強式訓練對跆拳道選手踢擊速度的影響。",
+  "caseTitle": "美國奧運訓練中心跆拳道增強訓練計畫",
+  "caseExplanation": "美國奧運訓練中心實施8週增強式訓練計畫。實驗組踢擊速度(19.4m/s)顯著高於對照組(17.2m/s)，進步幅度達12.8%。增強式訓練有效提升下肢爆發力。",
+  "caseUrl": "https://www.teamusa.org/usa-taekwondo",
+  "findings": "實驗組19.4±2.2m/s，對照組17.2±2.4m/s，差異12.8%，p<0.01"
+ },
+ "anova": {
+  "description": "本研究分析不同量級跆拳道選手在體能特徵上的差異。",
+  "caseTitle": "世界跆拳道錦標賽量級別體能分析",
+  "caseExplanation": "世界跆拳道錦標賽數據顯示，不同量級選手敏捷性有顯著差異。輕量級(-58kg)敏捷測驗(3.86秒)顯著優於中量級(4.12秒)和重量級(4.38秒)。輕量級選手更依賴速度取勝。",
+  "caseUrl": "https://worldtaekwondo.org/competition/",
+  "findings": "輕量級3.86±0.28秒，中量級4.12±0.32秒，重量級4.38±0.36秒，F=14.2"
+ },
+ "chisquare": {
+  "description": "本研究分析跆拳道比賽得分技術類型與比賽結果的關聯性。",
+  "caseTitle": "奧運跆拳道得分技術統計",
+  "caseExplanation": "東京奧運跆拳道數據顯示，得分技術類型與勝負顯著相關。使用頭部踢擊(3分技術)得分的選手勝率(72%)遠高於僅使用軀幹踢擊者(58%)。高分技術是致勝關鍵。",
+  "caseUrl": "https://olympics.com/en/olympic-games/tokyo-2020/results/taekwondo",
+  "findings": "技術類型與勝率χ²=16.8, p<0.01，頭部踢擊勝率72%"
+ }
+}

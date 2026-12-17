@@ -1,0 +1,456 @@
+[
+ {
+  "sport": "tableTennis",
+  "method": "descriptive",
+  "status": "replaced",
+  "description": "本研究描述西班牙巴斯克地區國家級類別桌球選手的握力、垂直跳、立定跳遠、衝刺與敏捷能力。",
+  "case": {
+   "title": "國家級類別桌球選手的體能剖面",
+   "explanation": "研究以 71 名桌球選手（61 男 10 女，19.7 ± 11.23 歲）進行握力、手臂擺動反向跳、水平跳、5/10 公尺衝刺、改良式敏捷測驗與坐姿體前彎。除坐姿體前彎外，各測驗彼此中度至高度相關。",
+   "findings": "n = 71：握力 33.66 ± 11.74 kg；CMJAS 32.85 ± 7.73 cm；水平跳 1.92 ± 0.31 m；5 m 衝刺 1.10 ± 0.09 s；10 m 衝刺 1.93 ± 0.16 s；改良式敏捷測驗 6.72 ± 0.92 s",
+   "citation": "Picabea, J. M., Cámara, J., & Yanci, J. (2021). Physical fitness profiling of national category table tennis players: Implication for health and performance. International Journal of Environmental Research and Public Health, 18(17), 9362.",
+   "doi": "10.3390/ijerph18179362",
+   "url": "https://doi.org/10.3390/ijerph18179362"
+  },
+  "evidence": [
+   "Seventy-one table tennis players (61 men and 10 women, 19.7 ± 11.23 years, 1.65 ± 0.13 m, 59.71 ± 17.72 kg and 21.60 ± 4.22 kg/m^2^) divided into six age groups",
+   "Table 2: HANDG (kg) 14.50 56.20 33.66 ± 11.74 6.51 | CMJAS (cm) 17.30 48.70 32.85 ± 7.73 5.56 | HCMJAS (m) 1.30 2.40 1.92 ± 0.31 5.59 | S5M (s) 0.90 1.30 1.10 ± 0.09 3.48 | S10M (s) 1.60 2.40 1.93 ± 0.16 2.68 | MAT (s) 5.40 9.20 6.72 ± 0.92 2.54"
+  ],
+  "spec": {
+   "n": 71,
+   "vars": [
+    {
+     "name": "handgrip",
+     "label": "握力 (kg)",
+     "mean": 33.66,
+     "sd": 11.74,
+     "decimals": 2,
+     "min": 14.5,
+     "max": 56.2
+    },
+    {
+     "name": "cmjas",
+     "label": "手臂擺動反向跳 (cm)",
+     "mean": 32.85,
+     "sd": 7.73,
+     "decimals": 2,
+     "min": 17.3,
+     "max": 48.7
+    },
+    {
+     "name": "hjump",
+     "label": "手臂擺動水平跳 (m)",
+     "mean": 1.92,
+     "sd": 0.31,
+     "decimals": 2,
+     "min": 1.3,
+     "max": 2.4
+    },
+    {
+     "name": "sprint5",
+     "label": "5 公尺衝刺 (秒)",
+     "mean": 1.1,
+     "sd": 0.09,
+     "decimals": 2,
+     "min": 0.9,
+     "max": 1.3
+    },
+    {
+     "name": "sprint10",
+     "label": "10 公尺衝刺 (秒)",
+     "mean": 1.93,
+     "sd": 0.16,
+     "decimals": 2,
+     "min": 1.6,
+     "max": 2.4
+    },
+    {
+     "name": "mat",
+     "label": "改良式敏捷測驗 MAT (秒)",
+     "mean": 6.72,
+     "sd": 0.92,
+     "decimals": 2,
+     "min": 5.4,
+     "max": 9.2
+    }
+   ]
+  },
+  "assumed": [],
+  "notes": "原 caseUrl 為組織官網首頁（非研究頁面），頁面不含 findings 中的具體數字與研究設計，故判定 replace。 min/max 直接取自論文表 2 的最小值與最大值。樣本年齡跨度大（U12 到 30 歲以上），SD 偏大屬正常。"
+ },
+ {
+  "sport": "tableTennis",
+  "method": "correlation",
+  "status": "replaced",
+  "description": "本研究探討桌球選手上肢力覺（力量重現準確度）與正手搓球球速的相關。",
+  "case": {
+   "title": "桌球選手上肢本體感覺與擊球效果的相關",
+   "explanation": "上海體育大學中國乒乓球學院研究測量 106 名右手持拍選手的力覺、肘關節位置覺與擊球效果。力覺與球速呈顯著中度正相關（r = 0.426，p < 0.01），力覺越準確，球速越快。",
+   "findings": "n = 106；力覺 FS 84.17 ± 14.02；球速 15.31 ± 2.48；r = 0.426（p < 0.01）",
+   "citation": "Liu, Y., Li, H., Yang, Z., & Xiao, Y. (2025). Correlation between upper limb proprioception and stroke effect of table tennis players. Scientific Reports, 15(1), 13655.",
+   "doi": "10.1038/s41598-025-98648-y",
+   "url": "https://doi.org/10.1038/s41598-025-98648-y"
+  },
+  "evidence": [
+   "A cross-sectional design was employed in this study and 106 right-handed table tennis players were recruited from China Table Tennis College.",
+   "Since the target grip force varied for each participant, the formula for calculating FS was as follows: FS = (1 – delta/target) * 100, where delta represents the absolute value of the error between the actual reproduced grip force and the target grip force, and target represents the target grip force value.",
+   "Table 2: FS 20.64 100.00 84.17 14.02 / ... Ball speed 7.67 23.14 15.31 2.48 /",
+   "Table 3 showed that the FS had a significant correlation with the ball speed and rotation speed (r = 0.426, p < 0.01; r = 0.330, p < 0.01, respectively), and a significant correlation with placement (r = 0.196, p < 0.05)."
+  ],
+  "spec": {
+   "n": 106,
+   "x": {
+    "name": "force_sense",
+    "label": "力覺準確度 FS (0–100 分)",
+    "mean": 84.17,
+    "sd": 14.02,
+    "decimals": 2,
+    "min": 20.64,
+    "max": 100
+   },
+   "y": {
+    "name": "ball_speed",
+    "label": "正手搓球球速（原文表格未標單位）",
+    "mean": 15.31,
+    "sd": 2.48,
+    "decimals": 2,
+    "min": 7.67,
+    "max": 23.14
+   },
+   "r": 0.426
+  },
+  "assumed": [
+   "min/max 取自論文表 2 的最小值與最大值。"
+  ],
+  "notes": "原 caseUrl 為組織官網首頁（非研究頁面），頁面不含 findings 中的具體數字與研究設計，故判定 replace。 球速單位原文表 2 未標示（以測速槍測量，數值範圍 7.67–23.14，可能為 m/s），網站標籤宜保守處理。FS 上限 100 且分布左偏，常態模擬會被 max 截斷。原案例『反應時間與接發球成功率 r=-0.64』查無出處。"
+ },
+ {
+  "sport": "tableTennis",
+  "method": "simpleRegression",
+  "status": "replaced",
+  "description": "本研究以桌球選手的上肢力覺準確度預測正手搓球的旋轉速度。",
+  "case": {
+   "title": "上肢力覺對桌球擊球旋轉速度的預測",
+   "explanation": "同一研究（106 名選手）以高速攝影（2100 fps）測量正手搓球轉速。力覺與轉速呈顯著正相關（r = 0.330，p < 0.01），換算 R² 約 0.11，表示力覺只能解釋轉速約一成的變異。",
+   "findings": "n = 106；力覺 FS 84.17 ± 14.02；轉速 123.06 ± 27.16 r/s；r = 0.330（p < 0.01）",
+   "citation": "Liu, Y., Li, H., Yang, Z., & Xiao, Y. (2025). Correlation between upper limb proprioception and stroke effect of table tennis players. Scientific Reports, 15(1), 13655.",
+   "doi": "10.1038/s41598-025-98648-y",
+   "url": "https://doi.org/10.1038/s41598-025-98648-y"
+  },
+  "evidence": [
+   "A cross-sectional design was employed in this study and 106 right-handed table tennis players were recruited from China Table Tennis College.",
+   "Table 2: FS 20.64 100.00 84.17 14.02 / ... Rotation speed 58.33 190.91 123.06 27.16 /",
+   "Table 3 showed that the FS had a significant correlation with the ball speed and rotation speed (r = 0.426, p < 0.01; r = 0.330, p < 0.01, respectively)",
+   "The rotation speed of the ball crossing over the net was calculated by dividing the frame rate of the high-speed camera (2100fps) by the total frames required for the ball to rotate all around (Eq. 1)[1]."
+  ],
+  "spec": {
+   "n": 106,
+   "x": {
+    "name": "force_sense",
+    "label": "力覺準確度 FS (0–100 分)",
+    "mean": 84.17,
+    "sd": 14.02,
+    "decimals": 2,
+    "min": 20.64,
+    "max": 100
+   },
+   "y": {
+    "name": "spin_rate",
+    "label": "正手搓球轉速 (轉/秒)",
+    "mean": 123.06,
+    "sd": 27.16,
+    "decimals": 2,
+    "min": 58.33,
+    "max": 190.91
+   },
+   "r": 0.33
+  },
+  "assumed": [
+   "論文只報告 Pearson r，未做迴歸；R² ≈ 0.11 與斜率（≈ 0.33 × 27.16 / 14.02 ≈ 0.64 r/s 每分）為由 r 與 SD 換算，非論文報告。",
+   "min/max 取自論文表 2。"
+  ],
+  "notes": "原 caseUrl 為組織官網首頁（非研究頁面），頁面不含 findings 中的具體數字與研究設計，故判定 replace。 與 correlation 案例出自同一篇論文（不同結果變項）。原案例『德國桌協訓練年資 R²=0.42』查無出處。"
+ },
+ {
+  "sport": "tableTennis",
+  "method": "multipleRegression",
+  "status": "replaced",
+  "description": "本研究以水平跳與 10 公尺衝刺表現預測桌球選手的改良式敏捷測驗（MAT）時間。",
+  "case": {
+   "title": "桌球選手跳躍、衝刺與變向敏捷能力的關係",
+   "explanation": "以 71 名桌球選手的體能測驗相關矩陣為基礎：MAT 時間與水平跳呈高度負相關（r = −0.79），與 10 公尺衝刺時間呈高度正相關（r = 0.72），兩預測變項彼此相關 r = −0.71。跳得越遠、衝得越快的選手，變向敏捷時間越短。",
+   "findings": "n = 71；MAT 6.72 ± 0.92 s；水平跳 1.92 ± 0.31 m（與 MAT r = −0.79）；10 m 衝刺 1.93 ± 0.16 s（與 MAT r = 0.72）；水平跳與 10 m 衝刺 r = −0.71",
+   "citation": "Picabea, J. M., Cámara, J., & Yanci, J. (2021). Physical fitness profiling of national category table tennis players: Implication for health and performance. International Journal of Environmental Research and Public Health, 18(17), 9362.",
+   "doi": "10.3390/ijerph18179362",
+   "url": "https://doi.org/10.3390/ijerph18179362"
+  },
+  "evidence": [
+   "Table 2: HCMJAS (m) 1.30 2.40 1.92 ± 0.31 5.59 | S10M (s) 1.60 2.40 1.93 ± 0.16 2.68 | MAT (s) 5.40 9.20 6.72 ± 0.92 2.54",
+   "Table 4: HCMJAS – S10M −0.71; ±0.10 ** ; HCMJAS – MAT −0.79; ±0.08 ** ; S10M – MAT 0.72; ±0.10 **",
+   "Pearson’s product-moment correlation coefficients (r) were used to determine the relationships between the different variables and 90% confidence limits (CL) were also calculated."
+  ],
+  "spec": {
+   "n": 71,
+   "y": {
+    "name": "mat",
+    "label": "改良式敏捷測驗 MAT (秒)",
+    "mean": 6.72,
+    "sd": 0.92,
+    "decimals": 2,
+    "min": 5.4,
+    "max": 9.2
+   },
+   "x": [
+    {
+     "name": "hjump",
+     "label": "手臂擺動水平跳 (m)",
+     "mean": 1.92,
+     "sd": 0.31,
+     "decimals": 2,
+     "min": 1.3,
+     "max": 2.4
+    },
+    {
+     "name": "sprint10",
+     "label": "10 公尺衝刺 (秒)",
+     "mean": 1.93,
+     "sd": 0.16,
+     "decimals": 2,
+     "min": 1.6,
+     "max": 2.4
+    }
+   ],
+   "corr": [
+    [
+     1,
+     -0.71,
+     -0.79
+    ],
+    [
+     -0.71,
+     1,
+     0.72
+    ],
+    [
+     -0.79,
+     0.72,
+     1
+    ]
+   ]
+  },
+  "assumed": [
+   "論文只報告相關矩陣，沒有做多元迴歸；由此矩陣推得的 R² ≈ 0.675、β（水平跳）≈ −0.56、β（10 m 衝刺）≈ 0.32 為計算值，非論文報告。"
+  ],
+  "notes": "原 caseUrl 為組織官網首頁（非研究頁面），頁面不含 findings 中的具體數字與研究設計，故判定 replace。 完整相關矩陣三個係數全部取自論文表 4，無需假設預測變項間相關。表 4 中的 S10M 與 MAT 標示為 0.72; ±0.10。原案例『ITTF 勝率 R²=0.62』查無出處。"
+ },
+ {
+  "sport": "tableTennis",
+  "method": "ttest",
+  "status": "replaced",
+  "description": "本研究比較高水準男、女桌球選手的相對最大攝氧量。",
+  "case": {
+   "title": "高水準桌球選手專項體能的性別差異",
+   "explanation": "西班牙研究以 48 名高水準桌球選手（男女各 24 人）進行跑步機最大漸增測驗、握力、垂直跳與側向移動測驗。男生相對 VO2max 53.00 ± 6.03 mL·kg⁻¹·min⁻¹，顯著高於女生的 44.21 ± 5.69（p < 0.001）。",
+   "findings": "男（n = 24）53.00 ± 6.03；女（n = 24）44.21 ± 5.69 mL·kg⁻¹·min⁻¹；p < 0.001；ES = 1.52",
+   "citation": "Pradas, F., Toro-Román, V., de la Torre, A., Moreno-Azze, A., Gutiérrez-Betancur, J. F., & Ortega-Zayas, M. Á. (2022). Analysis of specific physical fitness in high-level table tennis players—Sex differences. International Journal of Environmental Research and Public Health, 19(9), 5119.",
+   "doi": "10.3390/ijerph19095119",
+   "url": "https://doi.org/10.3390/ijerph19095119"
+  },
+  "evidence": [
+   "Forty-eight elite players divided into males (n = 24; 25.38 ± 4.01 years) and females (n = 24; 22.33 ± 3.83 years) participated in the study.",
+   "Table 2: VO_2max_ (mL-kg-min^−1^) 53.00 ± 6.03 41.00–63.10 44.21 ± 5.69 32.65–54.30 <0.001 1.52",
+   "Male players showed higher values in vertical jump, hand grip strength and maximum oxygen consumption (p < 0.001)."
+  ],
+  "spec": {
+   "group": {
+    "name": "group",
+    "label": "組別",
+    "levels": [
+     {
+      "code": 1,
+      "label": "男生"
+     },
+     {
+      "code": 2,
+      "label": "女生"
+     }
+    ]
+   },
+   "y": {
+    "name": "vo2max",
+    "label": "相對最大攝氧量 (ml/kg/min)",
+    "decimals": 2,
+    "min": 30,
+    "max": 65
+   },
+   "groups": [
+    {
+     "mean": 53.0,
+     "sd": 6.03,
+     "n": 24
+    },
+    {
+     "mean": 44.21,
+     "sd": 5.69,
+     "n": 24
+    }
+   ]
+  },
+  "assumed": [
+   "min/max 依論文兩組全距（41.00–63.10、32.65–54.30）放寬設定，非論文直接報告的界限。"
+  ],
+  "notes": "原 caseUrl 為組織官網首頁（非研究頁面），頁面不含 findings 中的具體數字與研究設計，故判定 replace。 原案例『瑞典桌球隊視覺訓練』查無出處；替代案例為性別比較（非介入研究）。"
+ },
+ {
+  "sport": "tableTennis",
+  "method": "anova",
+  "status": "replaced",
+  "description": "本研究比較菁英桌球選手、業餘桌球選手與非運動員在視覺空間注意作業（非延遲情境）的反應時間。",
+  "case": {
+   "title": "不同技術水準桌球選手的視覺空間認知差異（ERP 研究）",
+   "explanation": "國立臺灣師範大學研究招募 54 名大學生（菁英、業餘桌球選手與非運動員各 18 人）進行視覺空間注意與記憶作業並記錄腦波。不論技術水準，桌球選手的反應時間都比非運動員快，兩組選手之間則無差異（組別主效果 F(2, 51) = 5.494）。",
+   "findings": "非延遲情境 RT：菁英 674.30 ± 74.41 ms、業餘 682.80 ± 72.42 ms、非運動員 762.80 ± 111.41 ms（各 n = 18）；組別主效果 F(2, 51) = 5.494，p < 0.05，η² = 0.177",
+   "citation": "Chen, K.-F., Chueh, T.-Y., & Hung, T.-M. (2024). Differences in visuospatial cognition among table tennis players of different skill levels: An event-related potential study. PeerJ, 12, e17295.",
+   "doi": "10.7717/peerj.17295",
+   "url": "https://doi.org/10.7717/peerj.17295"
+  },
+  "evidence": [
+   "They were divided into three groups based on their sport level: eighteen ETT players, eighteen ATT players, and eighteen nonathletes.",
+   "Table 2: 3 s-delayed RT nondelayed RT 617.98 ± 97.58* 638.84 ± 64.95 713.83 ± 129.13 / 674.30 ± 74.41* 682.80 ± 72.42 762.80 ± 111.41",
+   "However, a significant main effect of condition, (F(1,51) = 37.141, p < 0.01, η^2^ = 0.421), revealed that reaction times in the delayed condition (656.89 ms) was shorter than in the nondelayed condition (706.63 ms), and main effect of group (F(2, 51) = 5.494, p < 0.05, η^2^ = 0.177) and both ETT players (646.15 ms, p < 0.003) and ATT players (660.83 ms, p < 0.012) demonstrated shorter reaction times than nonathletes (738.32 ms) regardless of task conditions"
+  ],
+  "spec": {
+   "group": {
+    "name": "group",
+    "label": "組別",
+    "levels": [
+     {
+      "code": 1,
+      "label": "菁英桌球選手"
+     },
+     {
+      "code": 2,
+      "label": "業餘桌球選手"
+     },
+     {
+      "code": 3,
+      "label": "非運動員"
+     }
+    ]
+   },
+   "y": {
+    "name": "rt",
+    "label": "視覺空間作業反應時間（非延遲）(ms)",
+    "decimals": 2,
+    "min": 300
+   },
+   "groups": [
+    {
+     "mean": 674.3,
+     "sd": 74.41,
+     "n": 18
+    },
+    {
+     "mean": 682.8,
+     "sd": 72.42,
+     "n": 18
+    },
+    {
+     "mean": 762.8,
+     "sd": 111.41,
+     "n": 18
+    }
+   ]
+  },
+  "assumed": [
+   "min 下限為避免不合理值而設定。"
+  ],
+  "notes": "原 caseUrl 為組織官網首頁（非研究頁面），頁面不含 findings 中的具體數字與研究設計，故判定 replace。 表 2 兩列的對應（第一列延遲、第二列非延遲）由內文平均（延遲 656.89、非延遲 706.63 ms）核對確認。論文 F(2,51)=5.494 是混合設計（組別×情境）的組別主效果，學生只用非延遲情境做單因子 ANOVA 時 F 值不會相同。原案例『握拍方式反手速度 F=18.4』查無出處。"
+ },
+ {
+  "sport": "tableTennis",
+  "method": "chisquare",
+  "status": "replaced",
+  "description": "本研究分析法國國家級青少年桌球選手的年齡組別與傷害部位（上肢／下肢／脊椎）的關聯。",
+  "case": {
+   "title": "青少年高水準桌球選手的肌肉骨骼傷害：17 年回溯性世代研究",
+   "explanation": "法國南特大學醫院回溯 17 個球季、139 名國家級青少年選手，共記錄 95 件傷害，以下肢最多（71.6%）。各年齡組（U-11、U-13、U-15、U-19）的傷害部位分布差異未達顯著（P = 0.06）。",
+   "findings": "傷害部位（上肢/下肢/脊椎）：U-11 0/13/1；U-13 1/24/6；U-15 9/24/4；U-19 3/7/3；合計 13/68/14；P = 0.06",
+   "citation": "Bonhomme, C., Menu, P., Grondin, J., Hirardot, T., Dauty, M., & Fouasson-Chailloux, A. (2026). Table tennis musculoskeletal injuries in young high-level players: A 17-year retrospective cohort study. Annals of Medicine and Surgery, 88(8), 4828–4835.",
+   "doi": "10.1097/MS9.0000000000005269",
+   "url": "https://doi.org/10.1097/MS9.0000000000005269"
+  },
+  "evidence": [
+   "We conducted a 17-year retrospective single-center cohort study in the Department of Sports Medicine at a University Hospital. One hundred and thirty-nine national-level table tennis athletes aged 13.3 ± 2.1 years were studied.",
+   "Table 2: Location — Upper limbs, n (%) 13 (13.7) 0 (0) 1 (3.2) 9 (24.3) 3 (23.1) 0.06 | Lower limbs, n (%) 68 (71.6) 13 (92.9) 24 (77.4) 24 (64.9) 7 (53.8) | Spine, n (%) 14 (14.7) 1 (7.1) 6 (19.4) 4 (10.8) 3 (23.1)",
+   "There was no significant difference in injury locations between the different age categories (P = 0.06).",
+   "The Chi-squared (χ^2^) test was used to compare qualitative variables."
+  ],
+  "spec": {
+   "row": {
+    "name": "agegroup",
+    "label": "年齡組別",
+    "levels": [
+     {
+      "code": 1,
+      "label": "U-11"
+     },
+     {
+      "code": 2,
+      "label": "U-13"
+     },
+     {
+      "code": 3,
+      "label": "U-15"
+     },
+     {
+      "code": 4,
+      "label": "U-19"
+     }
+    ]
+   },
+   "col": {
+    "name": "location",
+    "label": "傷害部位",
+    "levels": [
+     {
+      "code": 1,
+      "label": "上肢"
+     },
+     {
+      "code": 2,
+      "label": "下肢"
+     },
+     {
+      "code": 3,
+      "label": "脊椎"
+     }
+    ]
+   },
+   "counts": [
+    [
+     0,
+     13,
+     1
+    ],
+    [
+     1,
+     24,
+     6
+    ],
+    [
+     9,
+     24,
+     4
+    ],
+    [
+     3,
+     7,
+     3
+    ]
+   ]
+  },
+  "assumed": [],
+  "notes": "原 caseUrl 為組織官網首頁（非研究頁面），頁面不含 findings 中的具體數字與研究設計，故判定 replace。 次數直接取自論文表 2。分析單位是『傷害件數』而非選手人數（同一選手可能多次受傷，違反獨立性假設，可作教學討論）；多格期望次數 < 5，適合帶出 Fisher 精確檢定或合併類別。原案例『東京奧運決勝局發球得分 χ²=18.8』查無出處。"
+ }
+]
