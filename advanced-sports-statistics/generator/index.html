@@ -380,6 +380,16 @@ function groupExact(r, n, mean, sd) {
 function shuffle(r, a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function round(v, d) { const f = Math.pow(10, d || 0); return Math.round(v * f) / f; }
 function clamp(v, x) { if (x.min != null && v < x.min) v = x.min; if (x.max != null && v > x.max) v = x.max; return v; }
+/* 樣本有值超出變數上下限（min/max）時，用同一串亂數重抽整份樣本，最多 TRIES 次：
+   抽到完全不超出的樣本就採用，平均數、標準差與相關才會恰等於論文值。
+   全部都超出時，採用超出最少的一份，再照舊截斷（此時統計量會略偏離）。 */
+const TRIES = 300;
+function outCount(rows, specs) { let k = 0; rows.forEach(x => x.forEach((v, j) => { const s = specs[j]; if ((s.min != null && v < s.min) || (s.max != null && v > s.max)) k++; })); return k; }
+function withinBounds(draw, specs) {
+  let best = null, bestOut = Infinity;
+  for (let t = 0; t < TRIES; t++) { const X = draw(), o = outCount(X, specs); if (o === 0) return X; if (o < bestOut) { best = X; bestOut = o; } }
+  return best;
+}
 function alloc(n, weights) { const tot = weights.reduce((a, b) => a + b, 0); const raw = weights.map(w => n * w / tot); const out = raw.map(Math.floor); let rest = n - out.reduce((a, b) => a + b, 0); raw.map((v, i) => [v - Math.floor(v), i]).sort((a, b) => b[0] - a[0]).slice(0, rest).forEach(([, i]) => out[i]++); return out; }
 
 /* ---------- 依 spec 產生 ----------
@@ -391,21 +401,21 @@ function generate(method, spec, n, seed) {
   const cat = x => ({ name: x.name, label: x.label, measure: 'nominal', decimals: 0, labels: x.levels.map(l => [l.code, l.label]) });
   if (method === 'descriptive') {
     const v = spec.vars, p = v.length, R = spec.corr || v.map((_, i) => v.map((_, j) => i === j ? 1 : 0));
-    const X = mvnExact(r, n, v.map(x => x.mean), v.map(x => x.sd), R);
+    const X = withinBounds(() => mvnExact(r, n, v.map(x => x.mean), v.map(x => x.sd), R), v);
     return { vars: [idVar].concat(v.map(num)), rows: X.map((x, i) => [i + 1].concat(x.map((val, j) => round(clamp(val, v[j]), v[j].decimals)))) };
   }
   if (method === 'correlation' || method === 'simpleRegression') {
-    const X = mvnExact(r, n, [spec.x.mean, spec.y.mean], [spec.x.sd, spec.y.sd], [[1, spec.r], [spec.r, 1]]);
+    const X = withinBounds(() => mvnExact(r, n, [spec.x.mean, spec.y.mean], [spec.x.sd, spec.y.sd], [[1, spec.r], [spec.r, 1]]), [spec.x, spec.y]);
     return { vars: [idVar, num(spec.x), num(spec.y)], rows: X.map((x, i) => [i + 1, round(clamp(x[0], spec.x), spec.x.decimals), round(clamp(x[1], spec.y), spec.y.decimals)]) };
   }
   if (method === 'multipleRegression') {
     const v = spec.x.concat([spec.y]);
-    const X = mvnExact(r, n, v.map(x => x.mean), v.map(x => x.sd), spec.corr);
+    const X = withinBounds(() => mvnExact(r, n, v.map(x => x.mean), v.map(x => x.sd), spec.corr), v);
     return { vars: [idVar].concat(v.map(num)), rows: X.map((x, i) => [i + 1].concat(x.map((val, j) => round(clamp(val, v[j]), v[j].decimals)))) };
   }
   if (method === 'ttest' || method === 'anova') {
     const ns = alloc(n, spec.groups.map(g => g.n || 1)); const rows = [];
-    spec.groups.forEach((g, k) => groupExact(r, ns[k], g.mean, g.sd).forEach(v => rows.push([spec.group.levels[k].code, round(clamp(v, spec.y), spec.y.decimals)])));
+    spec.groups.forEach((g, k) => withinBounds(() => groupExact(r, ns[k], g.mean, g.sd).map(v => [v]), [spec.y]).map(a => a[0]).forEach(v => rows.push([spec.group.levels[k].code, round(clamp(v, spec.y), spec.y.decimals)])));
     shuffle(r, rows);
     return { vars: [idVar, cat(spec.group), num(spec.y)], rows: rows.map((x, i) => [i + 1].concat(x)) };
   }
