@@ -61,8 +61,14 @@ def build_week(n):
     for r in c['secRefs'] + c['stepRefs']:
         assert all(1 <= s <= len(slides) for s in r[1]), (n, r)
     nav = {str(i): f'../w{i:02d}/' for i in WEEKS}; nav['home'] = '../'
+    ldir = f'{G}/labs/w{n:02d}'  # lab files: gen/labs/wNN/<file> -> wNN/lab/<file>, listed by content labFiles
+    files = []
+    for f in c.pop('labFiles', []):
+        os.makedirs(dst + '/lab', exist_ok=True)
+        shutil.copy(f'{ldir}/{f["file"]}', f'{dst}/lab/{f["file"]}')
+        files.append(dict(f, path='lab/' + f['file']))
     c.update({'id': n, 'slidesN': len(slides), 'deckName': f'RWD_W{n:02d}', 'guide': guide, 'guideType': 'concept',
-              'files': [], 'zip': None, 'nav': nav, 'static': True})
+              'files': files, 'zip': None, 'nav': nav, 'static': True})
     c.setdefault('videos', [])
     open(f'{dst}/index.html', 'w', encoding='utf-8').write(page(c))
     return c
