@@ -1,16 +1,16 @@
 <section id="codebook" data-transition="fade">
-<p class="eyebrow">讀編碼簿</p>
-<h2>分析之前，從編碼簿找出六件事</h2>
+<p class="eyebrow">資料字典</p>
+<h2>寫規格之前，先找出六件事</h2>
 <table class="t">
-<tr class="hd"><th style="width:30%">項目</th><th style="width:70%">要找什麼</th></tr>
-<tr><td>母體與抽樣方式</td><td>分層、叢集、權重變項的名稱</td></tr>
-<tr><td>題目原文與回溯期間</td><td>問的是「上學期」還是「過去七天」</td></tr>
-<tr><td>選項與數值編碼</td><td>每個數字對應哪個選項</td></tr>
-<tr><td>遺漏與不適用的編碼</td><td>主資料集為 -1</td></tr>
-<tr><td>跳答邏輯</td><td>哪些人不會被問到這一題</td></tr>
-<tr><td>衍生變項</td><td>釋出單位已經算好的欄位</td></tr>
+<tr class="hd"><th style="width:34%">項目</th><th style="width:66%">要找什麼</th></tr>
+<tr><td>一列是什麼</td><td>一個人、一項設施，還是一個縣市的一年；調查還要看抽樣方式</td></tr>
+<tr><td>欄位的定義</td><td>調查資料看題目原文與回溯期間</td></tr>
+<tr><td>代碼的意思</td><td>例如上週的縣市代碼 65000 是新北市</td></tr>
+<tr><td>遺漏怎麼表示</td><td>空白、-1、99、「無資料」</td></tr>
+<tr><td>誰不在裡面</td><td>沒登錄的、沒作答的、被跳答的</td></tr>
+<tr><td>授權與版本</td><td>能不能用、多久更新、哪一天下載</td></tr>
 </table>
-<p class="note">模型看不到編碼簿時，會把 -1 當作數值，把類別代碼當作連續變項。</p>
+<p class="note">字典沒說明的，在規格書寫「未說明」，並寫下你的假設。</p>
 <p class="foot">真實世界運動大數據分析　W02</p>
-<aside>打開主資料集的編碼簿，現場示範找出這六項，請學生寫進筆記。-1 這一列呼應第一週示範中「編碼 -1 怎麼辦」的決策，第四週會再回來。</aside>
+<aside>開放資料的字典常常只有欄位名稱。現場用 22849 示範：每一欄的說明都是空的，只能靠看資料推斷。</aside>
 </section>

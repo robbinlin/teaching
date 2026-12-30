@@ -14,7 +14,7 @@
 | 週 | 主題 | 張數 | 連結 |
 |---|---|---|---|
 | 1 | 課程介紹：運動大數據與這門課 | 13 | https://claude.ai/artifact/N5TTnswy4B5GRVdVkHvD1m |
-| 2 | 真實世界數據與三類研究問題 | 11 | https://claude.ai/artifact/AViCdCN2Qs8rEL8PceNB3m |
+| 2 | 同一題、兩個答案：問題類型與分析規格書 | 17 | https://claude.ai/artifact/AViCdCN2Qs8rEL8PceNB3m |
 | 3 | AI 協作分析工作流與分析規格書 | 13 | https://claude.ai/artifact/Qj6DfgZm3wMfGe914HTsDb |
 | 4 | 讀懂 AI 寫的程式（一）：讀入與清理 | 13 | https://claude.ai/artifact/DsFDiCwkuhcQwnmJngFCwH |
 | 5 | 讀懂 AI 寫的程式（二）：合併、彙總與 SQL | 13 | https://claude.ai/artifact/XYWMgidjMak4yCeZLSa6Yc |

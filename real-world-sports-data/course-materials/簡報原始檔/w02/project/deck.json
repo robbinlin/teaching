@@ -1,20 +1,64 @@
 {
   "v": 5,
-  "createdOnFiles": {"v": 1, "at": "2026-11-13T18:00:00Z"},
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-13T18:00:00Z"
+  },
   "lists": "css",
-  "format": {"v": 1, "shared": ["project/deck.css"]},
-  "title": "真實世界運動大數據分析 W02 真實世界數據與三類研究問題",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "真實世界運動大數據分析 W02 同一題、兩個答案",
   "cover": "cover",
-  "order": ["cover", "rwd", "sources", "types", "methods", "codebook", "lit", "task", "tasktable", "errors", "next"],
+  "order": [
+    "cover",
+    "question",
+    "try",
+    "decisions",
+    "numbers",
+    "same",
+    "sources",
+    "types",
+    "methods",
+    "spec1",
+    "spec2",
+    "shell",
+    "test",
+    "codebook",
+    "lab",
+    "check",
+    "next"
+  ],
   "sections": {
-    "s1": {"description": "真實世界數據的來源，以及分析前要先問的事。", "start": "cover"},
-    "s2": {"description": "描述、預測、因果三類問題，以及如何讀編碼簿與找文獻。", "start": "types"},
-    "s3": {"description": "課堂任務、常見錯誤與課後作業。", "start": "task"}
+    "s1": {
+      "description": "實作一與示範：同一句話交給 AI 兩次。",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "資料來源、三類研究問題與分析規格書。",
+      "start": "sources"
+    },
+    "s3": {
+      "description": "資料字典、實作二與課後作業。",
+      "start": "codebook"
+    }
   },
   "faces": {
-    "noto-serif-tc": {"family": "Noto Serif TC", "href": "https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap"},
-    "noto-sans-tc": {"family": "Noto Sans TC", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap"},
-    "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}
+    "noto-serif-tc": {
+      "family": "Noto Serif TC",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap"
+    },
+    "noto-sans-tc": {
+      "family": "Noto Sans TC",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
   },
   "designSystems": []
 }
