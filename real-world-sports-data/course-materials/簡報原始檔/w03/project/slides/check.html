@@ -1,12 +1,15 @@
 <section id="check" data-transition="fade">
 <p class="eyebrow">檢核清單</p>
-<h2>交出規格書之前，確認四件事</h2>
-<div class="rows">
-<div class="row"><p class="k">遺漏</p><p class="v">每個衍生變項都寫出遺漏時的處理方式。</p></div>
-<div class="row"><p class="k">分母</p><p class="v">分母是誰，寫清楚了。</p></div>
-<div class="row"><p class="k">表格外殼</p><p class="v">執行之前已經畫好。</p></div>
-<div class="row"><p class="k">驗收條件</p><p class="v">至少有一條可以用程式檢查。</p></div>
-</div>
+<h2>審查清理程式，六個必做的檢查</h2>
+<table class="t">
+<tr class="hd"><th style="width:32%">什麼時候</th><th style="width:68%">檢查什麼</th></tr>
+<tr><td>讀入之後</td><td>列數、欄數、每一欄的型態</td></tr>
+<tr><td>看數值欄位</td><td>最小值與最大值；每個 0 是真零還是沒填</td></tr>
+<tr><td>每個步驟前後</td><td>各數一次遺漏數與列數，寫進列數帳</td></tr>
+<tr><td>去重之前</td><td>先列出重複的紀錄</td></tr>
+<tr><td>建立衍生變項之後</td><td>包含遺漏的交叉表</td></tr>
+<tr><td>執行完畢</td><td>讀過 Log 中的每一則 NOTE 與 WARNING</td></tr>
+</table>
 <p class="foot">真實世界運動大數據分析　W03</p>
-<aside>請各組用這四項檢查自己修訂後的規格書，再檢查交換對象的。這份清單在期末專案規格書（第 12 週繳交）評分時會再用一次。</aside>
+<aside>請各組對照：六項檢查各抓到了哪一個問題。</aside>
 </section>

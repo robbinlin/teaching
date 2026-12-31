@@ -1,0 +1,12 @@
+<section id="traps" data-transition="fade">
+<p class="eyebrow">陷阱</p>
+<h2>三件事，程式不會停下來告訴你</h2>
+<div class="rows">
+<div class="row"><p class="k">遺漏值的比較</p><p class="v">x &lt; 3 遇到遺漏值：SAS 成立，留下來；pandas 不成立，丟掉。</p></div>
+<div class="row"><p class="k">文字轉數值</p><p class="v">轉不過去就變成遺漏。SAS 在 Log 留一行 NOTE，pandas 沒有訊息。</p></div>
+<div class="row"><p class="k">去重</p><p class="v">nodupkey 只比對指定的欄位，留第一筆，其他內容不同也照刪。</p></div>
+</div>
+<p class="note">對策都一樣：每一步前後，各數一次遺漏數與列數。</p>
+<p class="foot">真實世界運動大數據分析　W03</p>
+<aside>用網站的工具示範第一個陷阱。第三個用 readin 範例：ID 1 的 David 有 45 分與 74 分兩筆。</aside>
+</section>

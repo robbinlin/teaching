@@ -1,0 +1,8 @@
+<section id="fix" data-transition="fade">
+<p class="eyebrow">衍生變項</p>
+<h2>先處理遺漏，再寫條件；然後驗證</h2>
+<p class="code">if b9_1a in (., -1) or b9_2 in (., -1) then regular = .;<br>else if b9_1a &gt;= 3 and b9_2 = 1 then regular = 1;<br>else regular = 0;<br><br>proc freq data=clean;<br>&#160;&#160;tables <span class="hl">b9_1a*b9_2*regular / list missing</span>;<br>run;</p>
+<p class="note">每個衍生變項都要有一張包含遺漏的交叉表。原始答案遺漏的，衍生變項也要遺漏。</p>
+<p class="foot">真實世界運動大數據分析　W03</p>
+<aside>用場館的 open 與 open_flag 現場跑第 8、9 段。</aside>
+</section>

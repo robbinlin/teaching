@@ -1,0 +1,7 @@
+<section id="code" class="task" data-transition="fade">
+<p class="eyebrow">課堂實作</p>
+<h2>要審查的程式</h2>
+<p class="code">data step1;<br>&#160;&#160;set survey;<br>&#160;&#160;array q {*} b13-b21;<br>&#160;&#160;do i = 1 to dim(q);  if q[i] = -1 then q[i] = .;  end;<br>&#160;&#160;drop i;<br>&#160;&#160;if b9_1a &gt;= 3 and b9_2 = 1 then regular = 1;<br>&#160;&#160;else regular = 0;<br>run;<br>proc sort data=step1 out=step2 nodupkey;  by no;  run;<br>data clean;<br>&#160;&#160;set step2;<br>&#160;&#160;if cmiss(of _all_) &gt; 0 then delete;<br>run;</p>
+<p class="foot">真實世界運動大數據分析　W03</p>
+<aside>實作時把這一頁留在螢幕上。cmiss 計算一列中有幾個欄位是遺漏。</aside>
+</section>

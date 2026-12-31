@@ -1,0 +1,8 @@
+<section id="two" data-transition="fade">
+<p class="eyebrow">讀程式</p>
+<h2>先找兩件事：哪些欄位、什麼替換</h2>
+<p class="code">data survey2;<br>&#160;&#160;set survey;<br>&#160;&#160;<span class="hl">array vars {*} a1-a6 b1-b8 b9_2 b10_1 b13-b21;</span><br>&#160;&#160;do i = 1 to dim(vars);<br>&#160;&#160;&#160;&#160;<span class="hl">if vars[i] = -1 then vars[i] = .;</span><br>&#160;&#160;end;<br>&#160;&#160;drop i;<br>run;</p>
+<p class="note">清單裡沒有 b9_1a，也就是「每週運動幾天」。它的 -1 還在。</p>
+<p class="foot">真實世界運動大數據分析　W03</p>
+<aside>先不給註記，請學生自己找出漏掉的欄位。</aside>
+</section>
