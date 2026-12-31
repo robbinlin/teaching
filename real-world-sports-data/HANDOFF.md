@@ -1,31 +1,44 @@
-# 交接說明：真實世界運動大數據分析
+# 交接說明：真實世界運動大數據分析（115-2）
 
-給在老師電腦上接手的 Claude Code 工作階段。
+更新日期：2026-12-31。工作分支 `claude/elegant-ramanujan-6f8wh3`，尚未併回 `real-world-sports-data`，`gh-pages` 未更新。
 
-## 目前狀態
+## 進度
 
-- 課綱、18 週講義、範本、簡報原始檔：本分支 `real-world-sports-data/course-materials/`（`robbinlin/robbinlin` 的 `claude/gracious-allen-8r8q5t` 分支留有同一份舊副本，以本分支為準）。
-- 課程網站已公開：https://robbinlin.github.io/teaching/real-world-sports-data/
-  - 原始檔與產生程式在本分支 `real-world-sports-data/`（`gen/build_rwd.py`，說明見 `README.md`）。
-  - 公開版在 `gh-pages` 分支的 `real-world-sports-data/` 資料夾。
-- 影片：第 1–8、10–16 週各一集已完成並上傳 YouTube，影片 ID 與時間軸已填進 `gen/content/wNN.json`，縮圖在各週 `thumbs/`。第 9、17、18 週（期中與期末）沒有影片。
-  - 動畫：`animations/episodes_rwd.js`；旁白稿與時間軸：`animations/voice/`；分鏡：`animations/storyboards/`；上傳包：`animations/youtube/package_rwd/`。
-  - 影片檔（mp4）不在儲存庫。
+| 週 | 狀態 |
+|---|---|
+| 課綱 | 已重寫：`course-materials/00_課綱.md`，16 週，週次主題依 2026-10-28 送出的正式教學大綱 |
+| 1 | 完成：運動大數據介紹（老師用自己的 PPT）＋場館資料實作 |
+| 2 | 完成，等老師確認：同一題兩個答案、三類問題、規格書、找資料 |
+| 3–16 | 未開始。頁面仍是舊版內容，第 3 週舊頁與新第 2 週重複 |
 
-## 接下來要做
+**下一步：第 3 週**（資料前處理）。以舊 W04 講義為底，加衍生變項與場館資料；學生在 SAS 雲端版對 SRDA 原始檔執行並修正一段含四個問題的清理程式；繳交驗證紀錄 1。舊教材對照見課綱第十二節。
 
-- 修改 `gen/content/` 或講義後，用 `python3 gen/build_rwd.py .` 重新建置，檢查頁面，再把 `index.html` 與 `w01`–`w18` 複製到 `gh-pages` 分支的 `real-world-sports-data/`。推送 `gh-pages` 前先取得老師同意。
-- 講義有兩份：`course-materials/講義/`（教材）與 `gen/handouts/`（網站建置用），修改時兩處一起更新。
+## 老師的決定
 
-## 老師已決定的事
+- 課程 16 週。第 1–3 週概念較多、搭配短練習；第 4 週起每堂都有實作，實作超過一半。
+- 評量 30／30／40；驗證紀錄 5 次（第 3、4、5、8、11 週），併入專案。
+- 保留機器學習三週（配合正式大綱）；因果推論在第 6、13 週。
+- 學生多半沒有 Python 經驗：程式由 AI 寫，學生讀懂與查核。
+- 學生可分析 SRDA 原始檔，放在自己的 SAS OnDemand 帳號；不放 Colab、不給生成式 AI、不轉傳。
+- 規律運動定義為 `b9_1a >= 3 且 b9_2 = 1`（全體 51.3%）。
+- 影片主角用火柴人風格；網站不做登入。
+- 未經老師同意不推送 `gh-pages`；老師自己的 PPT 不放進這個公開儲存庫（`教師簡報/` 已列入 `.gitignore`）。
 
-- 影片主角用火柴人風格。
-- 規律運動定義為 `b9_1a >= 3 且 b9_2 = 1`（與 `survey4.sas7bdat` 的 `regular` 一致，全體 51.3%）。
-- 網站不做登入，進度只存在瀏覽器。
+## 每週的製作流程
 
-## 尚待老師回覆
+1. 改 `course-materials/講義/WNN.md`，複製到 `gen/handouts/WNN.md`（兩份須相同）。
+2. 改 `course-materials/簡報原始檔/wNN/project/`，用 `node gen/render_deck.js wNN <資料夾>` 輸出圖片（會回報文字是否超出版面），再合併成 `deck.pdf`。
+3. 改 `gen/content/wNN.json`；實作檔放 `gen/labs/wNN/`，並列在 `labFiles`。影片縮圖在 `gen/thumbs/wNN/<k>.jpg`。
+4. 筆記本測試：`python3 -I gen/test_notebook.py <筆記本> <資料集編號>`（第 2 週用）。
+5. **完整建置 18 週**：`RWD_SLIDES=<含 w01–w18 圖片的資料夾> python3 gen/build_rwd.py <輸出資料夾>`，未改的週次用各週現有的 `slides/`。不要只用 `RWD_WEEKS` 建一週就放進來，導覽會失去連結。建置會清空 `wNN/`，請先輸出到別的資料夾再複製回來。
 
-- 影片風格與語速是否可以，其餘 15 個教學週要不要照做（每週一集或多集）。
-- 網站公開呈現課程資料檔的彙總數字，是否符合 SRDA 使用約定。
-- 縣市代碼 2 是哪個縣市（未對照編碼簿，網站與影片只寫代碼）。
-- ElevenLabs 金鑰存在雲端環境設定中，全部影片完成後建議輪換。
+## 尚未完成或待確認
+
+- SRDA 縣市代碼對照（`code108.pdf`，會員才能下載），第 4 週串接需要。舊程式中兩處代碼對照互相矛盾。
+- SRDA 未明文說明能否上傳 SAS 雲端版，老師決定照做；若要書面依據可去信詢問。
+- `gen/labs/w01/w01_check.sas` 還沒在 SAS 執行過；兩份筆記本還沒在真正的 Colab 執行過。
+- 場館資料剛好 15,001 列，是否被截斷未確認。
+- 網站上的 SRDA 彙總數字是否已依規定格式註明來源，未檢查。
+- 舊 W06 講義的程式仍寫 `b9_1a>=4`，與決定的定義不同，改到該週時處理。
+- 首頁分組與導覽列仍是 18 週；Word 版（`docx/`）、claude.ai 上的簡報、`範本_分析規格書.md` 還是舊版。
+- 影片 EP1、EP3 口白的「第一堂課」「第一週」現在指第 2 週，已在影片說明加註。
